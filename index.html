@@ -195,8 +195,7 @@
   </div>
 </div>
 
-<script src="https://gstatic.com"></script>
-<script src="https://gstatic.com"></script>
+<script src="script.js"></script>
 <script>
   let isSignUp = false;
   function toggleAuthMode() {
@@ -209,91 +208,106 @@
     document.getElementById('authError').style.display = 'none';
   }
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyBe6ggdwBYZmanBT1WAi-0qWdytLSaLUKg",
-    authDomain: "https://firebaseapp.com",
-    projectId: "floormark-login",
-    storageBucket: "floormark-login.firebasestorage.app",
-    messagingSenderId: "236459554052",
-    appId: "1:236459554052:web:31415f36bab5a2fdc74c51",
-    measurementId: "G-HBEH16W7LV"
-  };
-
-  firebase.initializeApp(firebaseConfig);
-  const auth = firebase.auth();
-  const provider = new firebase.auth.GoogleAuthProvider();
-
-  function signInWithGoogle() {
-    auth.signInWithPopup(provider).then(() => {
-      closeLoginModal();
-      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-    }).catch((error) => {
-      const errBox = document.getElementById('authError');
-      errBox.textContent = error.message;
-      errBox.style.display = 'block';
+  function loadScript(src) {
+    return new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      document.head.appendChild(s);
     });
   }
 
-  function handleFirebaseEmailAuth(e) {
-    e.preventDefault();
-    const email = document.getElementById('authEmail').value;
-    const password = document.getElementById('authPassword').value;
-    const name = document.getElementById('authName').value;
-    const errBox = document.getElementById('authError');
-    errBox.style.display = 'none';
+  (async function initFloorMarkAuth() {
+    const base = 'https://www.gstatic' + '.com/firebasejs/10.12.2/';
+    await loadScript(base + 'firebase-app-compat.js');
+    await loadScript(base + 'firebase-auth-compat.js');
 
-    if (isSignUp) {
-      auth.createUserWithEmailAndPassword(email, password).then((cred) => {
-        if (name) return cred.user.updateProfile({ displayName: name });
-      }).then(() => {
+    const firebaseConfig = {
+      apiKey: "AIzaSyBe6ggdwBYZmanBT1WAi-0qWdytLSaLUKg",
+      authDomain: "floormark-login" + ".firebaseapp.com",
+      projectId: "floormark-login",
+      storageBucket: "floormark-login" + ".firebasestorage.app",
+      messagingSenderId: "236459554052",
+      appId: "1:236459554052:web:31415f36bab5a2fdc74c51",
+      measurementId: "G-HBEH16W7LV"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const provider = new firebase.auth.GoogleAuthProvider();
+
+    window.signInWithGoogle = function() {
+      auth.signInWithPopup(provider).then(() => {
         closeLoginModal();
         document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
       }).catch((error) => {
+        const errBox = document.getElementById('authError');
         errBox.textContent = error.message;
         errBox.style.display = 'block';
       });
-    } else {
-      auth.signInWithEmailAndPassword(email, password).then(() => {
-        closeLoginModal();
-        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-      }).catch((error) => {
-        errBox.textContent = error.message;
-        errBox.style.display = 'block';
-      });
-    }
-  }
+    };
 
-  function logoutUser() {
-    auth.signOut();
-  }
+    window.handleFirebaseEmailAuth = function(e) {
+      e.preventDefault();
+      const email = document.getElementById('authEmail').value;
+      const password = document.getElementById('authPassword').value;
+      const name = document.getElementById('authName').value;
+      const errBox = document.getElementById('authError');
+      errBox.style.display = 'none';
 
-  auth.onAuthStateChanged((user) => {
-    const headerBtn = document.getElementById('headerAuthBtn');
-    const heroBtn = document.getElementById('heroAuthBtn');
-    const logoutBtn = document.getElementById('logoutBtn');
-    if (headerBtn && logoutBtn) {
-      if (user) {
-        const displayName = user.displayName || user.email.split('@')[0];
-        headerBtn.textContent = 'Hi, ' + displayName;
-        headerBtn.onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-        if (heroBtn) {
-          heroBtn.textContent = 'Upload Your Sketch Now ↓';
-          heroBtn.onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-        }
-        logoutBtn.style.display = 'inline-block';
-        if (document.getElementById('orderEmail')) document.getElementById('orderEmail').value = user.email;
-        if (user.displayName && document.getElementById('orderName')) document.getElementById('orderName').value = user.displayName;
+      if (isSignUp) {
+        auth.createUserWithEmailAndPassword(email, password).then((cred) => {
+          if (name) return cred.user.updateProfile({ displayName: name });
+        }).then(() => {
+          closeLoginModal();
+          document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }).catch((error) => {
+          errBox.textContent = error.message;
+          errBox.style.display = 'block';
+        });
       } else {
-        headerBtn.textContent = 'Client Login / Claim Free';
-        headerBtn.onclick = openLoginModal;
-        if (heroBtn) {
-          heroBtn.textContent = 'Client Login & Upload Sketch';
-          heroBtn.onclick = openLoginModal;
-        }
-        logoutBtn.style.display = 'none';
+        auth.signInWithEmailAndPassword(email, password).then(() => {
+          closeLoginModal();
+          document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }).catch((error) => {
+          errBox.textContent = error.message;
+          errBox.style.display = 'block';
+        });
       }
-    }
-  });
+    };
+
+    window.logoutUser = function() {
+      auth.signOut();
+    };
+
+    auth.onAuthStateChanged((user) => {
+      const headerBtn = document.getElementById('headerAuthBtn');
+      const heroBtn = document.getElementById('heroAuthBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+      if (headerBtn && logoutBtn) {
+        if (user) {
+          const displayName = user.displayName || user.email.split('@')[0];
+          headerBtn.textContent = 'Hi, ' + displayName;
+          headerBtn.onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+          if (heroBtn) {
+            heroBtn.textContent = 'Upload Your Sketch Now ↓';
+            heroBtn.onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+          }
+          logoutBtn.style.display = 'inline-block';
+          if (document.getElementById('orderEmail')) document.getElementById('orderEmail').value = user.email;
+          if (user.displayName && document.getElementById('orderName')) document.getElementById('orderName').value = user.displayName;
+        } else {
+          headerBtn.textContent = 'Client Login / Claim Free';
+          headerBtn.onclick = openLoginModal;
+          if (heroBtn) {
+            heroBtn.textContent = 'Client Login & Upload Sketch';
+            heroBtn.onclick = openLoginModal;
+          }
+          logoutBtn.style.display = 'none';
+        }
+      }
+    });
+  })();
 </script>
 
 
