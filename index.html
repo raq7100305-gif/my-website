@@ -51,7 +51,7 @@
         <div class="hero-content">
             <h1>Architectural Designs & 2D/3D Floor Plans</h1>
             <p>Fast, accurate floor plans with guaranteed 12-24 hour next-morning delivery.</p>
-            <button type="button" onclick="openLoginModal()" class="btn">Client Login & Upload Sketch</button>
+            <button type="button" id="heroAuthBtn" onclick="openLoginModal()" class="btn">Client Login & Upload Sketch</button>
         </div>
         <div class="hero-image">
             <img src="images/hero-plan.jpg" alt="2D and 3D Architectural Floor Plan Sample">
@@ -275,6 +275,11 @@
       if (user) {
         const displayName = user.displayName || user.email.split('@')[0];
         headerBtn.textContent = 'Hi, ' + displayName;
+          const heroBtn = document.getElementById('heroAuthBtn');
+if (heroBtn) {
+  heroBtn.textContent = 'Upload Your Sketch Now ↓';
+  heroBtn.onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+}
         headerBtn.onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
         logoutBtn.style.display = 'inline-block';
         if (document.getElementById('orderEmail')) document.getElementById('orderEmail').value = user.email;
