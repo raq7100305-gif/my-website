@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Floor Mark Architectural Designs</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .filter-btns { display: flex; gap: 10px; flex-wrap: wrap; margin: 25px 0; }
+        .filter-btn { background: #E2E8F0; color: #1E293B; border: none; padding: 10px 20px; border-radius: 5px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .filter-btn.active, .filter-btn:hover { background: #E85D04; color: #FFFFFF; }
+        .port-img { cursor: zoom-in; transition: 0.3s; }
+        .port-img:hover { transform: scale(1.03); }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <a href="index.html">Home</a>
+        <a href="index.html#process">Process</a>
+        <a href="index.html#contact">Contact</a>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <a href="index.html" class="logo" style="display:flex; align-items:center; gap:2px; letter-spacing:0;">
+            <span style="color:#FFFFFF;">Floor</span>
+            <svg width="22" height="24" viewBox="0 0 24 26" fill="none" xmlns="http://w3.org" style="margin: 0 1px;">
+                <path d="M12 2L2 12H9V24H15V12H22L12 2Z" fill="#E85D04"/>
+            </svg>
+            <span style="color:#E85D04;">Mark</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="portfolio.html" style="color:#E85D04; font-weight:700;">Portfolio</a></li>
+                <li><a href="index.html#contact">Upload Raw Material</a></li>
+            </ul>
+        </nav>
+        <a href="index.html#contact" class="btn">Claim 2 Free Plans</a>
+    </header>
+
+    <!-- Portfolio Banner -->
+    <section class="hero" style="padding: 50px 5%;">
+        <h1>Our Architectural & Floor Plan Portfolio</h1>
+        <p>Browse our completed 2D Colored, 3D Furnished, and CAD Site Plans crafted with 99% precision.</p>
+    </section>
+
+    <!-- Filter Gallery Section -->
+    <section class="section">
+        <h2>Explore Projects by Category</h2>
+        
+        <!-- Category Filter Buttons -->
+        <div class="filter-btns">
+            <button class="filter-btn active" onclick="filterGallery('all', this)">All Projects</button>
+            <button class="filter-btn" onclick="filterGallery('2d', this)">2D Floor Plans</button>
+            <button class="filter-btn" onclick="filterGallery('3d', this)">3D Furnished Plans</button>
+            <button class="filter-btn" onclick="filterGallery('site', this)">Site & Elevations</button>
+        </div>
+
+        <!-- Images Grid (Apni images yahan lagayein) -->
+        <div class="grid" id="galleryGrid">
+            <!-- Project 1 -->
+            <div class="port-box item 2d">
+                <div class="port-tag">2D COLORED PLAN <span style="color:#E85D04;">Residential</span></div>
+                <img src="images/after.jpg" onclick="openZoom(this.src)" alt="2D Plan" class="port-img">
+            </div>
+
+            <!-- Project 2 -->
+            <div class="port-box item 2d">
+                <div class="port-tag">BEFORE SCAN <span style="color:#E85D04;">Matterport</span></div>
+                <img src="images/before.jpg" onclick="openZoom(this.src)" alt="Before Sketch" class="port-img">
+            </div>
+
+            <!-- Project 3 (Apni 3D image ka naam images/plan3.jpg rakhein) -->
+            <div class="port-box item 3d">
+                <div class="port-tag">3D FURNISHED <span style="color:#E85D04;">Luxury Villa</span></div>
+                <img src="images/plan3.jpg" onclick="openZoom(this.src)" alt="3D Plan" class="port-img">
+            </div>
+
+            <!-- Project 4 (Apni Site plan image ka naam images/plan4.jpg rakhein) -->
+            <div class="port-box item site">
+                <div class="port-tag">SITE & ELEVATION <span style="color:#E85D04;">CAD Drawing</span></div>
+                <img src="images/plan4.jpg" onclick="openZoom(this.src)" alt="Site Plan" class="port-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Screen Image Zoom Modal -->
+    <div id="zoomModal" onclick="this.style.display='none'" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:9999; justify-content:center; align-items:center; padding:20px; cursor:zoom-out;">
+        <img id="zoomedImg" src="" style="max-width:95%; max-height:90vh; border-radius:8px; border:3px solid #E85D04;">
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>©2026 Floor Mark | All Rights Reserved</p>
+        <p style="display: flex; gap: 20px; align-items: center;">
+            <a href="mailto:raqeeb@floormarkstudio.com" style="color:#E85D04;">&#9993; raqeeb@floormarkstudio.com</a>
+            <a href="https://wa.me" target="_blank" style="color:#25D366;">&#9742; +92-371-4709707</a>
+        </p>
+    </footer>
+
+    <script>
+        function filterGallery(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.item').forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        function openZoom(src) {
+            document.getElementById('zoomedImg').src = src;
+            document.getElementById('zoomModal').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
