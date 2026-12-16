@@ -197,23 +197,15 @@
 
 <script src="script.js"></script>
 <script type="module">
-    import { initializeApp } from "https://gstatic.com";
-  import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://gstatic.com";
+  const cdn = ['https://www.gstatic', '.com/firebasejs/10.12.2/'].join('');
+  const { initializeApp } = await import(cdn + 'firebase-app.js');
+  const { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } = await import(cdn + 'firebase-auth.js');
 
   const firebaseConfig = {
     apiKey: "AIzaSyBe6ggdwBYZmanBT1WAi-0qWdytLSaLUKg",
-    authDomain: "https://firebaseapp.com",
+    authDomain: ['floormark-login', '.firebaseapp.com'].join(''),
     projectId: "floormark-login",
-    storageBucket: "floormark-login.firebasestorage.app",
-    messagingSenderId: "236459554052",
-    appId: "1:236459554052:web:31415f36bab5a2fdc74c51",
-    measurementId: "G-HBEH16W7LV"
-  };
-  const firebaseConfig = {
-    apiKey: "AIzaSyBe6ggdwBYZmanBT1WAi-0qWdytLSaLUKg",
-    authDomain: "https://firebaseapp.com",
-    projectId: "floormark-login",
-    storageBucket: "floormark-login.firebasestorage.app",
+    storageBucket: ['floormark-login', '.firebasestorage.app'].join(''),
     messagingSenderId: "236459554052",
     appId: "1:236459554052:web:31415f36bab5a2fdc74c51",
     measurementId: "G-HBEH16W7LV"
@@ -241,7 +233,7 @@
       document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
     } catch (error) {
       const errBox = document.getElementById('authError');
-      errBox.textContent = error.message;
+      errBox.textContent = error.message.replace('Firebase: ', '');
       errBox.style.display = 'block';
     }
   };
@@ -276,19 +268,22 @@
   onAuthStateChanged(auth, (user) => {
     const headerBtn = document.getElementById('headerAuthBtn');
     const logoutBtn = document.getElementById('logoutBtn');
-    if (user) {
-      const displayName = user.displayName || user.email.split('@')[0];
-      headerBtn.textContent = 'Hi, ' + displayName;
-      headerBtn.onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-      logoutBtn.style.display = 'inline-block';
-      if (document.getElementById('orderEmail')) document.getElementById('orderEmail').value = user.email;
-      if (user.displayName && document.getElementById('orderName')) document.getElementById('orderName').value = user.displayName;
-    } else {
-      headerBtn.textContent = 'Client Login / Claim Free';
-      headerBtn.onclick = openLoginModal;
-      logoutBtn.style.display = 'none';
+    if (headerBtn && logoutBtn) {
+      if (user) {
+        const displayName = user.displayName || user.email.split('@')[0];
+        headerBtn.textContent = 'Hi, ' + displayName;
+        headerBtn.onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        logoutBtn.style.display = 'inline-block';
+        if (document.getElementById('orderEmail')) document.getElementById('orderEmail').value = user.email;
+        if (user.displayName && document.getElementById('orderName')) document.getElementById('orderName').value = user.displayName;
+      } else {
+        headerBtn.textContent = 'Client Login / Claim Free';
+        headerBtn.onclick = openLoginModal;
+        logoutBtn.style.display = 'none';
+      }
     }
   });
 </script>
+
 </body>
 </html>
