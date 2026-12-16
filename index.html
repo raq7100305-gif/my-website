@@ -4,10 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Floor Mark | Architectural Designs & Floor Plans</title>
-<meta name="google-site-verification" content="liLL9BxpKTVVBUsl74oIh9Fn-jP4QMzxp8F2wObNmB8" />
-<meta name="description" content="Floor Mark provides fast, 99% laser-measured 2D & 3D architectural floor plans, elevations, and CAD drafting with guaranteed 12-24 hour next-morning delivery.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 24 26'><rect width='24' height='26' rx='5' fill='%230A1628'/><path d='M12 3L3 12H9V23H15V12H21L12 3Z' fill='%23E85D04'/></svg>">
-
+    <meta name="google-site-verification" content="liLL9BxpKTVVBUsl74oIh9Fn-jP4QMzxp8F2wObNmB8" />
+    <meta name="description" content="Floor Mark provides fast, 99% laser-measured 2D & 3D architectural floor plans, elevations, and CAD drafting with guaranteed 12-24 hour next-morning delivery.">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -30,7 +29,7 @@
             <ul>
                 <li><a href="#services">Services</a></li>
                 <li><a href="#process">Our Process</a></li>
-                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
                 <li><a href="#contact">Upload</a></li>
             </ul>
         </nav>
@@ -123,21 +122,20 @@
         <p>Note: Log in or fill out the form below to upload your raw material directly to our email.</p>
         
         <form class="form-box" action="https://api.web3forms.com/submit" method="POST">
-    <input type="hidden" name="access_key" value="60e2760b-5d54-480c-a8c9-ca9af5b69a4c">
-    <input type="hidden" name="subject" value="New Floor Plan Order - Floor Mark">
-    
-    <label>Your Name / Company:</label>
-    <input type="text" name="name" required placeholder="Enter your name">
-    
-    <label>Your Email:</label>
-    <input type="email" name="email" required placeholder="Enter your email">
-    
-    <label>Matterport / Google Drive Link & Project Notes:</label>
-    <textarea name="message" rows="3" required placeholder="Paste Matterport, CubiCasa, or Google Drive link of your sketch/files..."></textarea>
-    
-    <button type="submit" class="btn" style="width:100%;">Submit & Send Directly to Email</button>
-</form>
-
+            <input type="hidden" name="access_key" value="60e2760b-5d54-480c-a8c9-ca9af5b69a4c">
+            <input type="hidden" name="subject" value="New Floor Plan Order - Floor Mark">
+            
+            <label>Your Name / Company:</label>
+            <input type="text" name="name" required placeholder="Enter your name">
+            
+            <label>Your Email:</label>
+            <input type="email" name="email" required placeholder="Enter your email">
+            
+            <label>Matterport / Google Drive Link & Project Notes:</label>
+            <textarea name="message" rows="3" required placeholder="Paste Matterport, CubiCasa, or Google Drive link of your sketch/files..."></textarea>
+            
+            <button type="submit" class="btn" style="width:100%;">Submit & Send Directly to Email</button>
+        </form>
     </section>
 
     <footer>
@@ -165,27 +163,5 @@
     </div>
 
     <script src="script.js"></script>
-    <script>
-        document.getElementById('orderForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            var form = this;
-            document.getElementById('subBtn').textContent = 'Sending Order...';
-            
-            var fd = new FormData();
-            fd.append('access_key', '60e2760b-5d54-480c-a8c9-ca9af5b69a4c');
-            fd.append('subject', 'New Floor Plan Order - Floor Mark');
-            fd.append('name', document.getElementById('ordName').value);
-            fd.append('email', document.getElementById('ordEmail').value);
-            fd.append('message', document.getElementById('ordMsg').value + ' (File uploaded to Netlify Forms)');
-            
-            var apiUrl = ['https://', 'api.', 'web3forms', '.com/submit'].join('');
-            
-            try {
-                await fetch(apiUrl, { method: 'POST', body: fd });
-            } catch (err) {}
-
-            form.submit();
-        });
-    </script>
 </body>
 </html>
