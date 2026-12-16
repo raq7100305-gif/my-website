@@ -197,9 +197,18 @@
 
 <script src="script.js"></script>
 <script type="module">
-  import { initializeApp } from "https://gstatic.com";
+    import { initializeApp } from "https://gstatic.com";
   import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://gstatic.com";
 
+  const firebaseConfig = {
+    apiKey: "AIzaSyBe6ggdwBYZmanBT1WAi-0qWdytLSaLUKg",
+    authDomain: "https://firebaseapp.com",
+    projectId: "floormark-login",
+    storageBucket: "floormark-login.firebasestorage.app",
+    messagingSenderId: "236459554052",
+    appId: "1:236459554052:web:31415f36bab5a2fdc74c51",
+    measurementId: "G-HBEH16W7LV"
+  };
   const firebaseConfig = {
     apiKey: "AIzaSyBe6ggdwBYZmanBT1WAi-0qWdytLSaLUKg",
     authDomain: "https://firebaseapp.com",
