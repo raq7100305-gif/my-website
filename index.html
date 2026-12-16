@@ -270,23 +270,27 @@
 
   auth.onAuthStateChanged((user) => {
     const headerBtn = document.getElementById('headerAuthBtn');
+    const heroBtn = document.getElementById('heroAuthBtn');
     const logoutBtn = document.getElementById('logoutBtn');
     if (headerBtn && logoutBtn) {
       if (user) {
         const displayName = user.displayName || user.email.split('@')[0];
         headerBtn.textContent = 'Hi, ' + displayName;
-          const heroBtn = document.getElementById('heroAuthBtn');
-if (heroBtn) {
-  heroBtn.textContent = 'Upload Your Sketch Now ↓';
-  heroBtn.onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-}
         headerBtn.onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        if (heroBtn) {
+          heroBtn.textContent = 'Upload Your Sketch Now ↓';
+          heroBtn.onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
         logoutBtn.style.display = 'inline-block';
         if (document.getElementById('orderEmail')) document.getElementById('orderEmail').value = user.email;
         if (user.displayName && document.getElementById('orderName')) document.getElementById('orderName').value = user.displayName;
       } else {
         headerBtn.textContent = 'Client Login / Claim Free';
         headerBtn.onclick = openLoginModal;
+        if (heroBtn) {
+          heroBtn.textContent = 'Client Login & Upload Sketch';
+          heroBtn.onclick = openLoginModal;
+        }
         logoutBtn.style.display = 'none';
       }
     }
