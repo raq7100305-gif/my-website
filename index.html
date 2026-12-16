@@ -195,10 +195,20 @@
   </div>
 </div>
 
-<script src="script.js"></script>
 <script src="https://gstatic.com"></script>
 <script src="https://gstatic.com"></script>
 <script>
+  let isSignUp = false;
+  function toggleAuthMode() {
+    isSignUp = !isSignUp;
+    document.getElementById('nameFieldGroup').style.display = isSignUp ? 'block' : 'none';
+    document.getElementById('authSubtitle').textContent = isSignUp ? 'Create a free client account' : 'Sign in to your client account';
+    document.getElementById('authSubmitBtn').textContent = isSignUp ? 'Create Account' : 'Login';
+    document.getElementById('toggleText').textContent = isSignUp ? 'Already have an account?' : "Don't have an account?";
+    document.getElementById('toggleLink').textContent = isSignUp ? 'Login' : 'Create Account';
+    document.getElementById('authError').style.display = 'none';
+  }
+
   const firebaseConfig = {
     apiKey: "AIzaSyBe6ggdwBYZmanBT1WAi-0qWdytLSaLUKg",
     authDomain: "https://firebaseapp.com",
@@ -212,17 +222,6 @@
   firebase.initializeApp(firebaseConfig);
   const auth = firebase.auth();
   const provider = new firebase.auth.GoogleAuthProvider();
-  let isSignUp = false;
-
-  function toggleAuthMode() {
-    isSignUp = !isSignUp;
-    document.getElementById('nameFieldGroup').style.display = isSignUp ? 'block' : 'none';
-    document.getElementById('authSubtitle').textContent = isSignUp ? 'Create a free client account' : 'Sign in to your client account';
-    document.getElementById('authSubmitBtn').textContent = isSignUp ? 'Create Account' : 'Login';
-    document.getElementById('toggleText').textContent = isSignUp ? 'Already have an account?' : "Don't have an account?";
-    document.getElementById('toggleLink').textContent = isSignUp ? 'Login' : 'Create Account';
-    document.getElementById('authError').style.display = 'none';
-  }
 
   function signInWithGoogle() {
     auth.signInWithPopup(provider).then(() => {
