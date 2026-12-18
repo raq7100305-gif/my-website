@@ -128,4 +128,9 @@ body { background-color: #FFFFFF; color: #0D2E2D; }
     .hero-left { padding: 35px 25px; }
     .hero-left h1 { font-size: 32px; }
 }
+/* Fix Header Overflow on Medium Screens */
+header { padding: 14px 3% !important; gap: 12px; }
+nav ul { gap: 18px !important; }
+.btn-teal, .btn { padding: 10px 20px !important; white-space: nowrap; }
+.signup-link { white-space: nowrap; }
 
