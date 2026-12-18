@@ -3,119 +3,131 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | Floor Mark Architectural Designs</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Portfolio | Floor Mark Architectural Floor Plans</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css?v=6">
     <style>
-        .filter-btns { display: flex; gap: 10px; flex-wrap: wrap; margin: 25px 0; }
-        .filter-btn { background: #E2E8F0; color: #1E293B; border: none; padding: 10px 20px; border-radius: 5px; font-weight: 600; cursor: pointer; transition: 0.2s; }
-        .filter-btn.active, .filter-btn:hover { background: #E85D04; color: #FFFFFF; }
-        .port-img { cursor: zoom-in; transition: 0.3s; }
-        .port-img:hover { transform: scale(1.03); }
+        .port-hero { max-width: 1200px; margin: 30px auto; background: #F1F5F4; border-radius: 20px; padding: 50px; text-align: left; }
+        .port-hero h1 { font-size: 38px; color: #0D2E2D; font-weight: 800; margin: 10px 0 12px; }
+        .port-hero p { color: #334E4D; font-size: 16px; max-width: 650px; }
+        .filter-bar { max-width: 1200px; margin: 30px auto 25px; padding: 0 5%; display: flex; flex-wrap: wrap; gap: 10px; }
+        .filter-btn { background: #F1F5F4; color: #0D2E2D; border: 1px solid #D5E3E2; padding: 10px 20px; border-radius: 50px; font-size: 14px; font-weight: 600; cursor: pointer; }
+        .filter-btn.active, .filter-btn:hover { background: #0A5C5A; color: #FFFFFF; border-color: #0A5C5A; }
+        .gallery-wrap { max-width: 1200px; margin: 0 auto 70px; padding: 0 5%; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px; }
+        .g-card { background: #FFFFFF; border-radius: 18px; border: 1px solid #E2E8F0; overflow: hidden; box-shadow: 0 8px 24px rgba(13, 46, 45, 0.05); cursor: pointer; transition: 0.3s; }
+        .g-card:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(10, 92, 90, 0.14); }
+        .g-img-box { background: #F8FAFC; height: 260px; padding: 18px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #E2E8F0; position: relative; }
+        .g-img-box img { width: 100%; height: 100%; object-fit: contain; }
+        .zoom-hint { position: absolute; bottom: 12px; right: 12px; background: rgba(13,46,45,0.85); color: #fff; font-size: 11px; padding: 4px 10px; border-radius: 50px; }
+        .g-info { padding: 20px; text-align: left; }
+        .g-cat { font-size: 12px; font-weight: 700; color: #0A5C5A; text-transform: uppercase; display: block; margin-bottom: 5px; }
+        .g-info h3 { font-size: 18px; color: #0D2E2D; font-weight: 800; margin-bottom: 5px; }
+        .g-info p { font-size: 13.5px; color: #64748B; }
+        .lightbox { display: none; position: fixed; inset: 0; background: rgba(13,46,45,0.92); z-index: 9999; justify-content: center; align-items: center; padding: 20px; }
+        .lightbox-inner { background: #fff; padding: 20px; border-radius: 16px; max-width: 850px; width: 100%; text-align: center; position: relative; }
+        .lightbox-inner img { max-height: 72vh; max-width: 100%; object-fit: contain; }
+        .lightbox-close { position: absolute; top: -15px; right: -15px; width: 36px; height: 36px; background: #0A5C5A; color: #fff; border: none; border-radius: 50%; font-size: 20px; cursor: pointer; }
+        @media (max-width: 768px) { .port-hero { margin: 15px 4%; padding: 28px 20px; } .port-hero h1 { font-size: 26px; } .gallery-wrap { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
-    <!-- Top Bar -->
-    <div class="top-bar">
-        <a href="index.html">Home</a>
-        <a href="index.html#process">Process</a>
-        <a href="index.html#contact">Contact</a>
-    </div>
-
-    <!-- Header -->
-    <header>
-        <a href="index.html" class="logo" style="display:flex; align-items:center; gap:2px; letter-spacing:0;">
-            <span style="color:#FFFFFF;">Floor</span>
-            <svg width="22" height="24" viewBox="0 0 24 26" fill="none" xmlns="http://w3.org" style="margin: 0 1px;">
-                <path d="M12 2L2 12H9V24H15V12H22L12 2Z" fill="#E85D04"/>
-            </svg>
-            <span style="color:#E85D04;">Mark</span>
+    <header style="background:#FFFFFF; border-bottom:1px solid #E2E8F0; padding:18px 5%;">
+        <a href="index.html" class="logo" style="display:flex; align-items:center; gap:2px; letter-spacing:-0.5px; font-size:26px; font-weight:800; text-decoration:none;">
+            <span style="color:#0D2E2D;">Floor</span><span style="color:#0A5C5A;">Mark</span>
         </a>
         <nav>
             <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="index.html#services">Services</a></li>
-                <li><a href="portfolio.html" style="color:#E85D04; font-weight:700;">Portfolio</a></li>
-                <li><a href="index.html#contact">Upload Raw Material</a></li>
+                <li><a href="index.html#services" style="color:#0D2E2D;">Services</a></li>
+                <li><a href="index.html#process" style="color:#0D2E2D;">Our Process</a></li>
+                <li><a href="portfolio.html" style="color:#0A5C5A; font-weight:800;">Portfolio</a></li>
+                <li><a href="index.html#contact" style="color:#0D2E2D;">Upload</a></li>
             </ul>
         </nav>
-        <a href="index.html#contact" class="btn">Claim 2 Free Plans</a>
+        <div style="display:flex; align-items:center; gap:18px;">
+            <a href="index.html#contact" class="btn-teal">Book now</a>
+            <a href="index.html" class="signup-link">← Home</a>
+        </div>
     </header>
 
-    <!-- Portfolio Banner -->
-    <section class="hero" style="padding: 50px 5%;">
-        <h1>Our Architectural & Floor Plan Portfolio</h1>
-        <p>Browse our completed 2D Colored, 3D Furnished, and CAD Site Plans crafted with 99% precision.</p>
+    <section class="port-hero">
+        <span class="cta-badge">SELECTED WORK</span>
+        <h1>Architectural Drafting & Floor Plan Portfolio</h1>
+        <p>Browse our recent 2D colored layouts, black & white schematics, 3D furnished plans, and elevations.</p>
     </section>
 
-    <!-- Filter Gallery Section -->
-    <section class="section">
-        <h2>Explore Projects by Category</h2>
-        
-        <!-- Category Filter Buttons -->
-        <div class="filter-btns">
-            <button class="filter-btn active" onclick="filterGallery('all', this)">All Projects</button>
-            <button class="filter-btn" onclick="filterGallery('2d', this)">2D Floor Plans</button>
-            <button class="filter-btn" onclick="filterGallery('3d', this)">3D Furnished Plans</button>
-            <button class="filter-btn" onclick="filterGallery('site', this)">Site & Elevations</button>
-        </div>
-
-        <!-- Images Grid (Apni images yahan lagayein) -->
-        <div class="grid" id="galleryGrid">
-            <!-- Project 1 -->
-            <div class="port-box item 2d">
-                <div class="port-tag">2D COLORED PLAN <span style="color:#E85D04;">Residential</span></div>
-                <img src="images/after.jpg" onclick="openZoom(this.src)" alt="2D Plan" class="port-img">
-            </div>
-
-            <!-- Project 2 -->
-            <div class="port-box item 2d">
-                <div class="port-tag">BEFORE SCAN <span style="color:#E85D04;">Matterport</span></div>
-                <img src="images/before.jpg" onclick="openZoom(this.src)" alt="Before Sketch" class="port-img">
-            </div>
-
-            <!-- Project 3 (Apni 3D image ka naam images/plan3.jpg rakhein) -->
-            <div class="port-box item 3d">
-                <div class="port-tag">3D FURNISHED <span style="color:#E85D04;">Luxury Villa</span></div>
-                <img src="images/plan3.jpg" onclick="openZoom(this.src)" alt="3D Plan" class="port-img">
-            </div>
-
-            <!-- Project 4 (Apni Site plan image ka naam images/plan4.jpg rakhein) -->
-            <div class="port-box item site">
-                <div class="port-tag">SITE & ELEVATION <span style="color:#E85D04;">CAD Drawing</span></div>
-                <img src="images/plan4.jpg" onclick="openZoom(this.src)" alt="Site Plan" class="port-img">
-            </div>
-        </div>
-    </section>
-
-    <!-- Full Screen Image Zoom Modal -->
-    <div id="zoomModal" onclick="this.style.display='none'" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:9999; justify-content:center; align-items:center; padding:20px; cursor:zoom-out;">
-        <img id="zoomedImg" src="" style="max-width:95%; max-height:90vh; border-radius:8px; border:3px solid #E85D04;">
+    <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterPlans('all', this)">All Projects</button>
+        <button class="filter-btn" onclick="filterPlans('2d-color', this)">2D Colored & Textured</button>
+        <button class="filter-btn" onclick="filterPlans('2d-bw', this)">Black & White / Schematic</button>
+        <button class="filter-btn" onclick="filterPlans('3d-plan', this)">3D Furnished Plans</button>
+        <button class="filter-btn" onclick="filterPlans('elevation', this)">Elevations & Site Plans</button>
     </div>
 
-    <!-- Footer -->
-    <footer>
-        <p>©2026 Floor Mark | All Rights Reserved</p>
-        <p style="display: flex; gap: 20px; align-items: center;">
-            <a href="mailto:raqeeb@floormarkstudio.com" style="color:#E85D04;">&#9993; raqeeb@floormarkstudio.com</a>
-            <a href="https://wa.me" target="_blank" style="color:#25D366;">&#9742; +92-371-4709707</a>
-        </p>
+    <section class="gallery-wrap" id="galleryGrid">
+        <div class="g-card" data-cat="2d-color" onclick="openLightbox('images/hero-plan.jpg', 'Modern 3-Bedroom Residence')">
+            <div class="g-img-box"><img src="images/hero-plan.jpg" alt="2D Colored Plan"><span class="zoom-hint">Click to Zoom</span></div>
+            <div class="g-info"><span class="g-cat">2D Colored & Textured</span><h3>Modern 3-Bedroom Residence</h3><p>Full-color textured layout with room dimensions.</p></div>
+        </div>
+
+        <div class="g-card" data-cat="2d-bw" onclick="openLightbox('images/after.jpg', 'Clean Architectural Schematic')">
+            <div class="g-img-box"><img src="images/after.jpg" alt="Schematic Plan"><span class="zoom-hint">Click to Zoom</span></div>
+            <div class="g-info"><span class="g-cat">Black & White / Schematic</span><h3>Clean Architectural Schematic</h3><p>High-contrast MLS-ready floor plan drafted from sketch.</p></div>
+        </div>
+    </section>
+    <!-- Bottom CTA Banner -->
+    <section style="background:#0A5C5A; color:#FFFFFF; text-align:center; padding:60px 5%;">
+        <span style="display:inline-block; background:rgba(255,255,255,0.15); font-size:12px; font-weight:800; letter-spacing:1.2px; padding:5px 14px; border-radius:50px; margin-bottom:12px;">READY TO START?</span>
+        <h2 style="font-size:32px; font-weight:800; margin-bottom:12px;">Need Similar Floor Plans by Tomorrow Morning?</h2>
+        <p style="color:#E2ECEB; max-width:600px; margin:0 auto 24px;">Send us your rough sketch or Matterport link and get market-ready plans in 12–24 hours.</p>
+        <a href="index.html#contact" class="btn-teal" style="background:#FFFFFF !important; color:#0D2E2D !important; font-weight:700;">Order Your Floor Plan Now →</a>
+    </section>
+
+    <!-- Matching Dark Footer -->
+    <footer class="modern-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span style="color:#FFFFFF; font-weight:800; font-size:20px;">Floor<span style="color:#2DD4BF;">Mark</span></span>
+                <p style="font-size:13px; color:#94A3B8; margin-top:4px;">Architectural Drafting & 2D/3D Floor Plans</p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html#services">Services</a>
+                <a href="index.html#process">Our Process</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="index.html#contact">Book now</a>
+            </div>
+            <div class="footer-copy">© 2026 Floor Mark Studio</div>
+        </div>
     </footer>
 
+    <!-- Floating WhatsApp Chat Button -->
+    <a href="https://wa.me" target="_blank" class="floating-wa" title="Chat on WhatsApp">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    </a>
+
+    <!-- Fullscreen Image Zoom Modal -->
+    <div id="lightboxModal" class="lightbox" onclick="if(event.target===this) closeLightbox()">
+        <div class="lightbox-inner">
+            <button type="button" class="lightbox-close" onclick="closeLightbox()">&times;</button>
+            <img id="lbImg" src="" alt="Zoomed Floor Plan">
+            <h3 id="lbTitle" style="margin-top:14px; color:#0D2E2D; font-size:18px;"></h3>
+        </div>
+    </div>
+
     <script>
-        function filterGallery(category, btn) {
+        function filterPlans(category, btn) {
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            document.querySelectorAll('.item').forEach(card => {
-                if (category === 'all' || card.classList.contains(category)) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
+            document.querySelectorAll('.g-card').forEach(card => {
+                card.style.display = (category === 'all' || card.dataset.cat === category) ? 'block' : 'none';
             });
         }
-        function openZoom(src) {
-            document.getElementById('zoomedImg').src = src;
-            document.getElementById('zoomModal').style.display = 'flex';
+        function openLightbox(src, title) {
+            document.getElementById('lbImg').src = src;
+            document.getElementById('lbTitle').textContent = title;
+            document.getElementById('lightboxModal').style.display = 'flex';
+        }
+        function closeLightbox() {
+            document.getElementById('lightboxModal').style.display = 'none';
         }
     </script>
 </body>
