@@ -134,3 +134,74 @@ nav ul { gap: 18px !important; }
 .btn-teal, .btn { padding: 10px 20px !important; white-space: nowrap; }
 .signup-link { white-space: nowrap; }
 
+/* What You Can Order - Hinges Style Cards */
+.order-section {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 5%;
+    text-align: left;
+}
+.order-section h2 {
+    font-size: 36px;
+    color: #0D2E2D;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+.order-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+}
+.order-card {
+    background: #FFFFFF;
+}
+.order-img-box {
+    width: 100%;
+    height: 260px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #E2E8F0;
+    margin-bottom: 18px;
+    background: #FFFFFF;
+}
+.order-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 10px;
+}
+.order-card h3 {
+    font-size: 24px;
+    color: #0D2E2D;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+.order-card p {
+    color: #334E4D;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+}
+.sub-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.sub-tags span {
+    background: #F1F5F4;
+    color: #0A5C5A;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 50px;
+    border: 1px solid #D5E3E2;
+}
+.working-pill {
+    background: #FEF3C7;
+    color: #92400E;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 50px;
+    border: 1px solid #FDE68A;
+}
