@@ -399,3 +399,11 @@ nav ul { gap: 18px !important; }
         flex-wrap: wrap !important;
     }
 }
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+img, svg, iframe {
+    max-width: 100%;
+    height: auto;
+}
