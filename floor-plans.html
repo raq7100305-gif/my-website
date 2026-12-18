@@ -7,14 +7,43 @@
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
     <link rel="apple-touch-icon" href="/favicon.png">
     <link rel="stylesheet" href="style.css?v=5">
+    <style>
+        .fp-page-wrap { max-width: 1200px; margin: 45px auto 80px; padding: 0 5%; }
+        .fp-breadcrumb { margin-bottom: 18px; }
+        .fp-breadcrumb a { color: #0A5C5A; font-weight: 700; font-size: 14px; text-decoration: none; }
+        .fp-header { margin-bottom: 36px; }
+        .fp-header h1 { font-size: 36px; color: #0D2E2D; font-weight: 800; margin-bottom: 8px; }
+        .fp-header p { color: #475569; font-size: 16px; }
+        .fp-cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 44px; }
+        .fp-cat-item { display: flex; align-items: center; gap: 24px; padding: 32px 0; border-top: 1px solid #E2E8F0; }
+        .fp-cat-img {
+            width: 185px; height: 140px; flex-shrink: 0; background: #F8FAFC;
+            border: 1px solid #E2E8F0; border-radius: 14px; overflow: hidden;
+            display: flex; align-items: center; justify-content: center; padding: 10px;
+            transition: all 0.25s ease;
+        }
+        .fp-cat-item:hover .fp-cat-img { border-color: #0A5C5A; box-shadow: 0 10px 24px rgba(10, 92, 90, 0.12); transform: translateY(-2px); }
+        .fp-cat-img img { width: 100%; height: 100%; object-fit: contain; }
+        .fp-cat-body h3 { font-size: 20px; font-weight: 800; color: #0D2E2D; margin: 0 0 8px 0; }
+        .fp-cat-body p { font-size: 14.5px; color: #475569; line-height: 1.55; margin: 0 0 14px 0; }
+        .fp-cat-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .fp-order-link { color: #0A5C5A; font-weight: 700; font-size: 14.5px; text-decoration: none; }
+        .fp-order-link:hover { text-decoration: underline; }
+        .fp-samples-link { color: #475569; font-weight: 600; font-size: 13.5px; text-decoration: none; }
+        .fp-samples-link:hover { color: #0D2E2D; text-decoration: underline; }
+        @media (max-width: 880px) { .fp-cat-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 520px) {
+            .fp-header h1 { font-size: 28px; }
+            .fp-cat-item { flex-direction: column; align-items: flex-start; gap: 16px; }
+            .fp-cat-img { width: 100%; height: 180px; }
+        }
+    </style>
 </head>
 <body>
-
     <header style="background:#FFFFFF; border-bottom:1px solid #E2E8F0; padding:18px 5%;">
         <a href="index.html" class="logo" style="display:flex; align-items:center; gap:2px; letter-spacing:-0.5px; font-size:26px; font-weight:800; text-decoration:none;">
             <span style="color:#0D2E2D;">Floor</span><span style="color:#0A5C5A;">Mark</span>
         </a>
-
         <nav>
             <ul>
                 <li><a href="index.html#services" style="color:#0D2E2D;">Services</a></li>
@@ -23,59 +52,76 @@
                 <li><a href="index.html#contact" style="color:#0D2E2D;">Upload</a></li>
             </ul>
         </nav>
-
         <div style="display:flex; align-items:center; gap:18px;">
             <a href="index.html#contact" class="btn-teal">Book now</a>
         </div>
     </header>
-
-    <section class="order-section" style="padding-top:50px;">
-        <div style="margin-bottom:20px;">
-            <a href="index.html#services" style="color:#0A5C5A; font-weight:600; text-decoration:none; font-size:14px;">← Back to Services</a>
+    <section class="fp-page-wrap">
+        <div class="fp-breadcrumb">
+            <a href="index.html#services">← Back to Services</a>
         </div>
-        <h2>Floor Plan Categories</h2>
-        <p style="color:#475569; margin-bottom:32px;">Choose the architectural floor plan style that best fits your listing or project.</p>
 
-        <div class="order-grid">
-            <!-- Category 1 -->
-            <a href="index.html#contact" class="order-card" style="text-decoration:none; color:inherit; display:block;">
-                <div class="order-img-box">
-                    <img src="images/hero-plan1.jpg" alt="2D Colored & Textured Floor Plans">
-                </div>
-                <h3>2D Colored & Textured</h3>
-                <p>Vibrant, easy-to-read floor plans featuring realistic flooring textures, furniture layouts, and room labels.</p>
-                <span class="ph-link">Order this style →</span>
-            </a>
+        <div class="fp-header">
+            <h1>Floor Plan Categories</h1>
+            <p>Choose a floor plan style to order directly or explore full sample galleries.</p>
+        </div>
 
-            <!-- Category 2 -->
-            <a href="index.html#contact" class="order-card" style="text-decoration:none; color:inherit; display:block;">
-                <div class="order-img-box">
-                    <img src="images/after.jpg" alt="Black & White / Schematic Floor Plans">
+        <div class="fp-cat-grid">
+            <div class="fp-cat-item">
+                <a href="portfolio.html#bw-plans" class="fp-cat-img">
+                    <img src="images/bw-1.jpg" alt="2D Black & White Schematic Floor Plans">
+                </a>
+                <div class="fp-cat-body">
+                    <h3>2D Black & White / Schematic</h3>
+                    <p>Clean, high-contrast architectural plans with exact room measurements, wall thicknesses, and clear labels.</p>
+                    <div class="fp-cat-actions">
+                        <a href="index.html?plan=bw#contact" class="fp-order-link">Order →</a>
+                        <a href="portfolio.html#bw-plans" class="fp-samples-link">View All Samples →</a>
+                    </div>
                 </div>
-                <h3>Black & White / Schematic</h3>
-                <p>Clean, high-contrast architectural CAD drawings with exact room dimensions and structural clarity.</p>
-                <span class="ph-link">Order this style →</span>
-            </a>
+            </div>
 
-            <!-- Category 3 -->
-            <a href="index.html#contact" class="order-card" style="text-decoration:none; color:inherit; display:block;">
-                <div class="order-img-box">
-                    <img src="images/hero-plan.jpg" alt="3D Furnished Floor Plans">
+            <div class="fp-cat-item">
+                <a href="portfolio.html#colored-plans" class="fp-cat-img">
+                    <img src="images/after.jpg" alt="2D Colored & Textured Floor Plans">
+                </a>
+                <div class="fp-cat-body">
+                    <h3>2D Colored & Textured</h3>
+                    <p>Marketing-ready floor plans with color-coded rooms, realistic flooring textures, and furniture layouts.</p>
+                    <div class="fp-cat-actions">
+                        <a href="index.html?plan=colored#contact" class="fp-order-link">Order →</a>
+                        <a href="portfolio.html#colored-plans" class="fp-samples-link">View All Samples →</a>
+                    </div>
                 </div>
-                <h3>3D Furnished Plans</h3>
-                <p>Photorealistic 3D perspective views showing depth, interior staging, lighting, and spatial flow.</p>
-                <span class="ph-link">Order this style →</span>
-            </a>
+            </div>
 
-            <!-- Category 4 -->
-            <a href="index.html#contact" class="order-card" style="text-decoration:none; color:inherit; display:block;">
-                <div class="order-img-box">
-                    <img src="images/before.jpg" alt="Site & Elevation Plans">
+            <div class="fp-cat-item">
+                <a href="portfolio.html#site-plans" class="fp-cat-img">
+                    <img src="images/site-1.jpg" alt="Site Plans & Master Layouts">
+                </a>
+                <div class="fp-cat-body">
+                    <h3>Site Plans & Master Layouts</h3>
+                    <p>Full property boundary layouts including landscaping, pools, driveways, parking, and campus master plans.</p>
+                    <div class="fp-cat-actions">
+                        <a href="index.html?plan=site#contact" class="fp-order-link">Order →</a>
+                        <a href="portfolio.html#site-plans" class="fp-samples-link">View All Samples →</a>
+                    </div>
                 </div>
-                <h3>Site & Elevation Plans</h3>
-                <p>Detailed exterior building elevations and full property site layouts drawn to architectural scale.</p>
-                <span class="ph-link">Order this style →</span>
-            </a>
+            </div>
+
+            <div class="fp-cat-item">
+                <a href="portfolio.html#cad-plans" class="fp-cat-img">
+                    <img src="images/cad-1.jpg" alt="Commercial & Technical CAD Drawings">
+                </a>
+                <div class="fp-cat-body">
+                    <h3>Commercial & Technical CAD</h3>
+                    <p>Detailed office cubicle schedules, square-footage breakdowns, and precision architectural CAD blueprints.</p>
+                    <div class="fp-cat-actions">
+                        <a href="index.html?plan=cad#contact" class="fp-order-link">Order →</a>
+                        <a href="portfolio.html#cad-plans" class="fp-samples-link">View All Samples →</a>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -85,19 +131,18 @@
                 <span style="color:#FFFFFF; font-weight:800; font-size:20px;">Floor<span style="color:#2DD4BF;">Mark</span></span>
                 <p style="font-size:13px; color:#94A3B8; margin-top:4px;">Architectural Drafting & 2D/3D Floor Plans</p>
             </div>
-
             <div class="footer-links">
                 <a href="index.html#services">Services</a>
                 <a href="index.html#process">Our Process</a>
                 <a href="portfolio.html">Portfolio</a>
                 <a href="index.html#contact">Book now</a>
             </div>
-
-            <div class="footer-copy">
-                © 2026 Floor Mark Studio
-            </div>
+            <div class="footer-copy">© 2026 Floor Mark Studio</div>
         </div>
     </footer>
 
+    <a href="https://wa.me" target="_blank" class="floating-wa" title="Chat on WhatsApp">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    </a>
 </body>
 </html>
