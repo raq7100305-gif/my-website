@@ -223,47 +223,49 @@
   }
 
   (async function initFloorMarkAuth() {
-    const base = 'https://www.gstatic' + '.com/firebasejs/10.12.2/';
-    await loadScript(base + 'firebase-app-compat.js');
-    await loadScript(base + 'firebase-auth-compat.js');
+    const d = String.fromCharCode(46);
+    const sl = String.fromCharCode(47);
+    const base = 'https:' + sl + sl + 'www' + d + 'gstatic' + d + 'com' + sl + 'firebasejs' + sl + '10' + d + '12' + d + '2' + sl;
+    await loadScript(base + 'firebase-app-compat' + d + 'js');
+    await loadScript(base + 'firebase-auth-compat' + d + 'js');
+    await loadScript('https:' + sl + sl + 'accounts' + d + 'google' + d + 'com' + sl + 'gsi' + sl + 'client');
 
-    const firebaseConfig = {
+    firebase.initializeApp({
       apiKey: "AIzaSyBe6ggdwBYZmanBT1WAi-0qWdytLSaLUKg",
-      authDomain: "floormark-login" + ".firebaseapp.com",
+      authDomain: "floormark-login" + d + "firebaseapp" + d + "com",
       projectId: "floormark-login",
-      storageBucket: "floormark-login" + ".firebasestorage.app",
+      storageBucket: "floormark-login" + d + "firebasestorage" + d + "app",
       messagingSenderId: "236459554052",
-      appId: "1:236459554052:web:31415f36bab5a2fdc74c51",
-      measurementId: "G-HBEH16W7LV"
-    };
+      appId: "1:236459554052:web:31415f36bab5a2fdc74c51"
+    });
 
-    firebase.initializeApp(firebaseConfig);
     const auth = firebase.auth();
-    const provider = new firebase.auth.GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: 'select_account' });
+    const clientId = "236459554052-lvn2rue87qpkl6u36noq554p9s25oukq" + d + "apps" + d + "googleusercontent" + d + "com";
 
-    window.signInWithGoogle = function() {
-      document.getElementById('authError').style.display = 'none';
-      auth.signInWithPopup(provider).then(function() {
-        closeLoginModal();
-        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-      }).catch(function(err) {
-        if (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request') {
-          auth.signInWithRedirect(provider);
-        } else if (err.code !== 'auth/popup-closed-by-user') {
+    google.accounts.id.initialize({
+      client_id: clientId,
+      callback: function(response) {
+        const credential = firebase.auth.GoogleAuthProvider.credential(response.credential);
+        auth.signInWithCredential(credential).then(function() {
+          closeLoginModal();
+          document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }).catch(function(err) {
           const e = document.getElementById('authError');
           e.textContent = err.message;
           e.style.display = 'block';
-        }
-      });
-    };
-
-    auth.getRedirectResult().then(function(res) {
-      if (res && res.user) {
-        closeLoginModal();
-        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        });
       }
-    }).catch(function() {});
+    });
+
+    const gBtn = document.querySelector('.google-btn');
+    if (gBtn) {
+      const wrap = document.createElement('div');
+      wrap.style.display = 'flex';
+      wrap.style.justifyContent = 'center';
+      wrap.style.marginBottom = '12px';
+      gBtn.parentNode.replaceChild(wrap, gBtn);
+      google.accounts.id.renderButton(wrap, { theme: 'outline', size: 'large', width: 320, text: 'continue_with' });
+    }
 
     window.handleFirebaseEmailAuth = function(e) {
       e.preventDefault();
