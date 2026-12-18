@@ -296,3 +296,106 @@ nav ul { gap: 18px !important; }
         height: 95px;
     }
 }
+/* Complete Mobile Responsive Fixes */
+@media (max-width: 768px) {
+    /* Header Fix */
+    header {
+        padding: 12px 4% !important;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .logo {
+        font-size: 20px !important;
+    }
+    nav {
+        display: none !important;
+    }
+    header > div:last-child {
+        gap: 10px !important;
+    }
+    .btn-teal, .btn {
+        padding: 8px 16px !important;
+        font-size: 13px !important;
+    }
+    .signup-link {
+        font-size: 13px !important;
+    }
+
+    /* Hero Section Fix */
+    .hero-split {
+        flex-direction: column !important;
+        margin: 15px 4% !important;
+        min-height: auto !important;
+        border-radius: 16px !important;
+    }
+    .hero-left {
+        padding: 28px 20px !important;
+        text-align: center;
+    }
+    .hero-left h1 {
+        font-size: 26px !important;
+        line-height: 1.25 !important;
+    }
+    .hero-left p {
+        font-size: 14px !important;
+        margin-bottom: 20px !important;
+    }
+    .hero-actions {
+        justify-content: center !important;
+        gap: 14px !important;
+    }
+    .hero-right {
+        padding: 16px !important;
+    }
+    .hero-right img {
+        max-height: 250px !important;
+    }
+
+    /* What You Can Order Cards Fix */
+    .order-section {
+        margin: 35px auto !important;
+    }
+    .order-section h2, .ph-header h2, .section h2, .cta h2 {
+        font-size: 26px !important;
+    }
+    .order-grid {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+    }
+    .order-img-box {
+        height: 210px !important;
+    }
+
+    /* 4-Step Process Mobile Fix */
+    .process-horizontal {
+        margin: 45px auto !important;
+    }
+    .ph-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .ph-item {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 14px !important;
+        padding: 24px 0 !important;
+    }
+    .ph-visual {
+        width: 64px !important;
+        height: 64px !important;
+        border-radius: 12px !important;
+    }
+
+    /* Contact Form & Footer Fix */
+    .form-box {
+        padding: 20px 16px !important;
+    }
+    footer {
+        flex-direction: column !important;
+        text-align: center !important;
+        gap: 12px !important;
+    }
+    footer p {
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+    }
+}
