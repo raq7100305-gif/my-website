@@ -510,3 +510,173 @@ img, svg, iframe {
         padding: 14px;
     }
 }
+/* Modern Two-Column Contact Section */
+.order-cta-wrap {
+    background: #F1F5F4;
+    padding: 75px 5%;
+    margin-top: 50px;
+}
+.order-cta-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 48px;
+    align-items: center;
+}
+.cta-badge {
+    display: inline-block;
+    background: #E2ECEB;
+    color: #0A5C5A;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-bottom: 14px;
+}
+.cta-info h2 {
+    font-size: 36px;
+    color: #0D2E2D;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 14px;
+}
+.cta-info p {
+    color: #475569;
+    font-size: 16px;
+    margin-bottom: 24px;
+}
+.trust-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+.trust-item {
+    font-size: 15px;
+    color: #0D2E2D;
+}
+.direct-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.contact-pill {
+    background: #FFFFFF;
+    color: #0D2E2D;
+    padding: 10px 16px;
+    border-radius: 50px;
+    font-size: 13.5px;
+    font-weight: 600;
+    border: 1px solid #CBD5E1;
+    text-decoration: none;
+}
+.contact-pill.wa {
+    color: #0A5C5A;
+    border-color: #0A5C5A;
+}
+
+/* White Form Card */
+.modern-form {
+    background: #FFFFFF;
+    padding: 34px;
+    border-radius: 20px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 20px 45px rgba(13, 46, 45, 0.08);
+}
+.modern-form label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0D2E2D;
+    margin-bottom: 6px;
+}
+.modern-form input, .modern-form select, .modern-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #0D2E2D;
+    background: #F8FAFC;
+}
+.modern-form input:focus, .modern-form select:focus, .modern-form textarea:focus {
+    outline: none;
+    border-color: #0A5C5A;
+    background: #FFFFFF;
+}
+
+/* Hinges-Style Dark Footer */
+.modern-footer {
+    background: #1C1E1E;
+    color: #FFFFFF;
+    padding: 36px 5%;
+}
+.footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+.footer-links a {
+    color: #E2E8F0;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+.footer-links a:hover {
+    color: #2DD4BF;
+}
+.footer-copy {
+    color: #94A3B8;
+    font-size: 13px;
+}
+
+/* Floating WhatsApp Button */
+.floating-wa {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 56px;
+    height: 56px;
+    background: #0A5C5A;
+    color: #FFFFFF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(10, 92, 90, 0.35);
+    z-index: 999;
+    transition: transform 0.25s ease;
+}
+.floating-wa:hover {
+    transform: scale(1.08);
+    background: #074442;
+}
+
+@media (max-width: 850px) {
+    .order-cta-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .modern-form {
+        padding: 24px 18px;
+    }
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-links {
+        justify-content: center;
+    }
+}
