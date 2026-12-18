@@ -240,25 +240,31 @@
     firebase.initializeApp(firebaseConfig);
     const auth = firebase.auth();
     const provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
 
-        var isGoogleOpening = false;
     window.signInWithGoogle = function() {
-      if (isGoogleOpening) return;
-      isGoogleOpening = true;
       document.getElementById('authError').style.display = 'none';
       auth.signInWithPopup(provider).then(function() {
-        isGoogleOpening = false;
         closeLoginModal();
         document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
       }).catch(function(err) {
-        isGoogleOpening = false;
-        if (err.code !== 'auth/cancelled-popup-request' && err.code !== 'auth/popup-closed-by-user') {
-          var e = document.getElementById('authError');
+        if (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request') {
+          auth.signInWithRedirect(provider);
+        } else if (err.code !== 'auth/popup-closed-by-user') {
+          const e = document.getElementById('authError');
           e.textContent = err.message;
           e.style.display = 'block';
         }
       });
     };
+
+    auth.getRedirectResult().then(function(res) {
+      if (res && res.user) {
+        closeLoginModal();
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      }
+    }).catch(function() {});
+
     window.handleFirebaseEmailAuth = function(e) {
       e.preventDefault();
       const email = document.getElementById('authEmail').value;
@@ -308,23 +314,19 @@
           logoutBtn.style.display = 'inline-block';
           if (document.getElementById('orderEmail')) document.getElementById('orderEmail').value = user.email;
           if (user.displayName && document.getElementById('orderName')) document.getElementById('orderName').value = user.displayName;
-           } else {
-     if (hb) {
-       hb.textContent = 'Sign up';
-       hb.onclick = openLoginModal;
-     }
-     if (rb) {
-       rb.textContent = 'Upload your sketch →';
-       rb.onclick = openLoginModal;
-     }
-     if (lb) lb.style.display = 'none';
-   }
+        } else {
+          headerBtn.textContent = 'Sign up';
+          headerBtn.onclick = openLoginModal;
+          if (heroBtn) {
+            heroBtn.textContent = 'Upload your sketch →';
+            heroBtn.onclick = openLoginModal;
+          }
+          logoutBtn.style.display = 'none';
+        }
       }
     });
   })();
 </script>
-
-
 
 </body>
 </html>
