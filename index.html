@@ -50,7 +50,7 @@
             <p>Fast, 99% laser-measured floor plans, elevations, and CAD drafting with guaranteed 12-24 hour next-morning delivery.</p>
             <div class="hero-actions">
                 <a href="#services" class="btn-teal">Compare services</a>
-                <a href="javascript:void(0)" id="heroAuthBtn" onclick="openLoginModal()" class="text-arrow-link">Client login & upload →</a>
+                <a href="javascript:void(0)" id="heroAuthBtn" onclick="openLoginModal()" class="text-arrow-link">Upload your sketch →</a>
             </div>
         </div>
         <div class="hero-right">
@@ -241,17 +241,24 @@
     const auth = firebase.auth();
     const provider = new firebase.auth.GoogleAuthProvider();
 
+        var isGoogleOpening = false;
     window.signInWithGoogle = function() {
-      auth.signInWithPopup(provider).then(() => {
+      if (isGoogleOpening) return;
+      isGoogleOpening = true;
+      document.getElementById('authError').style.display = 'none';
+      auth.signInWithPopup(provider).then(function() {
+        isGoogleOpening = false;
         closeLoginModal();
         document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-      }).catch((error) => {
-        const errBox = document.getElementById('authError');
-        errBox.textContent = error.message;
-        errBox.style.display = 'block';
+      }).catch(function(err) {
+        isGoogleOpening = false;
+        if (err.code !== 'auth/cancelled-popup-request' && err.code !== 'auth/popup-closed-by-user') {
+          var e = document.getElementById('authError');
+          e.textContent = err.message;
+          e.style.display = 'block';
+        }
       });
     };
-
     window.handleFirebaseEmailAuth = function(e) {
       e.preventDefault();
       const email = document.getElementById('authEmail').value;
