@@ -18,11 +18,6 @@
 </style>
 </head>
 <body>
-    <div class="top-bar">
-        <a href="#services">About</a>
-        <a href="#process">Process</a>
-        <a href="#contact">Contact</a>
-    </div>
 
         <header style="background:#FFFFFF; border-bottom:1px solid #E2E8F0; padding:16px 5%;">
         <div class="logo" style="display:flex; align-items:center; gap:2px; letter-spacing:0;">
@@ -138,7 +133,7 @@
     </section>
 
     <section class="cta" id="contact">
-        <h2>Get Your First 2 Floor Plans FREE!</h2>
+        <h2>Order Your Custom 2D & 3D Floor Plans</h2>
         <p>Note: Log in or fill out the form below to upload your raw material directly to our email.</p>
         
         <form class="form-box" action="https://api.web3forms.com/submit" method="POST">
@@ -306,15 +301,17 @@
           logoutBtn.style.display = 'inline-block';
           if (document.getElementById('orderEmail')) document.getElementById('orderEmail').value = user.email;
           if (user.displayName && document.getElementById('orderName')) document.getElementById('orderName').value = user.displayName;
-        } else {
-          headerBtn.textContent = 'Client Login / Claim Free';
-          headerBtn.onclick = openLoginModal;
-          if (heroBtn) {
-            heroBtn.textContent = 'Client Login & Upload Sketch';
-            heroBtn.onclick = openLoginModal;
-          }
-          logoutBtn.style.display = 'none';
-        }
+           } else {
+     if (hb) {
+       hb.textContent = 'Sign up';
+       hb.onclick = openLoginModal;
+     }
+     if (rb) {
+       rb.textContent = 'Upload your sketch →';
+       rb.onclick = openLoginModal;
+     }
+     if (lb) lb.style.display = 'none';
+   }
       }
     });
   })();
