@@ -24,40 +24,44 @@
         <a href="#contact">Contact</a>
     </div>
 
-    <header>
+        <header style="background:#FFFFFF; border-bottom:1px solid #E2E8F0; padding:16px 5%;">
         <div class="logo" style="display:flex; align-items:center; gap:2px; letter-spacing:0;">
-            <span style="color:#FFFFFF;">Floor</span>
-            <svg width="22" height="24" viewBox="0 0 24 26" fill="none" xmlns="http://w3.org" style="margin: 0 1px;">
-                <path d="M12 2L2 12H9V24H15V12H22L12 2Z" fill="#E85D04"/>
+            <span style="color:#0D2E2D; font-weight:800;">Floor</span>
+            <svg width="22" height="24" viewBox="0 0 24 26" fill="none" style="margin: 0 1px;">
+                <path d="M12 2L2 12H9V24H15V12H22L12 2Z" fill="#0A5C5A"/>
             </svg>
-            <span style="color:#E85D04;">Mark</span>
+            <span style="color:#0A5C5A; font-weight:800;">Mark</span>
         </div>
 
         <nav>
             <ul>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#process">Our Process</a></li>
-                <li><a href="portfolio.html">Portfolio</a></li>
-                <li><a href="#contact">Upload</a></li>
+                <li><a href="#services" style="color:#0D2E2D;">Services</a></li>
+                <li><a href="#process" style="color:#0D2E2D;">Our Process</a></li>
+                <li><a href="portfolio.html" style="color:#0D2E2D;">Portfolio</a></li>
+                <li><a href="#contact" style="color:#0D2E2D;">Upload</a></li>
             </ul>
         </nav>
-        <div style="display:flex; align-items:center; gap:10px;">
-  <button type="button" id="headerAuthBtn" onclick="openLoginModal()" class="btn">Client Login / Claim Free</button>
-  <button type="button" id="logoutBtn" onclick="logoutUser()" class="btn" style="display:none; background:#334155;">Logout</button>
-</div>
+
+        <div style="display:flex; align-items:center; gap:18px;">
+            <a href="#contact" class="btn-teal">Book now</a>
+            <a href="javascript:void(0)" id="headerAuthBtn" onclick="openLoginModal()" class="signup-link">Sign up</a>
+            <button type="button" id="logoutBtn" onclick="logoutUser()" class="btn-teal" style="display:none; background:#334155 !important;">Logout</button>
+        </div>
     </header>
 
-       <section class="hero">
-        <div class="hero-content">
-            <h1>Architectural Designs & 2D/3D Floor Plans</h1>
-            <p>Fast, accurate floor plans with guaranteed 12-24 hour next-morning delivery.</p>
-            <button type="button" id="heroAuthBtn" onclick="openLoginModal()" class="btn">Client Login & Upload Sketch</button>
+    <section class="hero-split">
+        <div class="hero-left">
+            <h1>Architectural Designs & 2D/3D Floor Plans.</h1>
+            <p>Fast, 99% laser-measured floor plans, elevations, and CAD drafting with guaranteed 12-24 hour next-morning delivery.</p>
+            <div class="hero-actions">
+                <a href="#services" class="btn-teal">Compare services</a>
+                <a href="javascript:void(0)" id="heroAuthBtn" onclick="openLoginModal()" class="text-arrow-link">Client login & upload →</a>
+            </div>
         </div>
-        <div class="hero-image">
-            <img src="images/hero-plan.jpg" alt="2D and 3D Architectural Floor Plan Sample">
+        <div class="hero-right">
+            <img src="images/hero-plan.jpg" alt="Architectural Floor Plan">
         </div>
     </section>
-
     <section class="section" id="services">
         <h2>Our Capabilities & Services</h2>
         <p style="color:#64748B;">99% laser-measured precision tailored to your custom branding.</p>
