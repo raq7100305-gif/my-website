@@ -680,3 +680,88 @@ img, svg, iframe {
         justify-content: center;
     }
 }
+/* =========================================================
+   PREMIUM COMPACT & VIEWPORT-FIT POLISH (DESKTOP & LAPTOP)
+   ========================================================= */
+
+/* 1. Sleek & Compact Typography (No Oversized Heavy Headings) */
+.hero-left h1 {
+    font-size: 34px !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.6px;
+}
+.order-section h2,
+.ph-header h2,
+.ba-header h2,
+.cta-info h2,
+.fp-header h1 {
+    font-size: 28px !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.5px;
+}
+.order-card h3 {
+    font-size: 20px !important;
+}
+
+/* 2. Balanced Section Spacing (Fits Cleanly on One Screen) */
+.hero-split {
+    margin: 20px auto !important;
+    min-height: 360px !important;
+}
+.hero-left {
+    padding: 38px 42px !important;
+}
+.hero-right img {
+    max-height: 330px !important;
+}
+
+.order-section,
+.process-horizontal,
+.ba-premium {
+    margin: 45px auto !important;
+}
+.order-img-box {
+    height: 235px !important;
+    margin-bottom: 14px !important;
+}
+
+/* 3. Compact Before & After Boxes */
+.ba-card {
+    padding: 18px !important;
+    border-radius: 16px !important;
+}
+.ba-img-wrap {
+    height: 280px !important;
+    padding: 12px !important;
+}
+
+/* 4. Sleek Order Form Section (Fits Without Scrolling Cut-off) */
+.order-cta-wrap {
+    padding: 48px 5% !important;
+    margin-top: 35px !important;
+}
+.modern-form {
+    padding: 24px 26px !important;
+    border-radius: 16px !important;
+}
+.modern-form input,
+.modern-form select,
+.modern-form textarea {
+    padding: 9px 12px !important;
+    margin-bottom: 11px !important;
+}
+
+/* 5. Premium Header Style for Floor Plans Page */
+.fp-page-wrap {
+    margin: 30px auto 55px !important;
+}
+.fp-header {
+    background: linear-gradient(135deg, #F1F5F4 0%, #FFFFFF 100%);
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 26px 30px;
+    margin-bottom: 24px !important;
+}
+.fp-cat-item {
+    padding: 22px 0 !important;
+}
