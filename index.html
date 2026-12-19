@@ -96,13 +96,27 @@
                 </nav>
             </div>
 
-            <div style="display:flex; align-items:center; gap:12px;">
+                        <div style="display:flex; align-items:center; gap:12px; position:relative;">
                 <a href="javascript:void(0)" onclick="openLoginModal(false)" id="headerLoginLink" class="signup-link">Login</a>
-<a href="javascript:void(0)" onclick="openLoginModal(true)" id="headerAuthBtn" class="btn-teal" style="padding:9px 18px !important; border-radius:6px !important; font-size:13.5px !important;">Sign Up</a>
-                <button type="button" id="logoutBtn" onclick="logoutUser()" class="btn-teal" style="display:none; background:#334155 !important; padding:9px 16px !important; border-radius:6px !important;">Logout</button>
+                <a href="javascript:void(0)" onclick="openLoginModal(true)" id="headerAuthBtn" class="btn-teal" style="padding:9px 18px !important; border-radius:6px !important; font-size:13.5px !important;">Sign Up</a>
                 <span class="loc-pill">🌍 GLOBAL • USD</span>
+
+                <!-- Logged-In Profile Dropdown Card -->
+                <div id="userProfileCard" style="display:none; position:absolute; top:48px; right:0; width:260px; background:#141717; color:#FFFFFF; border:1px solid rgba(255,255,255,0.15); border-radius:14px; padding:16px; box-shadow:0 16px 36px rgba(0,0,0,0.35); z-index:2000; text-align:left;">
+                    <div style="display:flex; align-items:center; gap:10px; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.1);">
+                        <div style="width:38px; height:38px; border-radius:50%; background:#0A5C5A; color:#2DD4BF; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:16px;" id="profAvatar">M</div>
+                        <div style="overflow:hidden;">
+                            <div id="profName" style="font-weight:700; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Client Name</div>
+                            <div id="profEmail" style="font-size:11.5px; color:#94A3B8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">client@email.com</div>
+                        </div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin:12px 0;">
+                        <span style="background:rgba(45,212,191,0.15); color:#2DD4BF; font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:50px;">✓ Free Client Plan</span>
+                        <a href="#contact" onclick="document.getElementById('userProfileCard').style.display='none'" style="color:#FFFFFF; font-size:12px; font-weight:700; text-decoration:underline;">New Order →</a>
+                    </div>
+                    <button type="button" onclick="logoutUser()" style="width:100%; padding:8px; background:#334155; color:#FFFFFF; border:none; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;">Log out</button>
+                </div>
             </div>
-        </div>
 
         <div class="fm-sub-nav">
             <a href="bw-plans.html">2D B&amp;W / Schematic</a>
@@ -262,7 +276,8 @@
                     <div class="trust-item">✓ <strong>Unlimited Free Revisions</strong> Until 100% Satisfied</div>
                 </div>
                 <div class="direct-contacts">
-                    <a href="mailto:contact@floormarkstudio.com" class="contact-pill">✉ contact@floormarkstudio.com</a>
+                   <a href="https://google.com" target="_blank" class="contact-pill">✉ contact@floormarkstudio.com</a>
+
                     <a href="https://wa.me" target="_blank" class="contact-pill wa">☎ WhatsApp: +92-371-4709707</a>
                 </div>
             </div>
@@ -312,12 +327,13 @@
             <div>
                 <span style="color:#FFFFFF; font-weight:800; font-size:22px;">Floor<span style="color:#2DD4BF;">Mark</span></span>
                 <p style="font-size:13.5px; color:#94A3B8; line-height:1.6; margin:12px 0 18px;">Professional architectural drafting, made simple. Trusted by real estate professionals worldwide.</p>
-                <div style="display:flex; gap:10px;">
+                                <div style="display:flex; gap:10px;">
                     <a href="https://linkedin.com" target="_blank" class="social-badge-btn" title="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
                     <a href="https://facebook.com" target="_blank" class="social-badge-btn" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z"/></svg></a>
                     <a href="https://instagram.com" target="_blank" class="social-badge-btn" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg></a>
                     <a href="https://pinterest.com" target="_blank" class="social-badge-btn" title="Pinterest"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9.04 21.54c.96.29 1.93.46 2.96.46a10 10 0 0 0 10-10A10 10 0 0 0 12 2 10 10 0 0 0 2 12c0 4.25 2.67 7.9 6.44 9.34-.09-.78-.18-1.99 0-2.85l1.15-4.88s-.29-.58-.29-1.45c0-1.36.79-2.37 1.77-2.37.84 0 1.24.63 1.24 1.38 0 .84-.53 2.1-.81 3.27-.23.98.49 1.78 1.46 1.78 1.75 0 3.1-1.85 3.1-4.51 0-2.36-1.7-4.01-4.12-4.01-2.81 0-4.45 2.1-4.45 4.28 0 .85.33 1.76.73 2.25.08.1.09.19.07.29l-.27 1.11c-.04.18-.15.22-.34.13-1.25-.58-2.03-2.41-2.03-3.88 0-3.16 2.3-6.06 6.62-6.06 3.47 0 6.17 2.48 6.17 5.79 0 3.45-2.18 6.23-5.2 6.23-1.01 0-1.97-.53-2.3-1.15l-.62 2.38c-.23.87-.84 1.96-1.25 2.62z"/></svg></a>
                 </div>
+
             </div>
             <div class="bb-f-col">
                 <h4>Services</h4>
@@ -343,8 +359,9 @@
                 <h4>Company</h4>
                 <ul>
                     <li><a href="#contact">Contact Us</a></li>
-                    <li><a href="mailto:contact@floormarkstudio.com">contact@floormarkstudio.com</a></li>
-                    <li><a href="https://wa.me" target="_blank">WhatsApp Support</a></li>
+                    <li><a href="https://google.com" target="_blank">contact@floormarkstudio.com</a></li>
+<li><a href="https://wa.me" target="_blank">WhatsApp Support</a></li>
+
                     <li><a href="javascript:void(0)" onclick="openLoginModal(false)">Client Login</a></li>
 
                 </ul>
@@ -359,6 +376,12 @@
             </div>
         </div>
     </footer>
+        <!-- Floating Email Button (Above WhatsApp) -->
+    <a href="https://google.com" target="_blank" title="Email Us via Gmail" style="position:fixed; bottom:90px; right:24px; width:54px; height:54px; background:#0D2E2D; color:#2DD4BF; border:1px solid rgba(45,212,191,0.45); border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(0,0,0,0.25); z-index:999; text-decoration:none;">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    </a>
+
+    <!-- Floating WhatsApp Button -->
     <a href="https://wa.me" target="_blank" class="floating-wa" title="Chat on WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg></a>
 
     <div id="legalModal" class="modal">
