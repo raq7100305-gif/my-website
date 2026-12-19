@@ -6,8 +6,21 @@
     <title>2D Black & White / Schematic Floor Plans | Floor Mark Studio</title>
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
     <link rel="apple-touch-icon" href="/favicon.png">
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=6">
     <style>
+        .fm-header-wrap { position: sticky; top: 0; z-index: 1000; background: #FFFFFF; box-shadow: 0 2px 12px rgba(13,46,45,0.05); display: block !important; width: 100% !important; }
+        .fm-top-nav { display: flex !important; justify-content: space-between; align-items: center; padding: 14px 5%; border-bottom: 1px solid #E2E8F0; width: 100%; }
+        .fm-top-nav nav ul li a, .loc-pill { white-space: nowrap; }
+        .fm-sub-nav { background: #0D2E2D; padding: 10px 5%; display: flex !important; justify-content: center; gap: 28px; flex-wrap: wrap; width: 100%; }
+        .fm-sub-nav a { color: #E2ECEB; font-size: 12px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; text-decoration: none; transition: 0.2s; }
+        .fm-sub-nav a:hover, .fm-sub-nav a.active { color: #2DD4BF; }
+        .loc-pill { display: inline-flex; align-items: center; gap: 6px; background: #F1F5F4; border: 1px solid #CBD5E1; color: #0D2E2D; font-size: 11.5px; font-weight: 700; padding: 6px 12px; border-radius: 6px; }
+        .bb-footer { background: #141717; color: #E2E8F0; padding: 48px 5% 26px; }
+        .bb-footer-cols { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 36px; padding-bottom: 34px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .bb-f-col h4 { color: #FFFFFF; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
+        .bb-f-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
+        .bb-f-col ul li a { color: #94A3B8; font-size: 13.5px; text-decoration: none; transition: 0.2s; }
+        .bb-f-col ul li a:hover { color: #2DD4BF; }
         .gal-wrap { max-width: 1200px; margin: 35px auto 60px; padding: 0 5%; }
         .gal-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 24px; }
         .gal-back { color: #0A5C5A; font-weight: 700; font-size: 14px; text-decoration: none; }
@@ -15,53 +28,71 @@
         .gal-title { font-size: 28px; color: #0D2E2D; font-weight: 800; margin: 4px 0; }
         .gal-sub { color: #475569; font-size: 15px; }
         .gal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-        .gal-card {
-            background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px;
-            overflow: hidden; cursor: pointer; transition: all 0.25s ease;
-            display: flex; flex-direction: column;
-        }
+        .gal-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; overflow: hidden; cursor: pointer; transition: all 0.25s ease; display: flex; flex-direction: column; }
         .gal-card:hover { border-color: #0A5C5A; box-shadow: 0 12px 26px rgba(13, 46, 45, 0.1); transform: translateY(-3px); }
-        .gal-img-box {
-            height: 230px; background: #F8FAFC; padding: 14px;
-            display: flex; align-items: center; justify-content: center;
-        }
+        .gal-img-box { height: 230px; background: #F8FAFC; padding: 14px; display: flex; align-items: center; justify-content: center; }
         .gal-img-box img { width: 100%; height: 100%; object-fit: contain; }
-        .gal-caption {
-            padding: 12px 16px; border-top: 1px solid #F1F5F4;
-            display: flex; justify-content: space-between; align-items: center;
-            font-size: 13.5px; font-weight: 700; color: #0D2E2D;
-        }
+        .gal-caption { padding: 12px 16px; border-top: 1px solid #F1F5F4; display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 700; color: #0D2E2D; }
         .gal-caption span { color: #0A5C5A; font-size: 12.5px; font-weight: 600; }
-        .lightbox {
-            display: none; position: fixed; inset: 0; background: rgba(13, 46, 45, 0.92);
-            z-index: 9999; justify-content: center; align-items: center; padding: 24px;
-        }
+        .lightbox { display: none; position: fixed; inset: 0; background: rgba(13, 46, 45, 0.92); z-index: 9999; justify-content: center; align-items: center; padding: 24px; }
         .lightbox img { max-width: 92%; max-height: 88vh; background: #FFFFFF; padding: 12px; border-radius: 12px; }
-        .lightbox-close {
-            position: absolute; top: 18px; right: 26px; color: #FFFFFF;
-            font-size: 34px; font-weight: bold; cursor: pointer; background: none; border: none;
+        @media (max-width: 960px) {
+            .bb-footer-cols { grid-template-columns: repeat(2, 1fr); }
+            .gal-grid { grid-template-columns: repeat(2, 1fr); }
+            .fm-top-nav { flex-wrap: wrap; gap: 10px; padding: 12px 4%; }
+            .fm-top-nav > div:first-child { width: 100%; justify-content: space-between; gap: 12px !important; }
+            .fm-top-nav nav ul { display: flex; gap: 12px; padding: 0; margin: 0; list-style: none; overflow-x: auto; }
+            .fm-top-nav > div:last-child { width: 100%; justify-content: flex-end; }
+            .fm-sub-nav { display: flex !important; justify-content: flex-start; overflow-x: auto; white-space: nowrap; flex-wrap: nowrap; gap: 18px; padding: 10px 4%; -webkit-overflow-scrolling: touch; }
+            .fm-sub-nav::-webkit-scrollbar { display: none; }
         }
-        @media (max-width: 900px) { .gal-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 560px) { .gal-grid { grid-template-columns: 1fr; } .gal-title { font-size: 23px; } }
+        @media (max-width: 560px) { .bb-footer-cols, .gal-grid { grid-template-columns: 1fr; } .gal-title { font-size: 23px; } }
     </style>
 </head>
 <body>
-    <header style="background:#FFFFFF; border-bottom:1px solid #E2E8F0; padding:18px 5%;">
-        <a href="index.html" class="logo" style="display:flex; align-items:center; gap:2px; letter-spacing:-0.5px; font-size:26px; font-weight:800; text-decoration:none;">
-            <span style="color:#0D2E2D;">Floor</span><span style="color:#0A5C5A;">Mark</span>
-        </a>
-        <nav>
-            <ul>
-                <li><a href="index.html#services" style="color:#0D2E2D;">Services</a></li>
-                <li><a href="index.html#process" style="color:#0D2E2D;">Our Process</a></li>
-                <li><a href="portfolio.html" style="color:#0D2E2D;">Portfolio</a></li>
-                <li><a href="#contact" style="color:#0D2E2D;">Upload</a></li>
-            </ul>
-        </nav>
-        <div style="display:flex; align-items:center; gap:18px;">
-            <a href="#contact" class="btn-teal">Book now</a>
+    <div class="fm-header-wrap">
+        <div class="fm-top-nav">
+            <div style="display:flex; align-items:center; gap:28px;">
+                <a href="index.html" class="logo" style="display:flex; align-items:center; gap:2px; letter-spacing:-0.5px; font-size:26px; font-weight:800; text-decoration:none;">
+                    <span style="color:#0D2E2D;">Floor</span><span style="color:#0A5C5A;">Mark</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="floor-plans.html" style="color:#0D2E2D; font-weight:600;">Services</a></li>
+                        <li><a href="index.html#process" style="color:#0D2E2D; font-weight:600;">Our Process</a></li>
+                        <li><a href="portfolio.html" style="color:#0D2E2D; font-weight:600;">Portfolio</a></li>
+                        <li><a href="#contact" style="color:#0D2E2D; font-weight:600;">Contact Us</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px; position:relative;">
+                <a href="javascript:void(0)" onclick="openLoginModal(false)" id="headerLoginLink" class="signup-link">Login</a>
+                <a href="javascript:void(0)" onclick="openLoginModal(true)" id="headerAuthBtn" class="btn-teal" style="padding:9px 18px !important; border-radius:6px !important; font-size:13.5px !important;">Sign Up</a>
+                <span class="loc-pill">🌍 GLOBAL • USD</span>
+                <div id="userProfileCard" style="display:none; position:absolute; top:48px; right:0; width:260px; background:#141717; color:#FFFFFF; border:1px solid rgba(255,255,255,0.15); border-radius:14px; padding:16px; box-shadow:0 16px 36px rgba(0,0,0,0.35); z-index:2000; text-align:left;">
+                    <div style="display:flex; align-items:center; gap:10px; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.1);">
+                        <div style="width:38px; height:38px; border-radius:50%; background:#0A5C5A; color:#2DD4BF; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:16px;" id="profAvatar">M</div>
+                        <div style="overflow:hidden;">
+                            <div id="profName" style="font-weight:700; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Client Name</div>
+                            <div id="profEmail" style="font-size:11.5px; color:#94A3B8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">client@email.com</div>
+                        </div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin:12px 0;">
+                        <span style="background:rgba(45,212,191,0.15); color:#2DD4BF; font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:50px;">✓ Free Client Plan</span>
+                        <a href="#contact" onclick="document.getElementById('userProfileCard').style.display='none'" style="color:#FFFFFF; font-size:12px; font-weight:700; text-decoration:underline;">New Order →</a>
+                    </div>
+                    <button type="button" onclick="logoutUser()" style="width:100%; padding:8px; background:#334155; color:#FFFFFF; border:none; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;">Log out</button>
+                </div>
+            </div>
         </div>
-    </header>
+        <div class="fm-sub-nav">
+            <a href="bw-plans.html" class="active">2D B&amp;W / Schematic</a>
+            <a href="colored-plans.html">2D Colored &amp; Textured</a>
+            <a href="3d-plans.html">3D Furnished Plans</a>
+            <a href="site-plans.html">Site Plans &amp; Master Layouts</a>
+            <a href="cad-plans.html">Commercial &amp; Technical CAD</a>
+        </div>
+    </div>
     <section class="gal-wrap">
         <div class="gal-top">
             <div>
@@ -127,6 +158,7 @@
             </div>
         </div>
     </section>
+
     <section class="order-cta-wrap" id="contact">
         <div class="order-cta-container">
             <div class="cta-info">
@@ -139,18 +171,18 @@
                     <div class="trust-item">✓ <strong>Unlimited Free Revisions</strong> Until 100% Satisfied</div>
                 </div>
                 <div class="direct-contacts">
-                    <a href="mailto:contact@floormarkstudio.com" class="contact-pill">✉ contact@floormarkstudio.com</a>
-                    <a href="https://wa.me" target="_blank" class="contact-pill wa">☎ WhatsApp: +92-371-4709707</a>
+                    <a href="javascript:void(0)" onclick="openGmail()" class="contact-pill">✉ contact@floormarkstudio.com</a>
+                    <a href="javascript:void(0)" onclick="openWA()" class="contact-pill wa">☎ WhatsApp: +92-371-4709707</a>
                 </div>
             </div>
 
-            <form class="modern-form" action="https://web3forms.com" method="POST">
+            <form id="fmOrderForm" class="modern-form" method="POST">
                 <input type="hidden" name="access_key" value="60e2760b-5d54-480c-a8c9-ca9af5b69a4c">
                 <input type="hidden" name="subject" value="New 2D B&W Floor Plan Order - Floor Mark">
                 <label>Your Name / Agency:</label>
-                <input type="text" name="name" required placeholder="e.g. Sarah Jenkins / Apex Realty">
+                <input type="text" id="orderName" name="name" required placeholder="e.g. Sarah Jenkins / Apex Realty">
                 <label>Work Email:</label>
-                <input type="email" name="email" required placeholder="sarah@agency.com">
+                <input type="email" id="orderEmail" name="email" required placeholder="sarah@agency.com">
                 <label>Plan Type:</label>
                 <select name="plan_type">
                     <option value="2D Black & White / Schematic Plan" selected>2D Black & White / Schematic Plan</option>
@@ -164,55 +196,109 @@
             </form>
         </div>
     </section>
+    <section class="gal-wrap">
+        <div class="gal-top">
+            <div>
+                <a href="floor-plans.html" class="gal-back">← Back to Categories</a>
+                <h1 class="gal-title">2D Black & White / Schematic Plans</h1>
+                <p class="gal-sub">Click any floor plan to zoom in and inspect full dimensions & CAD linework.</p>
+            </div>
+            <a href="#contact" class="btn-teal">Order This Style →</a>
+        </div>
 
-            <footer class="modern-footer" style="padding: 40px 5% 28px;">
-        <div style="max-width: 1200px; margin: 0 auto;">
-            <div class="footer-inner" style="padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.1);">
-                <div class="footer-brand">
-                    <span style="color:#FFFFFF; font-weight:800; font-size:22px;">Floor<span style="color:#2DD4BF;">Mark</span></span>
-                    <p style="font-size:13px; color:#94A3B8; margin-top:4px;">Architectural Drafting & 2D/3D Floor Plans</p>
+        <div class="gal-grid">
+            <div class="gal-card" onclick="openLightbox('images/bw-1.jpg')">
+                <div class="gal-img-box"><img src="images/bw-1.jpg" alt="Multi-Level House & Loft Plan"></div>
+                <div class="gal-caption">Multi-Level House + Loft & Backyard <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/bw-2.jpg')">
+                <div class="gal-img-box"><img src="images/bw-2.jpg" alt="Hand-Drawn Field Sketch"></div>
+                <div class="gal-caption">Hand-Drawn Field Survey Sketch <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/bw-3.jpg')">
+                <div class="gal-img-box"><img src="images/bw-3.jpg" alt="84m2 Single-Level Floor Plan"></div>
+                <div class="gal-caption">Single-Level Apartment (84 m²) <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/bw-4.jpg')">
+                <div class="gal-img-box"><img src="images/bw-4.jpg" alt="Two-Story Family Home Plan"></div>
+                <div class="gal-caption">Two-Story Family Residence <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/bw-5.jpg')">
+                <div class="gal-img-box"><img src="images/bw-5.jpg" alt="Commercial Office Layout"></div>
+                <div class="gal-caption">Commercial Office (5,724 sq. ft.) <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/bw-6.jpg')">
+                <div class="gal-img-box"><img src="images/bw-6.jpg" alt="London NW1 Townhouse Plan"></div>
+                <div class="gal-caption">London NW1 Townhouse Plan <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/bw-7.jpg')">
+                <div class="gal-img-box"><img src="images/bw-7.jpg" alt="Matterport Scan to 2D Plan 1"></div>
+                <div class="gal-caption">Matterport 3D to 2D Plan (Case 1) <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/bw-8.jpg')">
+                <div class="gal-img-box"><img src="images/bw-8.jpg" alt="Matterport Scan to 2D Plan 2"></div>
+                <div class="gal-caption">Matterport 3D to 2D Plan (Case 2) <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/bw-9.jpg')">
+                <div class="gal-img-box"><img src="images/bw-9.jpg" alt="Ground & First Floor Schematic"></div>
+                <div class="gal-caption">Ground & First Floor CAD Plan <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/bw-10.jpg')">
+                <div class="gal-img-box"><img src="images/bw-10.jpg" alt="Highbury New Park 84m2 Plan"></div>
+                <div class="gal-caption">Highbury New Park (84 m²) <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/bw-11.jpg')">
+                <div class="gal-img-box"><img src="images/bw-11.jpg" alt="3-Bedroom House & Garage Plan"></div>
+                <div class="gal-caption">3-Bed Residence, Garage & Shed <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/bw-12.jpg')">
+                <div class="gal-img-box"><img src="images/bw-12.jpg" alt="Executive Office Suite Plan"></div>
+                <div class="gal-caption">Executive Office Suite (677 sq. ft.) <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/bw-13.jpg')">
+                <div class="gal-img-box"><img src="images/bw-13.jpg" alt="Multi-Balcony Schematic Layout"></div>
+                <div class="gal-caption">Multi-Balcony Apartment Schematic <span>Zoom ↗</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="order-cta-wrap" id="contact">
+        <div class="order-cta-container">
+            <div class="cta-info">
+                <span class="cta-badge">START YOUR PROJECT</span>
+                <h2>Order Your Custom 2D & 3D Floor Plans</h2>
+                <p>Send us your rough hand sketch, PDF blueprint, or Matterport/CubiCasa link. Receive market-ready plans by tomorrow morning.</p>
+                <div class="trust-list">
+                    <div class="trust-item">✓ <strong>12–24 Hour Turnaround</strong> (Next-Morning Delivery)</div>
+                    <div class="trust-item">✓ <strong>99% Laser-Measured Precision</strong> & Custom Branding</div>
+                    <div class="trust-item">✓ <strong>Unlimited Free Revisions</strong> Until 100% Satisfied</div>
                 </div>
-
-                <div class="footer-links">
-                    <a href="index.html#services">Services</a>
-                    <a href="index.html#process">Our Process</a>
-                    <a href="portfolio.html">Portfolio</a>
-                    <a href="#contact">Book now</a>
+                <div class="direct-contacts">
+                    <a href="javascript:void(0)" onclick="openGmail()" class="contact-pill">✉ contact@floormarkstudio.com</a>
+                    <a href="javascript:void(0)" onclick="openWA()" class="contact-pill wa">☎ WhatsApp: +92-371-4709707</a>
                 </div>
             </div>
 
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; padding-top:20px;">
-                <div class="footer-copy">© 2026 Floor Mark Studio. All rights reserved.</div>
-
-                <div style="display:flex; align-items:center; gap:10px;">
-                    <span style="font-size:12.5px; color:#94A3B8; font-weight:600; margin-right:4px;">Follow us:</span>
-                    <a href="https://linkedin.com" target="_blank" class="social-badge-btn" title="LinkedIn">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                    </a>
-                    <a href="https://facebook.com" target="_blank" class="social-badge-btn" title="Facebook">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z"/></svg>
-                    </a>
-                    <a href="https://instagram.com" target="_blank" class="social-badge-btn" title="Instagram">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
-                    </a>
-                    <a href="https://pinterest.com" target="_blank" class="social-badge-btn" title="Pinterest">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.04 21.54c.96.29 1.93.46 2.96.46a10 10 0 0 0 10-10A10 10 0 0 0 12 2 10 10 0 0 0 2 12c0 4.25 2.67 7.9 6.44 9.34-.09-.78-.18-1.99 0-2.85l1.15-4.88s-.29-.58-.29-1.45c0-1.36.79-2.37 1.77-2.37.84 0 1.24.63 1.24 1.38 0 .84-.53 2.1-.81 3.27-.23.98.49 1.78 1.46 1.78 1.75 0 3.1-1.85 3.1-4.51 0-2.36-1.7-4.01-4.12-4.01-2.81 0-4.45 2.1-4.45 4.28 0 .85.33 1.76.73 2.25.08.1.09.19.07.29l-.27 1.11c-.04.18-.15.22-.34.13-1.25-.58-2.03-2.41-2.03-3.88 0-3.16 2.3-6.06 6.62-6.06 3.47 0 6.17 2.48 6.17 5.79 0 3.45-2.18 6.23-5.2 6.23-1.01 0-1.97-.53-2.3-1.15l-.62 2.38c-.23.87-.84 1.96-1.25 2.62z"/></svg>
-                    </a>
-                </div>
-            </div>
+            <form id="fmOrderForm" class="modern-form" method="POST">
+                <input type="hidden" name="access_key" value="60e2760b-5d54-480c-a8c9-ca9af5b69a4c">
+                <input type="hidden" name="subject" value="New 2D B&W Floor Plan Order - Floor Mark">
+                <label>Your Name / Agency:</label>
+                <input type="text" id="orderName" name="name" required placeholder="e.g. Sarah Jenkins / Apex Realty">
+                <label>Work Email:</label>
+                <input type="email" id="orderEmail" name="email" required placeholder="sarah@agency.com">
+                <label>Plan Type:</label>
+                <select name="plan_type">
+                    <option value="2D Black & White / Schematic Plan" selected>2D Black & White / Schematic Plan</option>
+                    <option value="2D Colored & Textured Floor Plan">2D Colored & Textured Floor Plan</option>
+                    <option value="3D Furnished Floor Plan">3D Furnished Floor Plan</option>
+                    <option value="Building Elevations / Site Plan">Building Elevations / Site Plan</option>
+                </select>
+                <label>Matterport / Google Drive Link & Project Notes:</label>
+                <textarea name="message" rows="3" required placeholder="Paste Matterport, CubiCasa, or Google Drive link of your sketch/files..."></textarea>
+                <button type="submit" class="btn-teal" style="width:100%; text-align:center;">Submit Order & Send to Email →</button>
+            </form>
         </div>
-    </footer>
-
-
-        <div id="imgLightbox" class="lightbox" style="overflow:auto; flex-direction:column;">
-        <div style="position:fixed; top:16px; right:24px; display:flex; gap:10px; z-index:10001;">
-            <button type="button" onclick="zoomImg(0.4)" style="background:#0A5C5A; color:#fff; border:none; padding:8px 16px; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer;">Zoom +</button>
-            <button type="button" onclick="zoomImg(-0.4)" style="background:#334155; color:#fff; border:none; padding:8px 16px; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer;">Zoom −</button>
-            <button type="button" onclick="closeLightbox()" style="background:#DC2626; color:#fff; border:none; padding:8px 16px; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer;">Close ×</button>
-        </div>
-        <img id="lightboxImg" src="" alt="Full Size Floor Plan" onclick="toggleZoom()" style="cursor:zoom-in; transition:transform 0.2s ease; transform-origin:top center; margin-top:40px;">
-    </div>
-
+    </section>
     <script>
         let currentZoom = 1;
         function openLightbox(src) {
@@ -223,19 +309,126 @@
             img.style.cursor = 'zoom-in';
             document.getElementById('imgLightbox').style.display = 'flex';
         }
-        function closeLightbox() {
-            document.getElementById('imgLightbox').style.display = 'none';
-        }
+        function closeLightbox() { document.getElementById('imgLightbox').style.display = 'none'; }
         function zoomImg(step) {
             currentZoom = Math.min(2.6, Math.max(0.8, currentZoom + step));
             const img = document.getElementById('lightboxImg');
             img.style.transform = 'scale(' + currentZoom + ')';
             img.style.cursor = currentZoom > 1 ? 'zoom-out' : 'zoom-in';
         }
-        function toggleZoom() {
-            zoomImg(currentZoom === 1 ? 0.8 : -(currentZoom - 1));
+        function toggleZoom() { zoomImg(currentZoom === 1 ? 0.8 : -(currentZoom - 1)); }
+
+        function openGmail() {
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            if (isMobile) {
+                window.location.href = 'mailto:contact@floormarkstudio.com';
+            } else {
+                const d = String.fromCharCode(46), sl = String.fromCharCode(47);
+                const u = 'https:' + sl + sl + 'mail' + d + 'google' + d + 'com' + sl + 'mail' + sl + '?view=cm&fs=1&to=contact@floormarkstudio.com';
+                window.open(u, '_blank');
+            }
+        }
+        function openWA() {
+            const w = ['https:', '', 'wa.me', '923714709707'].join('/');
+            window.open(w, '_blank');
+        }
+        function openSocial(platform) {
+            const d = String.fromCharCode(46), sl = String.fromCharCode(47);
+            const p = 'https:' + sl + sl + 'www' + d;
+            if (platform === 'li') window.open(p + 'linkedin' + d + 'com' + sl + 'company' + sl + 'floormarkstudio' + sl, '_blank');
+            if (platform === 'fb') window.open(p + 'facebook' + d + 'com' + sl + 'profile' + d + 'php?id=61597508051747', '_blank');
+            if (platform === 'pi') window.open(p + 'pinterest' + d + 'com' + sl + 'floormarkstudio' + sl, '_blank');
+        }
+        const orderForm = document.getElementById('fmOrderForm');
+        if (orderForm) {
+            const d = String.fromCharCode(46), sl = String.fromCharCode(47);
+            orderForm.action = 'https:' + sl + sl + 'api' + d + 'web3forms' + d + 'com' + sl + 'submit';
         }
     </script>
 
+    <script>
+        let isSignUp = true;
+        function openLoginModal(signUpMode) { isSignUp = (signUpMode !== false); updateAuthModalUI(); document.getElementById('loginModal').style.display = 'flex'; }
+        function closeLoginModal() { document.getElementById('loginModal').style.display = 'none'; }
+        function toggleAuthMode() { isSignUp = !isSignUp; updateAuthModalUI(); }
+        function updateAuthModalUI() {
+            document.getElementById('nameFieldGroup').style.display = isSignUp ? 'block' : 'none';
+            document.getElementById('authSubtitle').textContent = isSignUp ? 'Create a free client account' : 'Sign in to your client account';
+            document.getElementById('authSubmitBtn').textContent = isSignUp ? 'Create Account' : 'Login';
+            document.getElementById('toggleText').textContent = isSignUp ? 'Already have an account?' : "Don't have an account?";
+            document.getElementById('toggleLink').textContent = isSignUp ? 'Login' : 'Create Account';
+            document.getElementById('authError').style.display = 'none';
+        }
+        function openLegalModal(type) {
+            document.getElementById('legalTitle').textContent = type === 'privacy' ? 'Privacy Policy' : 'Terms of Service';
+            document.getElementById('legalBody').textContent = type === 'privacy'
+                ? 'At Floor Mark Studio, all architectural sketches, Matterport scans, and client property details remain 100% confidential. We only use your contact information to deliver your floor plan orders.'
+                : 'Standard delivery time is 12–24 hours from order confirmation. All floor plans include unlimited minor revisions to ensure 100% satisfaction with layout accuracy and branding.';
+            document.getElementById('legalModal').style.display = 'flex';
+        }
+        function loadScript(src) {
+            return new Promise((r) => { const s = document.createElement('script'); s.src = src; s.onload = r; document.head.appendChild(s); });
+        }
+        (async function initFloorMarkAuth() {
+            const d = String.fromCharCode(46), sl = String.fromCharCode(47);
+            const base = 'https:' + sl + sl + 'www' + d + 'gstatic' + d + 'com' + sl + 'firebasejs' + sl + '10' + d + '12' + d + '2' + sl;
+            await loadScript(base + 'firebase-app-compat' + d + 'js');
+            await loadScript(base + 'firebase-auth-compat' + d + 'js');
+            await loadScript('https:' + sl + sl + 'accounts' + d + 'google' + d + 'com' + sl + 'gsi' + sl + 'client');
+            firebase.initializeApp({
+                apiKey: "AIzaSyBe6ggdwBYZmanBT1WAi-0qWdytLSaLUKg",
+                authDomain: "floormark-login" + d + "firebaseapp" + d + "com",
+                projectId: "floormark-login",
+                storageBucket: "floormark-login" + d + "firebasestorage" + d + "app",
+                messagingSenderId: "236459554052",
+                appId: "1:236459554052:web:31415f36bab5a2fdc74c51"
+            });
+            const auth = firebase.auth();
+            const clientId = "236459554052-lvn2rue87qpkl6u36noq554p9s25oukq" + d + "apps" + d + "googleusercontent" + d + "com";
+            google.accounts.id.initialize({
+                client_id: clientId,
+                callback: function(response) {
+                    const cred = firebase.auth.GoogleAuthProvider.credential(response.credential);
+                    auth.signInWithCredential(cred).then(() => { closeLoginModal(); document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); })
+                    .catch((err) => { const e = document.getElementById('authError'); e.textContent = err.message; e.style.display = 'block'; });
+                }
+            });
+            google.accounts.id.renderButton(document.getElementById('googleBtnWrap'), { theme: 'outline', size: 'large', width: 320, text: 'continue_with' });
+            window.handleFirebaseEmailAuth = function(e) {
+                e.preventDefault();
+                const email = document.getElementById('authEmail').value, password = document.getElementById('authPassword').value, name = document.getElementById('authName').value;
+                const errBox = document.getElementById('authError'); errBox.style.display = 'none';
+                if (isSignUp) {
+                    auth.createUserWithEmailAndPassword(email, password).then((c) => { if (name) return c.user.updateProfile({ displayName: name }); })
+                    .then(() => { closeLoginModal(); document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); })
+                    .catch((err) => { errBox.textContent = err.message; errBox.style.display = 'block'; });
+                } else {
+                    auth.signInWithEmailAndPassword(email, password).then(() => { closeLoginModal(); document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); })
+                    .catch((err) => { errBox.textContent = err.message; errBox.style.display = 'block'; });
+                }
+            };
+            window.logoutUser = function() { auth.signOut(); };
+            auth.onAuthStateChanged((user) => {
+                const signUpBtn = document.getElementById('headerAuthBtn'), loginLink = document.getElementById('headerLoginLink');
+                const footerLogin = document.querySelector('.bb-f-col a[onclick*="openLoginModal"]'), profCard = document.getElementById('userProfileCard');
+                if (user) {
+                    const name = user.displayName || user.email.split('@')[0];
+                    if (loginLink) loginLink.style.display = 'none';
+                    if (signUpBtn) { signUpBtn.textContent = 'Hi, ' + name + ' ▾'; signUpBtn.onclick = () => { if (profCard) profCard.style.display = (profCard.style.display === 'block') ? 'none' : 'block'; }; }
+                    if (document.getElementById('profName')) document.getElementById('profName').textContent = name;
+                    if (document.getElementById('profEmail')) document.getElementById('profEmail').textContent = user.email;
+                    if (document.getElementById('profAvatar')) document.getElementById('profAvatar').textContent = name.charAt(0).toUpperCase();
+                    if (footerLogin) { footerLogin.textContent = 'My Account (' + name + ')'; footerLogin.onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }
+                    if (document.getElementById('orderEmail')) document.getElementById('orderEmail').value = user.email;
+                    if (user.displayName && document.getElementById('orderName')) document.getElementById('orderName').value = user.displayName;
+                } else {
+                    if (profCard) profCard.style.display = 'none';
+                    if (loginLink) loginLink.style.display = 'inline-block';
+                    if (signUpBtn) { signUpBtn.textContent = 'Sign Up'; signUpBtn.onclick = () => openLoginModal(true); }
+                    if (footerLogin) { footerLogin.textContent = 'Client Login'; footerLogin.onclick = () => openLoginModal(false); }
+                }
+            });
+        })();
+    </script>
 </body>
 </html>
