@@ -145,16 +145,38 @@
         </div>
     </footer>
 
-    <div id="imgLightbox" class="lightbox" onclick="this.style.display='none'">
-        <button class="lightbox-close" onclick="document.getElementById('imgLightbox').style.display='none'">&times;</button>
-        <img id="lightboxImg" src="" alt="Full Size Site Plan">
+       <div id="imgLightbox" class="lightbox" style="overflow:auto; flex-direction:column;">
+        <div style="position:fixed; top:16px; right:24px; display:flex; gap:10px; z-index:10001;">
+            <button type="button" onclick="zoomImg(0.4)" style="background:#0A5C5A; color:#fff; border:none; padding:8px 16px; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer;">Zoom +</button>
+            <button type="button" onclick="zoomImg(-0.4)" style="background:#334155; color:#fff; border:none; padding:8px 16px; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer;">Zoom −</button>
+            <button type="button" onclick="closeLightbox()" style="background:#DC2626; color:#fff; border:none; padding:8px 16px; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer;">Close ×</button>
+        </div>
+        <img id="lightboxImg" src="" alt="Full Size Floor Plan" onclick="toggleZoom()" style="cursor:zoom-in; transition:transform 0.2s ease; transform-origin:top center; margin-top:40px;">
     </div>
 
     <script>
+        let currentZoom = 1;
         function openLightbox(src) {
-            document.getElementById('lightboxImg').src = src;
+            currentZoom = 1;
+            const img = document.getElementById('lightboxImg');
+            img.src = src;
+            img.style.transform = 'scale(1)';
+            img.style.cursor = 'zoom-in';
             document.getElementById('imgLightbox').style.display = 'flex';
         }
+        function closeLightbox() {
+            document.getElementById('imgLightbox').style.display = 'none';
+        }
+        function zoomImg(step) {
+            currentZoom = Math.min(2.6, Math.max(0.8, currentZoom + step));
+            const img = document.getElementById('lightboxImg');
+            img.style.transform = 'scale(' + currentZoom + ')';
+            img.style.cursor = currentZoom > 1 ? 'zoom-out' : 'zoom-in';
+        }
+        function toggleZoom() {
+            zoomImg(currentZoom === 1 ? 0.8 : -(currentZoom - 1));
+        }
     </script>
+
 </body>
 </html>
