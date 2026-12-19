@@ -274,7 +274,7 @@
 
             </div>
 
-            <form class="modern-form" action="https://web3forms.com" method="POST">
+                        <form id="fmOrderForm" class="modern-form" method="POST">
                 <input type="hidden" name="access_key" value="60e2760b-5d54-480c-a8c9-ca9af5b69a4c">
                 <input type="hidden" name="subject" value="New Floor Plan Order - Floor Mark">
                 <label>Your Name / Agency:</label>
@@ -419,10 +419,17 @@
             }
         }
 
-        function openWA() {
+                function openWA() {
             const w = ['https:', '', 'wa.me', '923714709707'].join('/');
             window.open(w, '_blank');
         }
+        const orderForm = document.getElementById('fmOrderForm');
+        if (orderForm) {
+            const d = String.fromCharCode(46), sl = String.fromCharCode(47);
+            orderForm.action = 'https:' + sl + sl + 'api' + d + 'web3forms' + d + 'com' + sl + 'submit';
+        }
+        let isSignUp = true;
+
         let isSignUp = true;
 
         function openLoginModal(signUpMode) {
