@@ -407,10 +407,15 @@
     </div>
 
         <script>
-               function openGmail() {
-            const d = String.fromCharCode(46), sl = String.fromCharCode(47);
-            const u = 'https:' + sl + sl + 'mail' + d + 'google' + d + 'com' + sl + 'mail' + sl + '?view=cm&fs=1&to=contact@floormarkstudio.com';
-            window.open(u, '_blank');
+                       function openGmail() {
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            if (isMobile) {
+                window.location.href = 'mailto:contact@floormarkstudio.com';
+            } else {
+                const d = String.fromCharCode(46), sl = String.fromCharCode(47);
+                const u = 'https:' + sl + sl + 'mail' + d + 'google' + d + 'com' + sl + 'mail' + sl + '?view=cm&fs=1&to=contact@floormarkstudio.com';
+                window.open(u, '_blank');
+            }
         }
 
         function openWA() {
