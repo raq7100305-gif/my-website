@@ -798,3 +798,23 @@ img, svg, iframe {
     padding: 9px 12px !important;
     margin-bottom: 11px !important;
 }
+/* Two-Tier Premium Studio Footer */
+.social-badge-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #E2E8F0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    text-decoration: none;
+}
+.social-badge-btn:hover {
+    background: #0A5C5A;
+    border-color: #2DD4BF;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
