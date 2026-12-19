@@ -418,7 +418,7 @@
                 window.open(u, '_blank');
             }
         }
-               function openWA() {
+                       function openWA() {
             const w = ['https:', '', 'wa.me', '923714709707'].join('/');
             window.open(w, '_blank');
         }
@@ -429,25 +429,11 @@
             if (platform === 'fb') window.open(p + 'facebook' + d + 'com' + sl + 'profile' + d + 'php?id=61597508051747', '_blank');
             if (platform === 'pi') window.open(p + 'pinterest' + d + 'com' + sl + 'floormarkstudio' + sl, '_blank');
         }
-
-        function openSocial(platform) {
-            const d = String.fromCharCode(46), sl = String.fromCharCode(47);
-            const p = 'https:' + sl + sl + 'www' + d;
-            const urls = {
-                li: p + 'linkedin' + d + 'com' + sl + 'company' + sl + 'floormarkstudio' + sl,
-                fb: p + 'facebook' + d + 'com' + sl + 'profile' + d + 'php?id=61597508051747',
-                pi: p + 'pinterest' + d + 'com' + sl + 'floormarkstudio' + sl
-            };
-            if (urls[platform]) window.open(urls[platform], '_blank');
-        }
-
         const orderForm = document.getElementById('fmOrderForm');
         if (orderForm) {
             const d = String.fromCharCode(46), sl = String.fromCharCode(47);
             orderForm.action = 'https:' + sl + sl + 'api' + d + 'web3forms' + d + 'com' + sl + 'submit';
         }
-        let isSignUp = true;
-
         let isSignUp = true;
 
         function openLoginModal(signUpMode) {
