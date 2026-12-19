@@ -97,8 +97,8 @@
             </div>
 
             <div style="display:flex; align-items:center; gap:12px;">
-                <a href="signup.html?mode=login" id="headerLoginLink" class="signup-link">Login</a>
-                <a href="signup.html" id="headerAuthBtn" class="btn-teal" style="padding:9px 18px !important; border-radius:6px !important; font-size:13.5px !important;">Sign Up</a>
+                <a href="javascript:void(0)" onclick="openLoginModal(false)" id="headerLoginLink" class="signup-link">Login</a>
+<a href="javascript:void(0)" onclick="openLoginModal(true)" id="headerAuthBtn" class="btn-teal" style="padding:9px 18px !important; border-radius:6px !important; font-size:13.5px !important;">Sign Up</a>
                 <button type="button" id="logoutBtn" onclick="logoutUser()" class="btn-teal" style="display:none; background:#334155 !important; padding:9px 16px !important; border-radius:6px !important;">Logout</button>
                 <span class="loc-pill">🌍 GLOBAL • USD</span>
             </div>
@@ -128,7 +128,8 @@
                 <p class="bb-hero-sub">Trusted by real estate photographers, brokers, and architects worldwide for fast, 99% laser-measured 2D &amp; 3D floor plans, site layouts, and CAD drafting.</p>
 
                 <div class="bb-cta-row">
-                    <a href="signup.html" id="heroAuthBtn" class="bb-btn-primary">GET STARTED FOR FREE →</a>
+                    <a href="javascript:void(0)" onclick="openLoginModal(true)" id="heroAuthBtn" class="bb-btn-primary">GET STARTED FOR FREE →</a>
+
                     <a href="portfolio.html" class="text-arrow-link">View Portfolio Samples →</a>
                 </div>
             </div>
@@ -295,7 +296,7 @@
                 <span style="font-size:11.5px; font-weight:800; letter-spacing:1.3px; color:#2DD4BF; text-transform:uppercase;">PROFESSIONAL PROPERTY MARKETING, MADE SIMPLE</span>
                 <h2>Discover fast, easy, and affordable architectural drafting today</h2>
                 <p>Create a free client account in seconds—no subscriptions or credit card required. Upload your sketches anytime and receive market-ready floor plans by tomorrow morning.</p>
-                <a href="signup.html" class="bb-btn-primary">GET STARTED FOR FREE →</a>
+                <a href="javascript:void(0)" onclick="openLoginModal(true)" class="bb-btn-primary">GET STARTED FOR FREE →</a>
             </div>
             <div class="bb-overlap-wrap">
                 <div class="bb-card-back"><img src="images/bw-3.jpg" alt="Before Schematic"></div>
@@ -344,7 +345,8 @@
                     <li><a href="#contact">Contact Us</a></li>
                     <li><a href="mailto:contact@floormarkstudio.com">contact@floormarkstudio.com</a></li>
                     <li><a href="https://wa.me" target="_blank">WhatsApp Support</a></li>
-                    <li><a href="signup.html?mode=login">Client Login</a></li>
+                    <li><a href="javascript:void(0)" onclick="openLoginModal(false)">Client Login</a></li>
+
                 </ul>
             </div>
         </div>
@@ -367,7 +369,55 @@
         </div>
     </div>
 
+       <!-- Login & Sign Up Popup Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-box">
+            <button type="button" onclick="closeLoginModal()" style="position:absolute; top:10px; right:15px; background:none; border:none; font-size:24px; cursor:pointer;">&times;</button>
+            <h2 style="text-align:center; color:#0D2E2D;">FLOOR<span style="color:#0A5C5A;">MARK</span></h2>
+            <p id="authSubtitle" style="text-align:center; color:#64748B; font-size:14px; margin:5px 0 15px;">Create a free client account</p>
+            <div id="googleBtnWrap" style="display:flex; justify-content:center; margin-bottom:12px;"></div>
+            <div style="text-align:center; color:#94a3b8; font-size:13px; margin:10px 0;">— OR —</div>
+            <div id="authError" style="color:#dc2626; font-size:13px; margin-bottom:10px; text-align:center; display:none;"></div>
+            <form onsubmit="handleFirebaseEmailAuth(event)">
+                <div id="nameFieldGroup">
+                    <label>Your Name / Company:</label>
+                    <input type="text" id="authName" placeholder="e.g. John Doe" style="width:100%; padding:8px; margin:5px 0 10px; border:1px solid #CBD5E1; border-radius:4px;">
+                </div>
+                <label>Email:</label>
+                <input type="email" id="authEmail" required placeholder="name@company.com" style="width:100%; padding:8px; margin:5px 0 10px; border:1px solid #CBD5E1; border-radius:4px;">
+                <label>Password:</label>
+                <input type="password" id="authPassword" required placeholder="••••••••" style="width:100%; padding:8px; margin:5px 0 15px; border:1px solid #CBD5E1; border-radius:4px;">
+                <button type="submit" id="authSubmitBtn" class="btn-teal" style="width:100%; border-radius:6px !important;">Create Account</button>
+            </form>
+            <div style="text-align:center; margin-top:12px; font-size:13px; color:#475569;">
+                <span id="toggleText">Already have an account?</span>
+                <a id="toggleLink" onclick="toggleAuthMode()" style="color:#0A5C5A; font-weight:600; cursor:pointer; text-decoration:underline;">Login</a>
+            </div>
+        </div>
+    </div>
+
     <script>
+        let isSignUp = true;
+        function openLoginModal(signUpMode) {
+            isSignUp = (signUpMode !== false);
+            updateAuthModalUI();
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+        function toggleAuthMode() {
+            isSignUp = !isSignUp;
+            updateAuthModalUI();
+        }
+        function updateAuthModalUI() {
+            document.getElementById('nameFieldGroup').style.display = isSignUp ? 'block' : 'none';
+            document.getElementById('authSubtitle').textContent = isSignUp ? 'Create a free client account' : 'Sign in to your client account';
+            document.getElementById('authSubmitBtn').textContent = isSignUp ? 'Create Account' : 'Login';
+            document.getElementById('toggleText').textContent = isSignUp ? 'Already have an account?' : "Don't have an account?";
+            document.getElementById('toggleLink').textContent = isSignUp ? 'Login' : 'Create Account';
+            document.getElementById('authError').style.display = 'none';
+        }
         function openLegalModal(type) {
             document.getElementById('legalTitle').textContent = type === 'privacy' ? 'Privacy Policy' : 'Terms of Service';
             document.getElementById('legalBody').textContent = type === 'privacy'
@@ -383,6 +433,7 @@
             const base = 'https:' + sl + sl + 'www' + d + 'gstatic' + d + 'com' + sl + 'firebasejs' + sl + '10' + d + '12' + d + '2' + sl;
             await loadScript(base + 'firebase-app-compat' + d + 'js');
             await loadScript(base + 'firebase-auth-compat' + d + 'js');
+            await loadScript('https:' + sl + sl + 'accounts' + d + 'google' + d + 'com' + sl + 'gsi' + sl + 'client');
             firebase.initializeApp({
                 apiKey: "AIzaSyBe6ggdwBYZmanBT1WAi-0qWdytLSaLUKg",
                 authDomain: "floormark-login" + d + "firebaseapp" + d + "com",
@@ -392,6 +443,38 @@
                 appId: "1:236459554052:web:31415f36bab5a2fdc74c51"
             });
             const auth = firebase.auth();
+            const clientId = "236459554052-lvn2rue87qpkl6u36noq554p9s25oukq" + d + "apps" + d + "googleusercontent" + d + "com";
+            google.accounts.id.initialize({
+                client_id: clientId,
+                callback: function(response) {
+                    const cred = firebase.auth.GoogleAuthProvider.credential(response.credential);
+                    auth.signInWithCredential(cred).then(() => {
+                        closeLoginModal();
+                        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                    }).catch((err) => {
+                        const e = document.getElementById('authError');
+                        e.textContent = err.message; e.style.display = 'block';
+                    });
+                }
+            });
+            google.accounts.id.renderButton(document.getElementById('googleBtnWrap'), { theme: 'outline', size: 'large', width: 320, text: 'continue_with' });
+            window.handleFirebaseEmailAuth = function(e) {
+                e.preventDefault();
+                const email = document.getElementById('authEmail').value;
+                const password = document.getElementById('authPassword').value;
+                const name = document.getElementById('authName').value;
+                const errBox = document.getElementById('authError');
+                errBox.style.display = 'none';
+                if (isSignUp) {
+                    auth.createUserWithEmailAndPassword(email, password).then((c) => { if (name) return c.user.updateProfile({ displayName: name }); })
+                        .then(() => { closeLoginModal(); document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); })
+                        .catch((err) => { errBox.textContent = err.message; errBox.style.display = 'block'; });
+                } else {
+                    auth.signInWithEmailAndPassword(email, password)
+                        .then(() => { closeLoginModal(); document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); })
+                        .catch((err) => { errBox.textContent = err.message; errBox.style.display = 'block'; });
+                }
+            };
             window.logoutUser = function() { auth.signOut(); };
             auth.onAuthStateChanged((user) => {
                 const signUpBtn = document.getElementById('headerAuthBtn');
@@ -401,15 +484,15 @@
                 if (user) {
                     const name = user.displayName || user.email.split('@')[0];
                     if (loginLink) loginLink.style.display = 'none';
-                    if (signUpBtn) { signUpBtn.textContent = 'Hi, ' + name; signUpBtn.href = '#contact'; }
-                    if (heroBtn) { heroBtn.textContent = 'UPLOAD YOUR SKETCH NOW →'; heroBtn.href = '#contact'; }
+                    if (signUpBtn) { signUpBtn.textContent = 'Hi, ' + name; signUpBtn.onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }
+                    if (heroBtn) { heroBtn.textContent = 'UPLOAD YOUR SKETCH NOW →'; heroBtn.onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }
                     if (logoutBtn) logoutBtn.style.display = 'inline-block';
                     if (document.getElementById('orderEmail')) document.getElementById('orderEmail').value = user.email;
                     if (user.displayName && document.getElementById('orderName')) document.getElementById('orderName').value = user.displayName;
                 } else {
                     if (loginLink) loginLink.style.display = 'inline-block';
-                    if (signUpBtn) { signUpBtn.textContent = 'Sign Up'; signUpBtn.href = 'signup.html'; }
-                    if (heroBtn) { heroBtn.textContent = 'GET STARTED FOR FREE →'; heroBtn.href = 'signup.html'; }
+                    if (signUpBtn) { signUpBtn.textContent = 'Sign Up'; signUpBtn.onclick = () => openLoginModal(true); }
+                    if (heroBtn) { heroBtn.textContent = 'GET STARTED FOR FREE →'; heroBtn.onclick = () => openLoginModal(true); }
                     if (logoutBtn) logoutBtn.style.display = 'none';
                 }
             });
