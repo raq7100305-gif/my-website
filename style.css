@@ -818,3 +818,44 @@ img, svg, iframe {
     color: #FFFFFF;
     transform: translateY(-2px);
 }
+/* Mobile Navigation & Responsive Sub-Nav Fix */
+@media (max-width: 960px) {
+    .fm-top-nav {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px 4% !important;
+    }
+    .fm-top-nav > div:first-child {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px !important;
+    }
+    .fm-top-nav nav {
+        display: block !important;
+    }
+    .fm-top-nav nav ul {
+        display: flex !important;
+        gap: 12px !important;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        overflow-x: auto;
+    }
+    .fm-top-nav > div:last-child {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    .fm-sub-nav {
+        display: flex !important;
+        justify-content: flex-start !important;
+        overflow-x: auto;
+        white-space: nowrap;
+        flex-wrap: nowrap !important;
+        gap: 18px !important;
+        padding: 10px 4% !important;
+        -webkit-overflow-scrolling: touch;
+    }
+    .fm-sub-nav::-webkit-scrollbar {
+        display: none;
+    }
+}
