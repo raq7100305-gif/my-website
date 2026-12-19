@@ -11,7 +11,9 @@
     <link rel="apple-touch-icon" href="/favicon.png">
     <link rel="stylesheet" href="style.css?v=6">
     <style>
-        .fm-header-wrap { position: sticky; top: 0; z-index: 1000; background: #FFFFFF; box-shadow: 0 2px 12px rgba(13,46,45,0.05); }
+        .fm-header-wrap { position: sticky; top: 0; z-index: 1000; background: #FFFFFF; box-shadow: 0 2px 12px rgba(13,46,45,0.05); display: flex; flex-direction: column; width: 100%; }
+.fm-top-nav, .fm-sub-nav { width: 100%; }
+.fm-top-nav nav ul li a, .loc-pill { white-space: nowrap; }
         .fm-top-nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 5%; border-bottom: 1px solid #E2E8F0; }
         .fm-sub-nav { background: #0D2E2D; padding: 9px 5%; display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; }
         .fm-sub-nav a { color: #E2ECEB; font-size: 12px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; text-decoration: none; transition: 0.2s; }
@@ -499,27 +501,43 @@
                 }
             };
             window.logoutUser = function() { auth.signOut(); };
-            auth.onAuthStateChanged((user) => {
+                        auth.onAuthStateChanged((user) => {
                 const signUpBtn = document.getElementById('headerAuthBtn');
                 const loginLink = document.getElementById('headerLoginLink');
                 const heroBtn = document.getElementById('heroAuthBtn');
-                const logoutBtn = document.getElementById('logoutBtn');
+                const pfBtn = document.querySelector('.bb-pf-left .bb-btn-primary');
+                const footerLogin = document.querySelector('.bb-f-col a[onclick*="openLoginModal"]');
+                const profCard = document.getElementById('userProfileCard');
+
                 if (user) {
                     const name = user.displayName || user.email.split('@')[0];
                     if (loginLink) loginLink.style.display = 'none';
-                    if (signUpBtn) { signUpBtn.textContent = 'Hi, ' + name; signUpBtn.onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }
+                    if (signUpBtn) {
+                        signUpBtn.textContent = 'Hi, ' + name + ' ▾';
+                        signUpBtn.onclick = () => {
+                            if (profCard) profCard.style.display = (profCard.style.display === 'block') ? 'none' : 'block';
+                        };
+                    }
+                    if (document.getElementById('profName')) document.getElementById('profName').textContent = name;
+                    if (document.getElementById('profEmail')) document.getElementById('profEmail').textContent = user.email;
+                    if (document.getElementById('profAvatar')) document.getElementById('profAvatar').textContent = name.charAt(0).toUpperCase();
+
                     if (heroBtn) { heroBtn.textContent = 'UPLOAD YOUR SKETCH NOW →'; heroBtn.onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }
-                    if (logoutBtn) logoutBtn.style.display = 'inline-block';
+                    if (pfBtn) { pfBtn.textContent = 'START NEW ORDER →'; pfBtn.onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }
+                    if (footerLogin) { footerLogin.textContent = 'My Account (' + name + ')'; footerLogin.onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }
+
                     if (document.getElementById('orderEmail')) document.getElementById('orderEmail').value = user.email;
                     if (user.displayName && document.getElementById('orderName')) document.getElementById('orderName').value = user.displayName;
                 } else {
+                    if (profCard) profCard.style.display = 'none';
                     if (loginLink) loginLink.style.display = 'inline-block';
                     if (signUpBtn) { signUpBtn.textContent = 'Sign Up'; signUpBtn.onclick = () => openLoginModal(true); }
                     if (heroBtn) { heroBtn.textContent = 'GET STARTED FOR FREE →'; heroBtn.onclick = () => openLoginModal(true); }
-                    if (logoutBtn) logoutBtn.style.display = 'none';
+                    if (pfBtn) { pfBtn.textContent = 'GET STARTED FOR FREE →'; pfBtn.onclick = () => openLoginModal(true); }
+                    if (footerLogin) { footerLogin.textContent = 'Client Login'; footerLogin.onclick = () => openLoginModal(false); }
                 }
             });
-        })();
+
     </script>
 </body>
 </html>
