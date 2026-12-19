@@ -418,10 +418,18 @@
                 window.open(u, '_blank');
             }
         }
-        function openWA() {
+               function openWA() {
             const w = ['https:', '', 'wa.me', '923714709707'].join('/');
             window.open(w, '_blank');
         }
+        function openSocial(platform) {
+            const d = String.fromCharCode(46), sl = String.fromCharCode(47);
+            const p = 'https:' + sl + sl + 'www' + d;
+            if (platform === 'li') window.open(p + 'linkedin' + d + 'com' + sl + 'company' + sl + 'floormarkstudio' + sl, '_blank');
+            if (platform === 'fb') window.open(p + 'facebook' + d + 'com' + sl + 'profile' + d + 'php?id=61597508051747', '_blank');
+            if (platform === 'pi') window.open(p + 'pinterest' + d + 'com' + sl + 'floormarkstudio' + sl, '_blank');
+        }
+
         function openSocial(platform) {
             const d = String.fromCharCode(46), sl = String.fromCharCode(47);
             const p = 'https:' + sl + sl + 'www' + d;
