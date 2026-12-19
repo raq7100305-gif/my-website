@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commercial & Technical CAD Drawings | Floor Mark Studio</title>
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+    <link rel="stylesheet" href="style.css?v=5">
+    <style>
+        .gal-wrap { max-width: 1200px; margin: 35px auto 60px; padding: 0 5%; }
+        .gal-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 24px; }
+        .gal-back { color: #0A5C5A; font-weight: 700; font-size: 14px; text-decoration: none; }
+        .gal-back:hover { text-decoration: underline; }
+        .gal-title { font-size: 28px; color: #0D2E2D; font-weight: 800; margin: 4px 0; }
+        .gal-sub { color: #475569; font-size: 15px; }
+        .gal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+        .gal-card {
+            background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px;
+            overflow: hidden; cursor: pointer; transition: all 0.25s ease;
+            display: flex; flex-direction: column;
+        }
+        .gal-card:hover { border-color: #0A5C5A; box-shadow: 0 12px 26px rgba(13, 46, 45, 0.1); transform: translateY(-3px); }
+        .gal-img-box {
+            height: 230px; background: #F8FAFC; padding: 14px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .gal-img-box img { width: 100%; height: 100%; object-fit: contain; }
+        .gal-caption {
+            padding: 12px 16px; border-top: 1px solid #F1F5F4;
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 13.5px; font-weight: 700; color: #0D2E2D;
+        }
+        .gal-caption span { color: #0A5C5A; font-size: 12.5px; font-weight: 600; }
+        .lightbox {
+            display: none; position: fixed; inset: 0; background: rgba(13, 46, 45, 0.92);
+            z-index: 9999; justify-content: center; align-items: center; padding: 24px;
+        }
+        .lightbox img { max-width: 92%; max-height: 88vh; background: #FFFFFF; padding: 12px; border-radius: 12px; }
+        @media (max-width: 900px) { .gal-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 560px) { .gal-grid { grid-template-columns: 1fr; } .gal-title { font-size: 23px; } }
+    </style>
+</head>
+<body>
+    <header style="background:#FFFFFF; border-bottom:1px solid #E2E8F0; padding:18px 5%;">
+        <a href="index.html" class="logo" style="display:flex; align-items:center; gap:2px; letter-spacing:-0.5px; font-size:26px; font-weight:800; text-decoration:none;">
+            <span style="color:#0D2E2D;">Floor</span><span style="color:#0A5C5A;">Mark</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html#services" style="color:#0D2E2D;">Services</a></li>
+                <li><a href="index.html#process" style="color:#0D2E2D;">Our Process</a></li>
+                <li><a href="portfolio.html" style="color:#0D2E2D;">Portfolio</a></li>
+                <li><a href="#contact" style="color:#0D2E2D;">Upload</a></li>
+            </ul>
+        </nav>
+        <div style="display:flex; align-items:center; gap:18px;">
+            <a href="#contact" class="btn-teal">Book now</a>
+        </div>
+    </header>
+    <section class="gal-wrap">
+        <div class="gal-top">
+            <div>
+                <a href="floor-plans.html" class="gal-back">← Back to Categories</a>
+                <h1 class="gal-title">Commercial & Technical CAD Drawings</h1>
+                <p class="gal-sub">Click any CAD drawing to zoom in and inspect structural grids, elevations, sections & MEP layouts.</p>
+            </div>
+            <a href="#contact" class="btn-teal">Order This Style →</a>
+        </div>
+
+        <div class="gal-grid">
+            <div class="gal-card" onclick="openLightbox('images/cad-1.jpg')">
+                <div class="gal-img-box"><img src="images/cad-1.jpg" alt="Warehouse Column Grid & Office Core"></div>
+                <div class="gal-caption">Warehouse Column Grid & Office Core <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/cad-2.jpg')">
+                <div class="gal-img-box"><img src="images/cad-2.jpg" alt="Industrial Power & MEP Grid"></div>
+                <div class="gal-caption">Industrial Power & MEP Grid (480V) <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/cad-3.jpg')">
+                <div class="gal-img-box"><img src="images/cad-3.jpg" alt="Commercial Facility & Wing Layout"></div>
+                <div class="gal-caption">Commercial Facility & Wing Layout <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/cad-4.jpg')">
+                <div class="gal-img-box"><img src="images/cad-4.jpg" alt="Hand Sketch to 2D CAD Conversion"></div>
+                <div class="gal-caption">Hand Sketch to 2D CAD Conversion <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/cad-5.jpg')">
+                <div class="gal-img-box"><img src="images/cad-5.jpg" alt="Boundary Site Plan & Key Map"></div>
+                <div class="gal-caption">Boundary Site Plan & Key Map (A-01) <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/cad-6.jpg')">
+                <div class="gal-img-box"><img src="images/cad-6.jpg" alt="Proposed Ground & First Floor CAD"></div>
+                <div class="gal-caption">Proposed Ground & First Floor CAD (1:100) <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/cad-7.jpg')">
+                <div class="gal-img-box"><img src="images/cad-7.jpg" alt="Architectural Building Elevations"></div>
+                <div class="gal-caption">Architectural Building Elevations (A-03) <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/cad-8.jpg')">
+                <div class="gal-img-box"><img src="images/cad-8.jpg" alt="Side Elevation & Structural Details"></div>
+                <div class="gal-caption">Side Elevation & Structural Details (A-04) <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/cad-9.jpg')">
+                <div class="gal-img-box"><img src="images/cad-9.jpg" alt="Commercial Shop & 4-Car Parking"></div>
+                <div class="gal-caption">Commercial Shop & 4-Car Parking <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/cad-10.jpg')">
+                <div class="gal-img-box"><img src="images/cad-10.jpg" alt="Multi-Unit Floor Plan"></div>
+                <div class="gal-caption">Multi-Unit Floor Plan (48' × 38') <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/cad-11.jpg')">
+                <div class="gal-img-box"><img src="images/cad-11.jpg" alt="Two-Story Residence CAD"></div>
+                <div class="gal-caption">Two-Story Residence CAD (27' × 38') <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/cad-12.jpg')">
+                <div class="gal-img-box"><img src="images/cad-12.jpg" alt="University Campus Master Plan"></div>
+                <div class="gal-caption">University Campus Master Plan CAD <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/cad-13.jpg')">
+                <div class="gal-img-box"><img src="images/cad-13.jpg" alt="Utah Steel Main Floor Electrical CAD"></div>
+                <div class="gal-caption">Utah Steel Main Floor Electrical CAD <span>Zoom ↗</span></div>
+            </div>
+        </div>
+    </section>
+    <section class="order-cta-wrap" id="contact">
+        <div class="order-cta-container">
+            <div class="cta-info">
+                <span class="cta-badge">START YOUR PROJECT</span>
+                <h2>Order Your Custom 2D & 3D Floor Plans</h2>
+                <p>Send us your rough hand sketch, PDF blueprint, or Matterport/CubiCasa link. Receive market-ready plans by tomorrow morning.</p>
+                <div class="trust-list">
+                    <div class="trust-item">✓ <strong>12–24 Hour Turnaround</strong> (Next-Morning Delivery)</div>
+                    <div class="trust-item">✓ <strong>99% Laser-Measured Precision</strong> & Custom Branding</div>
+                    <div class="trust-item">✓ <strong>Unlimited Free Revisions</strong> Until 100% Satisfied</div>
+                </div>
+                <div class="direct-contacts">
+                    <a href="mailto:raqeeb@floormarkstudio.com" class="contact-pill">✉ raqeeb@floormarkstudio.com</a>
+                    <a href="https://wa.me" target="_blank" class="contact-pill wa">☎ WhatsApp: +92-371-4709707</a>
+                </div>
+            </div>
+
+            <form class="modern-form" action="https://web3forms.com" method="POST">
+                <input type="hidden" name="access_key" value="60e2760b-5d54-480c-a8c9-ca9af5b69a4c">
+                <input type="hidden" name="subject" value="New Technical CAD Order - Floor Mark">
+                <label>Your Name / Agency:</label>
+                <input type="text" name="name" required placeholder="e.g. Sarah Jenkins / Apex Realty">
+                <label>Work Email:</label>
+                <input type="email" name="email" required placeholder="sarah@agency.com">
+                <label>Plan Type:</label>
+                <select name="plan_type">
+                    <option value="Building Elevations / Site Plan" selected>Building Elevations / Site Plan</option>
+                    <option value="2D Black & White / Schematic Plan">2D Black & White / Schematic Plan</option>
+                    <option value="2D Colored & Textured Floor Plan">2D Colored & Textured Floor Plan</option>
+                    <option value="3D Furnished Floor Plan">3D Furnished Floor Plan</option>
+                </select>
+                <label>Matterport / Google Drive Link & Project Notes:</label>
+                <textarea name="message" rows="3" required placeholder="Paste Matterport, CubiCasa, or Google Drive link of your sketch/files..."></textarea>
+                <button type="submit" class="btn-teal" style="width:100%; text-align:center;">Submit Order & Send to Email →</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="modern-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span style="color:#FFFFFF; font-weight:800; font-size:20px;">Floor<span style="color:#2DD4BF;">Mark</span></span>
+                <p style="font-size:13px; color:#94A3B8; margin-top:4px;">Architectural Drafting & 2D/3D Floor Plans</p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html#services">Services</a>
+                <a href="index.html#process">Our Process</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="#contact">Book now</a>
+            </div>
+            <div class="footer-copy">© 2026 Floor Mark Studio</div>
+        </div>
+    </footer>
+
+    <div id="imgLightbox" class="lightbox" style="overflow:auto; flex-direction:column;">
+        <div style="position:fixed; top:16px; right:24px; display:flex; gap:10px; z-index:10001;">
+            <button type="button" onclick="zoomImg(0.4)" style="background:#0A5C5A; color:#fff; border:none; padding:8px 16px; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer;">Zoom +</button>
+            <button type="button" onclick="zoomImg(-0.4)" style="background:#334155; color:#fff; border:none; padding:8px 16px; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer;">Zoom −</button>
+            <button type="button" onclick="closeLightbox()" style="background:#DC2626; color:#fff; border:none; padding:8px 16px; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer;">Close ×</button>
+        </div>
+        <img id="lightboxImg" src="" alt="Full Size CAD Drawing" onclick="toggleZoom()" style="cursor:zoom-in; transition:transform 0.2s ease; transform-origin:top center; margin-top:40px;">
+    </div>
+
+    <script>
+        let currentZoom = 1;
+        function openLightbox(src) {
+            currentZoom = 1;
+            const img = document.getElementById('lightboxImg');
+            img.src = src;
+            img.style.transform = 'scale(1)';
+            img.style.cursor = 'zoom-in';
+            document.getElementById('imgLightbox').style.display = 'flex';
+        }
+        function closeLightbox() {
+            document.getElementById('imgLightbox').style.display = 'none';
+        }
+        function zoomImg(step) {
+            currentZoom = Math.min(2.6, Math.max(0.8, currentZoom + step));
+            const img = document.getElementById('lightboxImg');
+            img.style.transform = 'scale(' + currentZoom + ')';
+            img.style.cursor = currentZoom > 1 ? 'zoom-out' : 'zoom-in';
+        }
+        function toggleZoom() {
+            zoomImg(currentZoom === 1 ? 0.8 : -(currentZoom - 1));
+        }
+    </script>
+</body>
+</html>
