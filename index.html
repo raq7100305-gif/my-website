@@ -407,10 +407,12 @@
     </div>
 
         <script>
-        function openGmail() {
-            const u = ['https:', '', 'https://google.com', 'mail', '?view=cm&fs=1&to=contact@floormarkstudio.com'].join('/');
+               function openGmail() {
+            const d = String.fromCharCode(46), sl = String.fromCharCode(47);
+            const u = 'https:' + sl + sl + 'mail' + d + 'google' + d + 'com' + sl + 'mail' + sl + '?view=cm&fs=1&to=contact@floormarkstudio.com';
             window.open(u, '_blank');
         }
+
         function openWA() {
             const w = ['https:', '', 'wa.me', '923714709707'].join('/');
             window.open(w, '_blank');
