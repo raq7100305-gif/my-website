@@ -11,11 +11,10 @@
     <link rel="apple-touch-icon" href="/favicon.png">
     <link rel="stylesheet" href="style.css?v=6">
     <style>
-        .fm-header-wrap { position: sticky; top: 0; z-index: 1000; background: #FFFFFF; box-shadow: 0 2px 12px rgba(13,46,45,0.05); display: flex; flex-direction: column; width: 100%; }
-.fm-top-nav, .fm-sub-nav { width: 100%; }
-.fm-top-nav nav ul li a, .loc-pill { white-space: nowrap; }
-        .fm-top-nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 5%; border-bottom: 1px solid #E2E8F0; }
-        .fm-sub-nav { background: #0D2E2D; padding: 9px 5%; display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; }
+        .fm-header-wrap { position: sticky; top: 0; z-index: 1000; background: #FFFFFF; box-shadow: 0 2px 12px rgba(13,46,45,0.05); display: block !important; width: 100% !important; }
+        .fm-top-nav { display: flex !important; justify-content: space-between; align-items: center; padding: 14px 5%; border-bottom: 1px solid #E2E8F0; width: 100%; }
+        .fm-top-nav nav ul li a, .loc-pill { white-space: nowrap; }
+        .fm-sub-nav { background: #0D2E2D; padding: 10px 5%; display: flex !important; justify-content: center; gap: 28px; flex-wrap: wrap; width: 100%; }
         .fm-sub-nav a { color: #E2ECEB; font-size: 12px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; text-decoration: none; transition: 0.2s; }
         .fm-sub-nav a:hover { color: #2DD4BF; }
         .loc-pill { display: inline-flex; align-items: center; gap: 6px; background: #F1F5F4; border: 1px solid #CBD5E1; color: #0D2E2D; font-size: 11.5px; font-weight: 700; padding: 6px 12px; border-radius: 6px; }
@@ -69,7 +68,7 @@
             .bb-hero-grid, .bb-prefooter-grid { grid-template-columns: 1fr; }
             .bb-cat-strip { grid-template-columns: repeat(2, 1fr); }
             .bb-footer-cols { grid-template-columns: repeat(2, 1fr); }
-            .fm-sub-nav { display: none; }
+            .fm-sub-nav { display: none !important; }
         }
         @media (max-width: 560px) {
             .bb-hero-left h1 { font-size: 27px; }
@@ -98,7 +97,7 @@
                 </nav>
             </div>
 
-                        <div style="display:flex; align-items:center; gap:12px; position:relative;">
+            <div style="display:flex; align-items:center; gap:12px; position:relative;">
                 <a href="javascript:void(0)" onclick="openLoginModal(false)" id="headerLoginLink" class="signup-link">Login</a>
                 <a href="javascript:void(0)" onclick="openLoginModal(true)" id="headerAuthBtn" class="btn-teal" style="padding:9px 18px !important; border-radius:6px !important; font-size:13.5px !important;">Sign Up</a>
                 <span class="loc-pill">🌍 GLOBAL • USD</span>
@@ -119,6 +118,7 @@
                     <button type="button" onclick="logoutUser()" style="width:100%; padding:8px; background:#334155; color:#FFFFFF; border:none; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;">Log out</button>
                 </div>
             </div>
+        </div>
 
         <div class="fm-sub-nav">
             <a href="bw-plans.html">2D B&amp;W / Schematic</a>
@@ -145,7 +145,6 @@
 
                 <div class="bb-cta-row">
                     <a href="javascript:void(0)" onclick="openLoginModal(true)" id="heroAuthBtn" class="bb-btn-primary">GET STARTED FOR FREE →</a>
-
                     <a href="portfolio.html" class="text-arrow-link">View Portfolio Samples →</a>
                 </div>
             </div>
@@ -164,7 +163,6 @@
             </div>
         </div>
 
-        <!-- 5 Category Thumbnail Cards with Pricing -->
         <div class="bb-cat-strip">
             <a href="bw-plans.html" class="bb-cat-card">
                 <div class="bb-cat-thumb"><img src="images/bw-3.jpg" alt="2D B&W Schematic"></div>
@@ -235,51 +233,41 @@
             </div>
         </div>
     </section>
-
-    <!-- Client Reviews -->
     <section style="max-width:1200px; margin:50px auto; padding:0 5%;">
-        <div style="margin-bottom:24px;">
-            <span class="ba-eyebrow">CLIENT FEEDBACK</span>
-            <h2 style="font-size:28px; color:#0D2E2D; font-weight:800; margin-bottom:6px;">Trusted by Realtors &amp; Architects</h2>
-        </div>
+        <span class="ba-eyebrow">CLIENT FEEDBACK</span>
+        <h2 style="font-size:28px; color:#0D2E2D; font-weight:800; margin-bottom:20px;">Trusted by Realtors &amp; Architects</h2>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:20px;">
             <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:14px; padding:22px;">
-                <div style="color:#F59E0B; font-size:15px; margin-bottom:8px;">★★★★★</div>
-                <p style="color:#334E4D; font-size:14px; line-height:1.6; margin-bottom:12px;">"Sent a Matterport link at 6 PM and had both 2D colored and schematic plans in my inbox by 7 AM. Spot-on accuracy."</p>
-                <strong style="color:#0D2E2D; font-size:14px; display:block;">Sarah Jenkins</strong>
-                <span style="color:#64748B; font-size:12.5px;">Real Estate Photographer • London, UK</span>
+                <div style="color:#F59E0B; margin-bottom:8px;">★★★★★</div>
+                <p style="color:#334E4D; font-size:14px; line-height:1.6; margin-bottom:12px;">"Sent a Matterport link at 6 PM and received both 2D colored and schematic plans by 7 AM."</p>
+                <strong style="color:#0D2E2D; font-size:14px;">Sarah Jenkins</strong> • <span style="color:#64748B; font-size:12.5px;">London, UK</span>
             </div>
             <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:14px; padding:22px;">
-                <div style="color:#F59E0B; font-size:15px; margin-bottom:8px;">★★★★★</div>
-                <p style="color:#334E4D; font-size:14px; line-height:1.6; margin-bottom:12px;">"Floor Mark Studio handles all our residential listings. Crisp RICS-compliant CAD linework and super fast revisions."</p>
-                <strong style="color:#0D2E2D; font-size:14px; display:block;">David Miller</strong>
-                <span style="color:#64748B; font-size:12.5px;">Managing Broker • Austin, TX</span>
+                <div style="color:#F59E0B; margin-bottom:8px;">★★★★★</div>
+                <p style="color:#334E4D; font-size:14px; line-height:1.6; margin-bottom:12px;">"Crisp CAD linework, accurate room sizes, and super fast revisions for every listing."</p>
+                <strong style="color:#0D2E2D; font-size:14px;">David Miller</strong> • <span style="color:#64748B; font-size:12.5px;">Austin, TX</span>
             </div>
             <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:14px; padding:22px;">
-                <div style="color:#F59E0B; font-size:15px; margin-bottom:8px;">★★★★★</div>
-                <p style="color:#334E4D; font-size:14px; line-height:1.6; margin-bottom:12px;">"We rely on their team for commercial layouts and site plans. Reliable next-morning delivery and fair pricing."</p>
-                <strong style="color:#0D2E2D; font-size:14px; display:block;">Elena Rostova</strong>
-                <span style="color:#64748B; font-size:12.5px;">Principal Architect • Toronto, CA</span>
+                <div style="color:#F59E0B; margin-bottom:8px;">★★★★★</div>
+                <p style="color:#334E4D; font-size:14px; line-height:1.6; margin-bottom:12px;">"We rely on Floor Mark Studio for commercial layouts and site plans. Always on time."</p>
+                <strong style="color:#0D2E2D; font-size:14px;">Elena Rostova</strong> • <span style="color:#64748B; font-size:12.5px;">Toronto, CA</span>
             </div>
         </div>
     </section>
 
-    <!-- Order Form Section -->
     <section class="order-cta-wrap" id="contact">
         <div class="order-cta-container">
             <div class="cta-info">
                 <span class="cta-badge">START YOUR PROJECT</span>
                 <h2>Order Your Custom 2D &amp; 3D Floor Plans</h2>
-                <p>Send us your rough hand sketch, PDF blueprint, or Matterport/CubiCasa link. Receive market-ready plans by tomorrow morning.</p>
+                <p>Send your rough sketch, blueprint, or Matterport link for next-morning delivery.</p>
                 <div class="trust-list">
-                    <div class="trust-item">✓ <strong>Starting at US$12 / Floor</strong> — No Subscriptions</div>
-                    <div class="trust-item">✓ <strong>12–24 Hour Turnaround</strong> (Next-Morning Delivery)</div>
-                    <div class="trust-item">✓ <strong>99% Laser-Measured Precision</strong> &amp; Custom Branding</div>
-                    <div class="trust-item">✓ <strong>Unlimited Free Revisions</strong> Until 100% Satisfied</div>
+                    <div class="trust-item">✓ <strong>From US$12 / Floor</strong> — No Subscriptions</div>
+                    <div class="trust-item">✓ <strong>12–24 Hour Turnaround</strong> &amp; 99% Precision</div>
+                    <div class="trust-item">✓ <strong>Unlimited Free Revisions</strong> Included</div>
                 </div>
                 <div class="direct-contacts">
-                   <a href="https://google.com" target="_blank" class="contact-pill">✉ contact@floormarkstudio.com</a>
-
+                    <a href="https://google.com" target="_blank" class="contact-pill">✉ contact@floormarkstudio.com</a>
                     <a href="https://wa.me" target="_blank" class="contact-pill wa">☎ WhatsApp: +92-371-4709707</a>
                 </div>
             </div>
@@ -300,9 +288,8 @@
                     <option value="Commercial & Technical CAD">Commercial &amp; Technical CAD (From US$40)</option>
                 </select>
                 <label>Matterport / Google Drive Link &amp; Project Notes:</label>
-                <textarea name="message" rows="3" required placeholder="Paste Matterport, CubiCasa, or Google Drive link of your sketch/files..."></textarea>
+                <textarea name="message" rows="3" required placeholder="Paste Matterport, CubiCasa, or Google Drive link..."></textarea>
                 <button type="submit" class="btn-teal" style="width:100%; text-align:center;">Submit Order &amp; Send to Email →</button>
-                <p style="font-size:12px; color:#64748B; text-align:center; margin-top:10px;">🔒 Your files &amp; client data are 100% confidential.</p>
             </form>
         </div>
     </section>
@@ -329,13 +316,12 @@
             <div>
                 <span style="color:#FFFFFF; font-weight:800; font-size:22px;">Floor<span style="color:#2DD4BF;">Mark</span></span>
                 <p style="font-size:13.5px; color:#94A3B8; line-height:1.6; margin:12px 0 18px;">Professional architectural drafting, made simple. Trusted by real estate professionals worldwide.</p>
-                                <div style="display:flex; gap:10px;">
+                <div style="display:flex; gap:10px;">
                     <a href="https://linkedin.com" target="_blank" class="social-badge-btn" title="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
                     <a href="https://facebook.com" target="_blank" class="social-badge-btn" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z"/></svg></a>
                     <a href="https://instagram.com" target="_blank" class="social-badge-btn" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg></a>
                     <a href="https://pinterest.com" target="_blank" class="social-badge-btn" title="Pinterest"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9.04 21.54c.96.29 1.93.46 2.96.46a10 10 0 0 0 10-10A10 10 0 0 0 12 2 10 10 0 0 0 2 12c0 4.25 2.67 7.9 6.44 9.34-.09-.78-.18-1.99 0-2.85l1.15-4.88s-.29-.58-.29-1.45c0-1.36.79-2.37 1.77-2.37.84 0 1.24.63 1.24 1.38 0 .84-.53 2.1-.81 3.27-.23.98.49 1.78 1.46 1.78 1.75 0 3.1-1.85 3.1-4.51 0-2.36-1.7-4.01-4.12-4.01-2.81 0-4.45 2.1-4.45 4.28 0 .85.33 1.76.73 2.25.08.1.09.19.07.29l-.27 1.11c-.04.18-.15.22-.34.13-1.25-.58-2.03-2.41-2.03-3.88 0-3.16 2.3-6.06 6.62-6.06 3.47 0 6.17 2.48 6.17 5.79 0 3.45-2.18 6.23-5.2 6.23-1.01 0-1.97-.53-2.3-1.15l-.62 2.38c-.23.87-.84 1.96-1.25 2.62z"/></svg></a>
                 </div>
-
             </div>
             <div class="bb-f-col">
                 <h4>Services</h4>
@@ -362,10 +348,8 @@
                 <ul>
                     <li><a href="#contact">Contact Us</a></li>
                     <li><a href="https://google.com" target="_blank">contact@floormarkstudio.com</a></li>
-<li><a href="https://wa.me" target="_blank">WhatsApp Support</a></li>
-
+                    <li><a href="https://wa.me" target="_blank">WhatsApp Support</a></li>
                     <li><a href="javascript:void(0)" onclick="openLoginModal(false)">Client Login</a></li>
-
                 </ul>
             </div>
         </div>
@@ -378,14 +362,14 @@
             </div>
         </div>
     </footer>
-        <!-- Floating Email Button (Above WhatsApp) -->
+
+    <!-- Floating Gmail Compose Button (Above WhatsApp) -->
     <a href="https://google.com" target="_blank" title="Email Us via Gmail" style="position:fixed; bottom:90px; right:24px; width:54px; height:54px; background:#0D2E2D; color:#2DD4BF; border:1px solid rgba(45,212,191,0.45); border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(0,0,0,0.25); z-index:999; text-decoration:none;">
         <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
     </a>
 
     <!-- Floating WhatsApp Button -->
     <a href="https://wa.me" target="_blank" class="floating-wa" title="Chat on WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg></a>
-
     <div id="legalModal" class="modal">
         <div class="modal-box" style="max-width:500px; text-align:left;">
             <button type="button" onclick="document.getElementById('legalModal').style.display='none'" style="position:absolute; top:12px; right:16px; background:none; border:none; font-size:24px; cursor:pointer;">&times;</button>
@@ -394,7 +378,6 @@
         </div>
     </div>
 
-       <!-- Login & Sign Up Popup Modal -->
     <div id="loginModal" class="modal">
         <div class="modal-box">
             <button type="button" onclick="closeLoginModal()" style="position:absolute; top:10px; right:15px; background:none; border:none; font-size:24px; cursor:pointer;">&times;</button>
@@ -501,31 +484,26 @@
                 }
             };
             window.logoutUser = function() { auth.signOut(); };
-                        auth.onAuthStateChanged((user) => {
+            auth.onAuthStateChanged((user) => {
                 const signUpBtn = document.getElementById('headerAuthBtn');
                 const loginLink = document.getElementById('headerLoginLink');
                 const heroBtn = document.getElementById('heroAuthBtn');
                 const pfBtn = document.querySelector('.bb-pf-left .bb-btn-primary');
                 const footerLogin = document.querySelector('.bb-f-col a[onclick*="openLoginModal"]');
                 const profCard = document.getElementById('userProfileCard');
-
                 if (user) {
                     const name = user.displayName || user.email.split('@')[0];
                     if (loginLink) loginLink.style.display = 'none';
                     if (signUpBtn) {
                         signUpBtn.textContent = 'Hi, ' + name + ' ▾';
-                        signUpBtn.onclick = () => {
-                            if (profCard) profCard.style.display = (profCard.style.display === 'block') ? 'none' : 'block';
-                        };
+                        signUpBtn.onclick = () => { if (profCard) profCard.style.display = (profCard.style.display === 'block') ? 'none' : 'block'; };
                     }
                     if (document.getElementById('profName')) document.getElementById('profName').textContent = name;
                     if (document.getElementById('profEmail')) document.getElementById('profEmail').textContent = user.email;
                     if (document.getElementById('profAvatar')) document.getElementById('profAvatar').textContent = name.charAt(0).toUpperCase();
-
                     if (heroBtn) { heroBtn.textContent = 'UPLOAD YOUR SKETCH NOW →'; heroBtn.onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }
                     if (pfBtn) { pfBtn.textContent = 'START NEW ORDER →'; pfBtn.onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }
                     if (footerLogin) { footerLogin.textContent = 'My Account (' + name + ')'; footerLogin.onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }
-
                     if (document.getElementById('orderEmail')) document.getElementById('orderEmail').value = user.email;
                     if (user.displayName && document.getElementById('orderName')) document.getElementById('orderName').value = user.displayName;
                 } else {
@@ -537,7 +515,7 @@
                     if (footerLogin) { footerLogin.textContent = 'Client Login'; footerLogin.onclick = () => openLoginModal(false); }
                 }
             });
-
+        })();
     </script>
 </body>
 </html>
