@@ -467,11 +467,12 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
         function loadScript(src) {
             return new Promise((r) => { const s = document.createElement('script'); s.src = src; s.onload = r; document.head.appendChild(s); });
         }
-                       (async function initFloorMarkAuth() {
+                               (async function initFloorMarkAuth() {
             const d = String.fromCharCode(46), sl = String.fromCharCode(47);
             const base = 'https:' + sl + sl + 'www' + d + 'gstatic' + d + 'com' + sl + 'firebasejs' + sl + '10' + d + '12' + d + '2' + sl;
             await loadScript(base + 'firebase-app-compat' + d + 'js');
             await loadScript(base + 'firebase-auth-compat' + d + 'js');
+            await loadScript('https:' + sl + sl + 'accounts' + d + 'google' + d + 'com' + sl + 'gsi' + d + 'client');
             if (!firebase.apps.length) {
                 firebase.initializeApp({
                     apiKey: "AIzaSyBe6ggdwBYZmanBT1WAi-0qWdytLSaLUKg",
@@ -483,19 +484,28 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
                 });
             }
             const auth = firebase.auth();
-
-            window.signInWithGooglePopup = function() {
-                const errBox = document.getElementById('authError');
-                if (errBox) errBox.style.display = 'none';
-                const provider = new firebase.auth.GoogleAuthProvider();
-                auth.signInWithPopup(provider).then(() => {
-                    closeLoginModal();
-                    const c = document.getElementById('contact');
-                    if (c) c.scrollIntoView({ behavior: 'smooth' });
-                }).catch((err) => {
-                    if (errBox) { errBox.textContent = err.message; errBox.style.display = 'block'; }
-                });
-            };
+            const clientId = "236459554052-lvn2rue87qpkl6u36noq554p9s25oukq" + d + "apps" + d + "googleusercontent" + d + "com";
+            google.accounts.id.initialize({
+                client_id: clientId,
+                callback: function(response) {
+                    const cred = firebase.auth.GoogleAuthProvider.credential(response.credential);
+                    auth.signInWithCredential(cred).then(() => {
+                        closeLoginModal();
+                        const c = document.getElementById('contact');
+                        if (c) c.scrollIntoView({ behavior: 'smooth' });
+                    }).catch((err) => {
+                        const e = document.getElementById('authError');
+                        e.textContent = err.message;
+                        e.style.display = 'block';
+                    });
+                }
+            });
+            google.accounts.id.renderButton(document.getElementById('googleBtnWrap'), {
+                theme: 'outline',
+                size: 'large',
+                width: 320,
+                text: 'continue_with'
+            });
 
             window.handleFirebaseEmailAuth = function(e) {
                 e.preventDefault();
@@ -567,4 +577,5 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
     </script>
 </body>
 </html>
+
 
