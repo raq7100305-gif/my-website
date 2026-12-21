@@ -465,31 +465,23 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
         function loadScript(src) {
             return new Promise((r) => { const s = document.createElement('script'); s.src = src; s.onload = r; document.head.appendChild(s); });
         }
-        (async function initFloorMarkAuth() {
+               (async function initFloorMarkAuth() {
             const d = String.fromCharCode(46), sl = String.fromCharCode(47);
             const base = 'https:' + sl + sl + 'www' + d + 'gstatic' + d + 'com' + sl + 'firebasejs' + sl + '10' + d + '12' + d + '2' + sl;
             await loadScript(base + 'firebase-app-compat' + d + 'js');
             await loadScript(base + 'firebase-auth-compat' + d + 'js');
-            await loadScript('https:' + sl + sl + 'accounts' + d + 'google' + d + 'com' + sl + 'gsi' + d + 'client');
-            firebase.initializeApp({
-                apiKey: "AIzaSyBe6ggdwBYZmanBT1WAi-0qWdytLSaLUKg",
-                authDomain: "floormark-login" + d + "firebaseapp" + d + "com",
-                projectId: "floormark-login",
-                storageBucket: "floormark-login" + d + "firebasestorage" + d + "app",
-                messagingSenderId: "236459554052",
-                appId: "1:236459554052:web:31415f36bab5a2fdc74c51"
-            });
+            if (!firebase.apps.length) {
+                firebase.initializeApp({
+                    apiKey: "AIzaSyBe6ggdwBYZmanBT1WAi-0qWdytLSaLUKg",
+                    authDomain: "floormark-login" + d + "firebaseapp" + d + "com",
+                    projectId: "floormark-login",
+                    storageBucket: "floormark-login" + d + "firebasestorage" + d + "app",
+                    messagingSenderId: "236459554052",
+                    appId: "1:236459554052:web:31415f36bab5a2fdc74c51"
+                });
+            }
             const auth = firebase.auth();
-            const clientId = "236459554052-lvn2rue87qpkl6u36noq554p9s25oukq" + d + "apps" + d + "googleusercontent" + d + "com";
-            google.accounts.id.initialize({
-                client_id: clientId,
-                callback: function(response) {
-                    const cred = firebase.auth.GoogleAuthProvider.credential(response.credential);
-                    auth.signInWithCredential(cred).then(() => { closeLoginModal(); document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); })
-                    .catch((err) => { const e = document.getElementById('authError'); e.textContent = err.message; e.style.display = 'block'; });
-                }
-            });
-            google.accounts.id.renderButton(document.getElementById('googleBtnWrap'), { theme: 'outline', size: 'large', width: 320, text: 'continue_with' });
+
             window.handleFirebaseEmailAuth = function(e) {
                 e.preventDefault();
                 const email = document.getElementById('authEmail').value, password = document.getElementById('authPassword').value, name = document.getElementById('authName').value;
@@ -503,16 +495,22 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
                     .catch((err) => { errBox.textContent = err.message; errBox.style.display = 'block'; });
                 }
             };
-            window.logoutUser = function() { auth.signOut(); };
+            window.logoutUser = function() {
+                localStorage.removeItem('fmUserName');
+                auth.signOut();
+            };
+
             auth.onAuthStateChanged((user) => {
                 const signUpBtn = document.getElementById('headerAuthBtn'), loginLink = document.getElementById('headerLoginLink');
                 const footerLogin = document.querySelector('.bb-f-col a[onclick*="openLoginModal"]'), profCard = document.getElementById('userProfileCard');
                 if (user) {
-                    localStorage.setItem('fmUserName', user.displayName || user.email.split('@')[0]);
-
                     const name = user.displayName || user.email.split('@')[0];
+                    localStorage.setItem('fmUserName', name);
                     if (loginLink) loginLink.style.display = 'none';
-                    if (signUpBtn) { signUpBtn.textContent = 'Hi, ' + name + ' ▾'; signUpBtn.onclick = () => { if (profCard) profCard.style.display = (profCard.style.display === 'block') ? 'none' : 'block'; }; }
+                    if (signUpBtn) {
+                        signUpBtn.textContent = 'Hi, ' + name + ' ▾';
+                        signUpBtn.onclick = () => { if (profCard) profCard.style.display = (profCard.style.display === 'block') ? 'none' : 'block'; };
+                    }
                     if (document.getElementById('profName')) document.getElementById('profName').textContent = name;
                     if (document.getElementById('profEmail')) document.getElementById('profEmail').textContent = user.email;
                     if (document.getElementById('profAvatar')) document.getElementById('profAvatar').textContent = name.charAt(0).toUpperCase();
@@ -527,15 +525,33 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
                     if (footerLogin) { footerLogin.textContent = 'Client Login'; footerLogin.onclick = () => openLoginModal(false); }
                 }
             });
+
+            try {
+                await loadScript('https:' + sl + sl + 'accounts' + d + 'google' + d + 'com' + sl + 'gsi' + d + 'client');
+                const clientId = "236459554052-lvn2rue87qpkl6u36noq554p9s25oukq" + d + "apps" + d + "googleusercontent" + d + "com";
+                google.accounts.id.initialize({
+                    client_id: clientId,
+                    callback: function(response) {
+                        const cred = firebase.auth.GoogleAuthProvider.credential(response.credential);
+                        auth.signInWithCredential(cred).then(() => { closeLoginModal(); document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); })
+                        .catch((err) => { const e = document.getElementById('authError'); e.textContent = err.message; e.style.display = 'block'; });
+                    }
+                });
+                const gWrap = document.getElementById('googleBtnWrap');
+                if (gWrap) {
+                    gWrap.innerHTML = '';
+                    google.accounts.id.renderButton(gWrap, { theme: 'outline', size: 'large', width: 320, text: 'continue_with' });
+                }
+            } catch (e) {}
         })();
     </script>
     <script>
-    const fmSaved = localStorage.getItem('fmUserName');
-    if (fmSaved && document.getElementById('headerAuthBtn')) {
-        if (document.getElementById('headerLoginLink')) document.getElementById('headerLoginLink').style.display = 'none';
-        document.getElementById('headerAuthBtn').textContent = 'Hi, ' + fmSaved + ' ▾';
-    }
-</script>
-
+        const fmSaved = localStorage.getItem('fmUserName');
+        if (fmSaved && document.getElementById('headerAuthBtn')) {
+            if (document.getElementById('headerLoginLink')) document.getElementById('headerLoginLink').style.display = 'none';
+            document.getElementById('headerAuthBtn').textContent = 'Hi, ' + fmSaved + ' ▾';
+        }
+    </script>
 </body>
 </html>
+
