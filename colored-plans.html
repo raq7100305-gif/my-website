@@ -508,6 +508,8 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
                 const signUpBtn = document.getElementById('headerAuthBtn'), loginLink = document.getElementById('headerLoginLink');
                 const footerLogin = document.querySelector('.bb-f-col a[onclick*="openLoginModal"]'), profCard = document.getElementById('userProfileCard');
                 if (user) {
+                    localStorage.setItem('fmUserName', user.displayName || user.email.split('@')[0]);
+
                     const name = user.displayName || user.email.split('@')[0];
                     if (loginLink) loginLink.style.display = 'none';
                     if (signUpBtn) { signUpBtn.textContent = 'Hi, ' + name + ' ▾'; signUpBtn.onclick = () => { if (profCard) profCard.style.display = (profCard.style.display === 'block') ? 'none' : 'block'; }; }
@@ -518,6 +520,7 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
                     if (document.getElementById('orderEmail')) document.getElementById('orderEmail').value = user.email;
                     if (user.displayName && document.getElementById('orderName')) document.getElementById('orderName').value = user.displayName;
                 } else {
+                    localStorage.removeItem('fmUserName');
                     if (profCard) profCard.style.display = 'none';
                     if (loginLink) loginLink.style.display = 'inline-block';
                     if (signUpBtn) { signUpBtn.textContent = 'Sign Up'; signUpBtn.onclick = () => openLoginModal(true); }
@@ -526,5 +529,13 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
             });
         })();
     </script>
+    <script>
+    const fmSaved = localStorage.getItem('fmUserName');
+    if (fmSaved && document.getElementById('headerAuthBtn')) {
+        if (document.getElementById('headerLoginLink')) document.getElementById('headerLoginLink').style.display = 'none';
+        document.getElementById('headerAuthBtn').textContent = 'Hi, ' + fmSaved + ' ▾';
+    }
+</script>
+
 </body>
 </html>
