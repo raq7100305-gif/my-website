@@ -364,7 +364,12 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
             <button type="button" onclick="closeLoginModal()" style="position:absolute; top:10px; right:15px; background:none; border:none; font-size:24px; cursor:pointer;">&times;</button>
             <h2 style="text-align:center; color:#0D2E2D;">FLOOR<span style="color:#0A5C5A;">MARK</span></h2>
             <p id="authSubtitle" style="text-align:center; color:#64748B; font-size:14px; margin:5px 0 15px;">Create a free client account</p>
-            <div id="googleBtnWrap" style="display:flex; justify-content:center; margin-bottom:12px;"></div>
+           <div id="googleBtnWrap" style="display:flex; justify-content:center; margin-bottom:12px;">
+    <button type="button" onclick="signInWithGooglePopup()" style="width:100%; padding:10px 14px; background:#FFFFFF; color:#0D2E2D; border:1px solid #CBD5E1; border-radius:6px; font-size:14px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;">
+        <span style="font-weight:900; color:#0A5C5A;">G</span> Continue with Google
+    </button>
+</div>
+
             <div style="text-align:center; color:#94a3b8; font-size:13px; margin:10px 0;">— OR —</div>
             <div id="authError" style="color:#dc2626; font-size:13px; margin-bottom:10px; text-align:center; display:none;"></div>
             <form onsubmit="handleFirebaseEmailAuth(event)">
@@ -465,7 +470,7 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
         function loadScript(src) {
             return new Promise((r) => { const s = document.createElement('script'); s.src = src; s.onload = r; document.head.appendChild(s); });
         }
-               (async function initFloorMarkAuth() {
+                       (async function initFloorMarkAuth() {
             const d = String.fromCharCode(46), sl = String.fromCharCode(47);
             const base = 'https:' + sl + sl + 'www' + d + 'gstatic' + d + 'com' + sl + 'firebasejs' + sl + '10' + d + '12' + d + '2' + sl;
             await loadScript(base + 'firebase-app-compat' + d + 'js');
@@ -482,39 +487,68 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
             }
             const auth = firebase.auth();
 
+            window.signInWithGooglePopup = function() {
+                const errBox = document.getElementById('authError');
+                if (errBox) errBox.style.display = 'none';
+                const provider = new firebase.auth.GoogleAuthProvider();
+                auth.signInWithPopup(provider).then(() => {
+                    closeLoginModal();
+                    const c = document.getElementById('contact');
+                    if (c) c.scrollIntoView({ behavior: 'smooth' });
+                }).catch((err) => {
+                    if (errBox) { errBox.textContent = err.message; errBox.style.display = 'block'; }
+                });
+            };
+
             window.handleFirebaseEmailAuth = function(e) {
                 e.preventDefault();
-                const email = document.getElementById('authEmail').value, password = document.getElementById('authPassword').value, name = document.getElementById('authName').value;
-                const errBox = document.getElementById('authError'); errBox.style.display = 'none';
+                const email = document.getElementById('authEmail').value;
+                const password = document.getElementById('authPassword').value;
+                const name = document.getElementById('authName').value;
+                const errBox = document.getElementById('authError');
+                errBox.style.display = 'none';
                 if (isSignUp) {
-                    auth.createUserWithEmailAndPassword(email, password).then((c) => { if (name) return c.user.updateProfile({ displayName: name }); })
-                    .then(() => { closeLoginModal(); document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); })
-                    .catch((err) => { errBox.textContent = err.message; errBox.style.display = 'block'; });
+                    auth.createUserWithEmailAndPassword(email, password).then((c) => {
+                        if (name) return c.user.updateProfile({ displayName: name });
+                    }).then(() => {
+                        closeLoginModal();
+                        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                    }).catch((err) => { errBox.textContent = err.message; errBox.style.display = 'block'; });
                 } else {
-                    auth.signInWithEmailAndPassword(email, password).then(() => { closeLoginModal(); document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); })
-                    .catch((err) => { errBox.textContent = err.message; errBox.style.display = 'block'; });
+                    auth.signInWithEmailAndPassword(email, password).then(() => {
+                        closeLoginModal();
+                        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                    }).catch((err) => { errBox.textContent = err.message; errBox.style.display = 'block'; });
                 }
             };
+
             window.logoutUser = function() {
                 localStorage.removeItem('fmUserName');
                 auth.signOut();
             };
 
             auth.onAuthStateChanged((user) => {
-                const signUpBtn = document.getElementById('headerAuthBtn'), loginLink = document.getElementById('headerLoginLink');
-                const footerLogin = document.querySelector('.bb-f-col a[onclick*="openLoginModal"]'), profCard = document.getElementById('userProfileCard');
+                const signUpBtn = document.getElementById('headerAuthBtn');
+                const loginLink = document.getElementById('headerLoginLink');
+                const footerLogin = document.querySelector('.bb-f-col a[onclick*="openLoginModal"]');
+                const profCard = document.getElementById('userProfileCard');
                 if (user) {
                     const name = user.displayName || user.email.split('@')[0];
                     localStorage.setItem('fmUserName', name);
                     if (loginLink) loginLink.style.display = 'none';
                     if (signUpBtn) {
                         signUpBtn.textContent = 'Hi, ' + name + ' ▾';
-                        signUpBtn.onclick = () => { if (profCard) profCard.style.display = (profCard.style.display === 'block') ? 'none' : 'block'; };
+                        signUpBtn.onclick = () => {
+                            if (profCard) profCard.style.display = (profCard.style.display === 'block') ? 'none' : 'block';
+                        };
                     }
                     if (document.getElementById('profName')) document.getElementById('profName').textContent = name;
                     if (document.getElementById('profEmail')) document.getElementById('profEmail').textContent = user.email;
                     if (document.getElementById('profAvatar')) document.getElementById('profAvatar').textContent = name.charAt(0).toUpperCase();
-                    if (footerLogin) { footerLogin.textContent = 'My Account (' + name + ')'; footerLogin.onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }
+                    if (footerLogin) {
+                        footerLogin.textContent = 'My Account (' + name + ')';
+                        footerLogin.onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                    }
                     if (document.getElementById('orderEmail')) document.getElementById('orderEmail').value = user.email;
                     if (user.displayName && document.getElementById('orderName')) document.getElementById('orderName').value = user.displayName;
                 } else {
@@ -525,24 +559,6 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
                     if (footerLogin) { footerLogin.textContent = 'Client Login'; footerLogin.onclick = () => openLoginModal(false); }
                 }
             });
-
-            try {
-                await loadScript('https:' + sl + sl + 'accounts' + d + 'google' + d + 'com' + sl + 'gsi' + d + 'client');
-                const clientId = "236459554052-lvn2rue87qpkl6u36noq554p9s25oukq" + d + "apps" + d + "googleusercontent" + d + "com";
-                google.accounts.id.initialize({
-                    client_id: clientId,
-                    callback: function(response) {
-                        const cred = firebase.auth.GoogleAuthProvider.credential(response.credential);
-                        auth.signInWithCredential(cred).then(() => { closeLoginModal(); document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); })
-                        .catch((err) => { const e = document.getElementById('authError'); e.textContent = err.message; e.style.display = 'block'; });
-                    }
-                });
-                const gWrap = document.getElementById('googleBtnWrap');
-                if (gWrap) {
-                    gWrap.innerHTML = '';
-                    google.accounts.id.renderButton(gWrap, { theme: 'outline', size: 'large', width: 320, text: 'continue_with' });
-                }
-            } catch (e) {}
         })();
     </script>
     <script>
