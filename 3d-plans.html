@@ -1,4 +1,42 @@
-        .bb-footer { background: #141717; color: #E2E8F0; padding: 48px 5% 26px; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Furnished Floor Plans &amp; Isometric Renders | Floor Mark</title>
+    <meta name="description" content="Photorealistic 3D furnished floor plans, isometric house cutaways, and commercial 3D layouts starting from US$35 with 12-24 hour delivery.">
+    <link rel="icon" type="image/png" sizes="48x48" href="images/favicon.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="images/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/favicon.png">
+    <link rel="stylesheet" href="style.css?v=6">
+    <style>
+        .fm-header-wrap { position: sticky; top: 0; z-index: 1000; background: #FFFFFF; box-shadow: 0 2px 12px rgba(13,46,45,0.05); width: 100%; }
+        .fm-top-nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 5%; border-bottom: 1px solid #E2E8F0; }
+        .fm-sub-nav { background: #0D2E2D; padding: 10px 5%; display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; }
+        .fm-sub-nav a { color: #E2ECEB; font-size: 12px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; text-decoration: none; transition: 0.2s; }
+        .fm-sub-nav a:hover, .fm-sub-nav a.active { color: #2DD4BF; }
+        .loc-pill { display: inline-flex; align-items: center; gap: 6px; background: #F1F5F4; border: 1px solid #CBD5E1; color: #0D2E2D; font-size: 11.5px; font-weight: 700; padding: 6px 12px; border-radius: 6px; }
+
+        .srv-hero { background: linear-gradient(135deg, #F8FAFC 0%, #EEF4F3 100%); padding: 48px 5%; border-bottom: 1px solid #E2E8F0; }
+        .srv-hero-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center; }
+        .srv-badge { display: inline-block; background: rgba(10,92,90,0.1); color: #0A5C5A; font-size: 11.5px; font-weight: 800; letter-spacing: 1.2px; padding: 5px 12px; border-radius: 50px; margin-bottom: 12px; text-transform: uppercase; }
+        .srv-hero h1 { font-size: 34px; color: #0D2E2D; font-weight: 800; line-height: 1.18; margin-bottom: 14px; }
+        .srv-hero p { color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 20px; }
+        .srv-price-pill { display: inline-flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #CBD5E1; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; color: #0D2E2D; margin-bottom: 22px; }
+        .srv-hero-img { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 12px; box-shadow: 0 14px 32px rgba(13,46,45,0.08); }
+        .srv-hero-img img { width: 100%; height: 270px; object-fit: contain; border-radius: 10px; }
+
+        .gal-section { max-width: 1200px; margin: 50px auto; padding: 0 5%; }
+        .gal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; margin-top: 24px; }
+        .gal-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 18px rgba(13,46,45,0.05); cursor: pointer; transition: 0.25s; }
+        .gal-card:hover { border-color: #0A5C5A; transform: translateY(-4px); box-shadow: 0 14px 28px rgba(10,92,90,0.12); }
+        .gal-img-box { height: 230px; background: #F8FAFC; padding: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .gal-img-box img { width: 100%; height: 100%; object-fit: contain; transition: 0.3s; }
+        .gal-card:hover .gal-img-box img { transform: scale(1.03); }
+        .gal-caption { padding: 13px 16px; border-top: 1px solid #F1F5F9; display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 700; color: #0D2E2D; }
+        .gal-caption span { color: #0A5C5A; font-size: 12px; font-weight: 800; background: #EEF4F3; padding: 4px 10px; border-radius: 50px; }
+
+.bb-footer { background: #141717; color: #E2E8F0; padding: 48px 5% 26px; }
         .bb-footer-cols { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 36px; padding-bottom: 34px; border-bottom: 1px solid rgba(255,255,255,0.1); }
         .bb-f-col h4 { color: #FFFFFF; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
         .bb-f-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
