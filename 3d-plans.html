@@ -352,7 +352,8 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
             <button type="button" onclick="closeLoginModal()" style="position:absolute; top:10px; right:15px; background:none; border:none; font-size:24px; cursor:pointer;">&times;</button>
             <h2 style="text-align:center; color:#0D2E2D;">FLOOR<span style="color:#0A5C5A;">MARK</span></h2>
             <p id="authSubtitle" style="text-align:center; color:#64748B; font-size:14px; margin:5px 0 15px;">Create a free client account</p>
-            <div id="googleBtnWrap" style="display:flex; justify-content:center; margin-bottom:12px;"></div>
+           <div id="googleBtnWrap" style="display:flex; justify-content:center; margin-bottom:12px;"></div>
+
             <div style="text-align:center; color:#94a3b8; font-size:13px; margin:10px 0;">— OR —</div>
             <div id="authError" style="color:#dc2626; font-size:13px; margin-bottom:10px; text-align:center; display:none;"></div>
             <form onsubmit="handleFirebaseEmailAuth(event)">
@@ -462,12 +463,12 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
         function loadScript(src) {
             return new Promise((r) => { const s = document.createElement('script'); s.src = src; s.onload = r; document.head.appendChild(s); });
         }
-        (async function initFloorMarkAuth() {
+                (async function initFloorMarkAuth() {
             const d = String.fromCharCode(46), sl = String.fromCharCode(47);
             const base = 'https:' + sl + sl + 'www' + d + 'gstatic' + d + 'com' + sl + 'firebasejs' + sl + '10' + d + '12' + d + '2' + sl;
             await loadScript(base + 'firebase-app-compat' + d + 'js');
             await loadScript(base + 'firebase-auth-compat' + d + 'js');
-            await loadScript('https:' + sl + sl + 'accounts' + d + 'google' + d + 'com' + sl + 'gsi' + sl + 'client');
+            await loadScript('https:' + sl + sl + 'accounts' + d + 'google' + d + 'com' + sl + 'gsi' + d + 'client');
             firebase.initializeApp({
                 apiKey: "AIzaSyBe6ggdwBYZmanBT1WAi-0qWdytLSaLUKg",
                 authDomain: "floormark-login" + d + "firebaseapp" + d + "com",
