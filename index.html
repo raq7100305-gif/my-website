@@ -218,6 +218,141 @@
             .bb-card-back { width: 175px; height: 125px; left: 5px; }
             .bb-card-front { width: 195px; height: 140px; right: 5px; }
         }
+                .fm-reviews-wrap {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 5%;
+            text-align: center;
+        }
+        .fm-reviews-wrap h2 {
+            font-size: 32px;
+            color: #0B2524;
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .fm-reviews-wrap h2 span {
+            color: #0A5C5A;
+        }
+        .fm-reviews-sub {
+            color: #64748B;
+            font-size: 14.5px;
+            margin-bottom: 34px;
+        }
+        .fm-reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: left;
+        }
+        .fm-rev-card {
+            position: relative;
+            background:
+                radial-gradient(circle at 88% 8%, rgba(45, 212, 191, 0.22), transparent 46%),
+                linear-gradient(180deg, #132A29 0%, #0D1618 68%, #0B1114 100%);
+            border: 1px solid rgba(45, 212, 191, 0.16);
+            border-radius: 14px;
+            padding: 26px 22px 22px;
+            min-height: 310px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 16px 34px rgba(11, 37, 36, 0.18);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            overflow: hidden;
+        }
+        .fm-rev-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(45, 212, 191, 0.45);
+            box-shadow: 0 22px 42px rgba(10, 92, 90, 0.25);
+        }
+        .fm-rev-quote-bg {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            font-size: 56px;
+            line-height: 1;
+            font-family: Georgia, serif;
+            color: rgba(45, 212, 191, 0.18);
+            pointer-events: none;
+            user-select: none;
+        }
+        .fm-rev-dash {
+            width: 20px;
+            height: 3px;
+            border-radius: 2px;
+            background: #2DD4BF;
+            margin-bottom: 14px;
+        }
+        .fm-rev-stars {
+            color: #F5B942;
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+        }
+        .fm-rev-text {
+            color: #E2ECEB;
+            font-size: 13.5px;
+            line-height: 1.62;
+            margin-bottom: 16px;
+        }
+        .fm-rev-more {
+            color: #2DD4BF;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 24px;
+        }
+        .fm-rev-more:hover {
+            text-decoration: underline;
+        }
+        .fm-rev-author {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .fm-rev-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #1B3B3A;
+            border: 1.5px solid rgba(45, 212, 191, 0.4);
+            color: #2DD4BF;
+            font-size: 13px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .fm-rev-name {
+            color: #FFFFFF;
+            font-size: 13.5px;
+            font-weight: 700;
+            display: block;
+            line-height: 1.25;
+        }
+        .fm-rev-role {
+            color: #94A3B8;
+            font-size: 11.5px;
+            display: block;
+            margin-top: 2px;
+        }
+        @media (max-width: 960px) {
+            .fm-reviews-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 560px) {
+            .fm-reviews-grid { grid-template-columns: 1fr; }
+        }
+
     </style>
 </head>
 <body>
@@ -377,27 +512,73 @@
             </div>
         </div>
     </section>
-    <section style="max-width:1200px; margin:50px auto; padding:0 5%;">
-        <span class="ba-eyebrow">CLIENT FEEDBACK</span>
-        <h2 style="font-size:28px; color:#0D2E2D; font-weight:800; margin-bottom:20px;">Trusted by Realtors &amp; Architects</h2>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:20px;">
-            <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:14px; padding:22px;">
-                <div style="color:#F59E0B; margin-bottom:8px;">★★★★★</div>
-                <p style="color:#334E4D; font-size:14px; line-height:1.6; margin-bottom:12px;">"Sent a Matterport link at 6 PM and received both 2D colored and schematic plans by 7 AM."</p>
-                <strong style="color:#0D2E2D; font-size:14px;">Sarah Jenkins</strong> • <span style="color:#64748B; font-size:12.5px;">London, UK</span>
+        <section class="fm-reviews-wrap">
+        <h2>WHAT OUR <span>CUSTOMERS SAY</span></h2>
+        <p class="fm-reviews-sub">Trusted by real estate photographers, brokers, and architects worldwide.</p>
+
+        <div class="fm-reviews-grid">
+            <div class="fm-rev-card">
+                <span class="fm-rev-quote-bg">&rdquo;</span>
+                <div class="fm-rev-dash"></div>
+                <div class="fm-rev-stars">★★★★★</div>
+                <p class="fm-rev-text">"Sent a Matterport link at 6 PM and received both 2D colored and schematic plans by 7 AM."</p>
+                <a href="portfolio.html" class="fm-rev-more">READ MORE →</a>
+                <div class="fm-rev-author">
+                    <div class="fm-rev-avatar">SJ</div>
+                    <div>
+                        <span class="fm-rev-name">Sarah Jenkins</span>
+                        <span class="fm-rev-role">London, UK</span>
+                    </div>
+                </div>
             </div>
-            <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:14px; padding:22px;">
-                <div style="color:#F59E0B; margin-bottom:8px;">★★★★★</div>
-                <p style="color:#334E4D; font-size:14px; line-height:1.6; margin-bottom:12px;">"Crisp CAD linework, accurate room sizes, and super fast revisions for every listing."</p>
-                <strong style="color:#0D2E2D; font-size:14px;">David Miller</strong> • <span style="color:#64748B; font-size:12.5px;">Austin, TX</span>
+
+            <div class="fm-rev-card">
+                <span class="fm-rev-quote-bg">&rdquo;</span>
+                <div class="fm-rev-dash"></div>
+                <div class="fm-rev-stars">★★★★★</div>
+                <p class="fm-rev-text">"Crisp CAD linework, accurate room sizes, and super fast revisions for every listing."</p>
+                <a href="portfolio.html" class="fm-rev-more">READ MORE →</a>
+                <div class="fm-rev-author">
+                    <div class="fm-rev-avatar">DM</div>
+                    <div>
+                        <span class="fm-rev-name">David Miller</span>
+                        <span class="fm-rev-role">Austin, TX</span>
+                    </div>
+                </div>
             </div>
-            <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:14px; padding:22px;">
-                <div style="color:#F59E0B; margin-bottom:8px;">★★★★★</div>
-                <p style="color:#334E4D; font-size:14px; line-height:1.6; margin-bottom:12px;">"We rely on Floor Mark Studio for commercial layouts and site plans. Always on time."</p>
-                <strong style="color:#0D2E2D; font-size:14px;">Elena Rostova</strong> • <span style="color:#64748B; font-size:12.5px;">Toronto, CA</span>
+
+            <div class="fm-rev-card">
+                <span class="fm-rev-quote-bg">&rdquo;</span>
+                <div class="fm-rev-dash"></div>
+                <div class="fm-rev-stars">★★★★★</div>
+                <p class="fm-rev-text">"We rely on Floor Mark Studio for commercial layouts and site plans. Always on time."</p>
+                <a href="portfolio.html" class="fm-rev-more">READ MORE →</a>
+                <div class="fm-rev-author">
+                    <div class="fm-rev-avatar">ER</div>
+                    <div>
+                        <span class="fm-rev-name">Elena Rostova</span>
+                        <span class="fm-rev-role">Toronto, CA</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fm-rev-card">
+                <span class="fm-rev-quote-bg">&rdquo;</span>
+                <div class="fm-rev-dash"></div>
+                <div class="fm-rev-stars">★★★★★</div>
+                <p class="fm-rev-text">"Clean 3D furnished plans and editable DWG files delivered before our morning shoot review."</p>
+                <a href="portfolio.html" class="fm-rev-more">READ MORE →</a>
+                <div class="fm-rev-author">
+                    <div class="fm-rev-avatar">NH</div>
+                    <div>
+                        <span class="fm-rev-name">Norman Hudson</span>
+                        <span class="fm-rev-role">Chicago, IL</span>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
+
 
     <section class="order-cta-wrap" id="contact">
         <div class="order-cta-container">
