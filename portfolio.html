@@ -99,11 +99,29 @@
         </div>
     </div>
 
-    <section class="port-hero">
-        <span class="cta-badge">OUR BEST WORK</span>
-        <h1>Portfolio</h1>
-        <p>Explore our finest 3D furnished renders, 2D colored plans, architectural schematics, site master layouts, and technical CAD drawings.</p>
+      <section class="port-hero" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:28px; align-items:center;">
+        <div>
+            <span class="cta-badge">OUR BEST WORK</span>
+            <h1>Portfolio</h1>
+            <p style="margin-bottom:18px;">Explore our finest 3D furnished renders, 2D colored plans, architectural schematics, site master layouts, and technical CAD drawings.</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <span style="background:#FFFFFF; border:1px solid #CBD5E1; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:700; color:#0D2E2D;">✓ 2D &amp; 3D Samples</span>
+                <span style="background:#FFFFFF; border:1px solid #CBD5E1; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:700; color:#0D2E2D;">🔍 Click Any Plan to Zoom</span>
+            </div>
+        </div>
+        <div style="position:relative; height:220px; display:flex; align-items:center; justify-content:center;">
+            <div style="position:absolute; top:6px; left:10px; width:175px; height:125px; background:#FFFFFF; border:1px solid #CBD5E1; border-radius:10px; padding:6px; box-shadow:0 8px 20px rgba(13,46,45,0.08);">
+                <img src="images/bw-3.jpg" alt="2D Schematic" style="width:100%; height:100%; object-fit:contain;">
+            </div>
+            <div style="position:absolute; top:38px; right:10px; width:185px; height:130px; background:#FFFFFF; border:1px solid #CBD5E1; border-radius:10px; padding:6px; box-shadow:0 10px 24px rgba(13,46,45,0.12);">
+                <img src="images/color-2.jpg" alt="2D Colored" style="width:100%; height:100%; object-fit:contain;">
+            </div>
+            <div style="position:absolute; bottom:4px; left:50%; transform:translateX(-50%); width:215px; height:148px; background:#FFFFFF; border:2px solid #0A5C5A; border-radius:12px; padding:6px; box-shadow:0 16px 32px rgba(10,92,90,0.2);">
+                <img src="images/3d-1.jpg" alt="3D Furnished Plan" style="width:100%; height:100%; object-fit:contain;">
+            </div>
+        </div>
     </section>
+
 
     <div class="filter-bar">
         <button class="filter-btn active" onclick="filterPlans('all', this)">All Projects</button>
