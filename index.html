@@ -282,25 +282,79 @@
 
             </div>
 
-                                    <form id="fmOrderForm" class="modern-form" action="https://api.web3forms.com/submit" method="POST">
+                                                <form id="fmOrderForm" class="modern-form" action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data">
                 <input type="hidden" name="access_key" value="60e2760b-5d54-480c-a8c9-ca9af5b69a4c">
                 <input type="hidden" name="subject" value="New Floor Plan Order - Floor Mark">
+                <input type="hidden" name="estimated_total" id="hiddenEstTotal" value="US$12">
+
                 <label>Your Name / Agency:</label>
                 <input type="text" id="orderName" name="name" required placeholder="e.g. Sarah Jenkins / Apex Realty">
+
                 <label>Work Email:</label>
                 <input type="email" id="orderEmail" name="email" required placeholder="sarah@agency.com">
-                <label>Plan Type:</label>
-                <select name="plan_type">
-                    <option value="2D Black & White / Schematic Plan">2D Black &amp; White / Schematic (From US$12)</option>
-                    <option value="2D Colored & Textured Floor Plan">2D Colored &amp; Textured (From US$18)</option>
-                    <option value="3D Furnished Floor Plan">3D Furnished Floor Plan (From US$35)</option>
-                    <option value="Building Elevations / Site Plan">Site Plans &amp; Master Layouts (From US$30)</option>
-                    <option value="Commercial & Technical CAD">Commercial &amp; Technical CAD (From US$40)</option>
-                </select>
-                <label>Matterport / Google Drive Link &amp; Project Notes:</label>
-                <textarea name="message" rows="3" required placeholder="Paste Matterport, CubiCasa, or Google Drive link..."></textarea>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <div>
+                        <label>Plan Type:</label>
+                        <select id="planTypeSelect" name="plan_type" onchange="calculateOrderTotal()">
+                            <option value="2D Black & White / Schematic Plan" data-price="12">2D B&amp;W / Schematic ($12)</option>
+                            <option value="2D Colored & Textured Floor Plan" data-price="18">2D Colored &amp; Textured ($18)</option>
+                            <option value="3D Furnished Floor Plan" data-price="35">3D Furnished Plan ($35)</option>
+                            <option value="Site Plans & Master Layouts" data-price="30">Site Plans &amp; Layouts ($30)</option>
+                            <option value="Commercial & Technical CAD" data-price="40">Commercial &amp; CAD ($40)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Property Size (Sq Ft):</label>
+                        <select id="areaSizeSelect" name="property_size" onchange="calculateOrderTotal()">
+                            <option value="Under 2,000 sq ft (Standard)" data-extra="0">Under 2,000 sq ft</option>
+                            <option value="2,000 - 5,000 sq ft (+US$8)" data-extra="8">2,000 – 5,000 sq ft (+$8)</option>
+                            <option value="5,000+ sq ft / Multi-Level (+US$15)" data-extra="15">5,000+ sq ft (+$15)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label style="margin-top:8px;">Optional Add-ons:</label>
+                <div style="display:flex; flex-direction:column; gap:7px; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:8px; padding:10px; margin-bottom:10px;">
+                    <label style="display:flex; align-items:center; justify-content:space-between; margin:0; font-size:13px; cursor:pointer;">
+                        <span style="display:flex; align-items:center; gap:7px; color:#0D2E2D; font-weight:700;">
+                            <input type="checkbox" id="addonUrgent" name="addon_urgent" value="Urgent 6-Hour Delivery (+US$10)" data-price="10" onchange="calculateOrderTotal()" style="width:auto; margin:0;">
+                            ⚡ Urgent 6-Hour Delivery
+                        </span>
+                        <span style="background:#FEE2E2; color:#DC2626; border:1px solid #FCA5A5; font-size:11px; font-weight:800; padding:2px 8px; border-radius:50px;">URGENT +$10</span>
+                    </label>
+
+                    <label style="display:flex; align-items:center; justify-content:space-between; margin:0; font-size:13px; cursor:pointer;">
+                        <span style="display:flex; align-items:center; gap:7px; color:#334155; font-weight:600;">
+                            <input type="checkbox" id="addonDwg" name="addon_dwg" value="Editable CAD / DWG File (+US$5)" data-price="5" onchange="calculateOrderTotal()" style="width:auto; margin:0;">
+                            Editable AutoCAD (.DWG) File
+                        </span>
+                        <span style="color:#0A5C5A; font-weight:700; font-size:12px;">+$5</span>
+                    </label>
+
+                    <label style="display:flex; align-items:center; justify-content:space-between; margin:0; font-size:13px; cursor:pointer;">
+                        <span style="display:flex; align-items:center; gap:7px; color:#334155; font-weight:600;">
+                            <input type="checkbox" name="addon_logo" value="Include Brand Logo (FREE)" checked style="width:auto; margin:0;">
+                            Add Your Agency Logo &amp; Disclaimer
+                        </span>
+                        <span style="background:#DCFCE7; color:#15803D; font-size:11px; font-weight:800; padding:2px 7px; border-radius:50px;">FREE</span>
+                    </label>
+                </div>
+
+                <label>Upload Sketch / Blueprint (JPG, PNG, PDF, ZIP):</label>
+                <input type="file" name="attachment" accept=".jpg,.jpeg,.png,.pdf,.zip" style="padding:7px; background:#F8FAFC; border:1px dashed #94A3B8; border-radius:6px; font-size:13px; margin-bottom:10px;">
+
+                <label>Matterport / Google Drive Link &amp; Notes:</label>
+                <textarea name="message" rows="2" placeholder="Paste Matterport link or instructions (optional if file uploaded)..."></textarea>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; background:#EEF4F3; border:1px solid #CBD5E1; padding:9px 14px; border-radius:8px; margin:8px 0 12px;">
+                    <span style="font-size:13px; font-weight:700; color:#0D2E2D;">Estimated Total:</span>
+                    <span id="liveOrderTotal" style="font-size:18px; font-weight:800; color:#0A5C5A;">US$12</span>
+                </div>
+
                 <button type="submit" class="btn-teal" style="width:100%; text-align:center;">Submit Order &amp; Send to Email →</button>
             </form>
+
         </div>
     </section>
     <!-- Pre-Footer Overlapping Showcase Banner -->
@@ -437,11 +491,27 @@
             if (platform === 'fb') window.open(p + 'facebook' + d + 'com' + sl + 'profile' + d + 'php?id=61597508051747', '_blank');
             if (platform === 'pi') window.open(p + 'pinterest' + d + 'com' + sl + 'floormarkstudio' + sl, '_blank');
         }
-        const orderForm = document.getElementById('fmOrderForm');
+                const orderForm = document.getElementById('fmOrderForm');
         if (orderForm) {
             const d = String.fromCharCode(46), sl = String.fromCharCode(47);
             orderForm.action = 'https:' + sl + sl + 'api' + d + 'web3forms' + d + 'com' + sl + 'submit';
         }
+        function calculateOrderTotal() {
+            const planSelect = document.getElementById('planTypeSelect');
+            const areaSelect = document.getElementById('areaSizeSelect');
+            const urgentCheck = document.getElementById('addonUrgent');
+            const dwgCheck = document.getElementById('addonDwg');
+            if (!planSelect) return;
+
+            let total = parseInt(planSelect.options[planSelect.selectedIndex].getAttribute('data-price')) || 12;
+            total += parseInt(areaSelect.options[areaSelect.selectedIndex].getAttribute('data-extra')) || 0;
+            if (urgentCheck && urgentCheck.checked) total += 10;
+            if (dwgCheck && dwgCheck.checked) total += 5;
+
+            document.getElementById('liveOrderTotal').textContent = 'US$' + total;
+            document.getElementById('hiddenEstTotal').value = 'US$' + total;
+        }
+
         let isSignUp = true;
 
         function openLoginModal(signUpMode) {
