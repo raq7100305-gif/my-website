@@ -5,10 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio | Floor Mark Architectural Floor Plans</title>
     <link rel="icon" type="image/png" sizes="48x48" href="images/favicon.png">
-<link rel="icon" type="image/png" sizes="96x96" href="images/favicon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="images/favicon.png">
-
-
+    <link rel="icon" type="image/png" sizes="96x96" href="images/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/favicon.png">
     <link rel="stylesheet" href="style.css?v=6">
     <style>
         .fm-header-wrap { position: sticky; top: 0; z-index: 1000; background: #FFFFFF; box-shadow: 0 2px 12px rgba(13,46,45,0.05); display: block !important; width: 100% !important; }
@@ -24,6 +22,8 @@
         .bb-f-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
         .bb-f-col ul li a { color: #94A3B8; font-size: 13.5px; text-decoration: none; transition: 0.2s; }
         .bb-f-col ul li a:hover { color: #2DD4BF; }
+        .social-badge-btn { width: 34px; height: 34px; border-radius: 8px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); color: #E2E8F0; display: inline-flex; align-items: center; justify-content: center; transition: 0.25s; text-decoration: none; }
+        .social-badge-btn:hover { background: #0A5C5A; border-color: #2DD4BF; color: #FFFFFF; transform: translateY(-2px); }
         .port-hero { max-width: 1200px; margin: 24px auto 20px; background: linear-gradient(135deg, #F1F5F4 0%, #FFFFFF 100%); border: 1px solid #E2E8F0; border-radius: 18px; padding: 32px 40px; text-align: left; }
         .port-hero h1 { font-size: 32px; color: #0D2E2D; font-weight: 800; margin: 8px 0 8px; letter-spacing: -0.5px; }
         .port-hero p { color: #475569; font-size: 15px; max-width: 620px; margin: 0; }
@@ -98,14 +98,16 @@
             <a href="cad-plans.html">Commercial &amp; Technical CAD</a>
         </div>
     </div>
+
     <section class="port-hero">
         <span class="cta-badge">OUR BEST WORK</span>
         <h1>Portfolio</h1>
-        <p>Explore our finest 2D colored plans, architectural schematics, site master layouts, and technical CAD drawings.</p>
+        <p>Explore our finest 3D furnished renders, 2D colored plans, architectural schematics, site master layouts, and technical CAD drawings.</p>
     </section>
 
     <div class="filter-bar">
         <button class="filter-btn active" onclick="filterPlans('all', this)">All Projects</button>
+        <button class="filter-btn" onclick="filterPlans('3d-plan', this)">3D Furnished Plans</button>
         <button class="filter-btn" onclick="filterPlans('2d-color', this)">2D Colored &amp; Textured</button>
         <button class="filter-btn" onclick="filterPlans('2d-bw', this)">Black &amp; White / Schematic</button>
         <button class="filter-btn" onclick="filterPlans('site-plan', this)">Site Plans &amp; Master Layouts</button>
@@ -113,11 +115,25 @@
     </div>
 
     <section class="gallery-wrap" id="galleryGrid">
-        <!-- 2D Colored Best Samples -->
-        <div class="g-card" data-cat="2d-color" onclick="openLightbox('images/color-1.jpg', '3-Bed Residence & Courtyard')">
-            <div class="g-img-box"><img src="images/color-1.jpg" alt="2D Colored Plan"><span class="zoom-hint">Click to Zoom</span></div>
-            <div class="g-info"><span class="g-cat">2D Colored &amp; Textured</span><h3>3-Bed Residence &amp; Courtyard</h3><p>Color-coded marketing floor plan with garage &amp; patio.</p></div>
+        <!-- 3D Furnished Best Samples -->
+        <div class="g-card" data-cat="3d-plan" onclick="openLightbox('images/3d-1.jpg', '3-Bed Single-Level House (With Dimensions)')">
+            <div class="g-img-box"><img src="images/3d-1.jpg" alt="3D Single Level Plan"><span class="zoom-hint">Click to Zoom</span></div>
+            <div class="g-info"><span class="g-cat">3D Furnished Plans</span><h3>3-Bed Single-Level House (3D)</h3><p>Photorealistic 3D isometric layout with exact room dimensions.</p></div>
         </div>
+        <div class="g-card" data-cat="3d-plan" onclick="openLightbox('images/3d-3.jpg', '5,000 Sq Ft Luxury Two-Story Villa')">
+            <div class="g-img-box"><img src="images/3d-3.jpg" alt="3D Two Story Villa"><span class="zoom-hint">Click to Zoom</span></div>
+            <div class="g-info"><span class="g-cat">3D Furnished Plans</span><h3>5,000 Sq Ft Luxury Villa (3D)</h3><p>Ground &amp; upper floor 3D cutaway with modern interior textures.</p></div>
+        </div>
+        <div class="g-card" data-cat="3d-plan" onclick="openLightbox('images/3d-5.jpg', 'Corporate Commercial Office Suite (3D)')">
+            <div class="g-img-box"><img src="images/3d-5.jpg" alt="3D Commercial Office"><span class="zoom-hint">Click to Zoom</span></div>
+            <div class="g-info"><span class="g-cat">3D Furnished Plans</span><h3>Corporate Office Suite (3D)</h3><p>Commercial workstation, boardroom &amp; reception 3D layout.</p></div>
+        </div>
+        <div class="g-card" data-cat="3d-plan" onclick="openLightbox('images/3d-6.jpg', '100,000 Sq Ft Shopping Mall Complex')">
+            <div class="g-img-box"><img src="images/3d-6.jpg" alt="3D Shopping Mall"><span class="zoom-hint">Click to Zoom</span></div>
+            <div class="g-info"><span class="g-cat">3D Furnished Plans</span><h3>100,000 Sq Ft Shopping Mall</h3><p>Multi-level retail concourse, food hall &amp; anchor stores in 3D.</p></div>
+        </div>
+
+        <!-- 2D Colored Best Samples -->
         <div class="g-card" data-cat="2d-color" onclick="openLightbox('images/color-2.jpg', 'Two-Story Color-Coded Home')">
             <div class="g-img-box"><img src="images/color-2.jpg" alt="Two-Story Colored Plan"><span class="zoom-hint">Click to Zoom</span></div>
             <div class="g-info"><span class="g-cat">2D Colored &amp; Textured</span><h3>Two-Story Color-Coded Home</h3><p>Full residential layout with textured flooring &amp; furniture.</p></div>
@@ -142,6 +158,10 @@
         </div>
 
         <!-- Site Plans Best Samples -->
+        <div class="g-card" data-cat="site-plan" onclick="openLightbox('images/color-1.jpg', '3-Bed Residence & Courtyard')">
+            <div class="g-img-box"><img src="images/color-1.jpg" alt="3-Bed Residence & Courtyard"><span class="zoom-hint">Click to Zoom</span></div>
+            <div class="g-info"><span class="g-cat">Site Plans &amp; Master Layouts</span><h3>3-Bed Residence &amp; Courtyard</h3><p>Color-coded property layout with courtyard, garage &amp; patio.</p></div>
+        </div>
         <div class="g-card" data-cat="site-plan" onclick="openLightbox('images/site-1.jpg', 'Residence + Backyard & Spa Site Plan')">
             <div class="g-img-box"><img src="images/site-1.jpg" alt="Backyard & Spa Site Plan"><span class="zoom-hint">Click to Zoom</span></div>
             <div class="g-info"><span class="g-cat">Site Plans &amp; Master Layouts</span><h3>Residence + Backyard &amp; Spa Site</h3><p>Complete property boundary with landscaped pool &amp; deck.</p></div>
@@ -161,6 +181,7 @@
             <div class="g-info"><span class="g-cat">Commercial &amp; Technical CAD</span><h3>University Campus Master Plan</h3><p>Large-scale institutional site &amp; academic building CAD layout.</p></div>
         </div>
     </section>
+
     <section class="order-cta-wrap" id="contact">
         <div class="order-cta-container">
             <div class="cta-info">
@@ -171,6 +192,7 @@
                     <div class="trust-item">✓ <strong>12–24 Hour Turnaround</strong> (Next-Morning Delivery)</div>
                     <div class="trust-item">✓ <strong>99% Laser-Measured Precision</strong> &amp; Custom Branding</div>
                     <div class="trust-item">✓ <strong>Unlimited Free Revisions</strong> Until 100% Satisfied</div>
+                    <div class="trust-item" style="color:#0A5C5A;">🤝 <strong>Daily, Weekly or Monthly Volume?</strong> Custom Partner Rates Available</div>
                 </div>
                 <div class="direct-contacts">
                     <a href="javascript:void(0)" onclick="openGmail()" class="contact-pill">✉ contact@floormarkstudio.com</a>
@@ -178,23 +200,82 @@
                 </div>
             </div>
 
-                        <form class="modern-form" action="https://api.web3forms.com/submit" method="POST">
-
+            <form id="fmOrderForm" class="modern-form" action="https://api.web3forms.com/submit" method="POST">
                 <input type="hidden" name="access_key" value="60e2760b-5d54-480c-a8c9-ca9af5b69a4c">
                 <input type="hidden" name="subject" value="New Portfolio Floor Plan Order - Floor Mark">
+                <input type="hidden" name="estimated_total" id="hiddenEstTotal" value="US$12">
+
                 <label>Your Name / Agency:</label>
                 <input type="text" id="orderName" name="name" required placeholder="e.g. Sarah Jenkins / Apex Realty">
+
                 <label>Work Email:</label>
                 <input type="email" id="orderEmail" name="email" required placeholder="sarah@agency.com">
-                <label>Plan Type:</label>
-                <select name="plan_type">
-                    <option value="2D Colored & Textured Floor Plan">2D Colored &amp; Textured Floor Plan</option>
-                    <option value="2D Black & White / Schematic Plan">2D Black &amp; White / Schematic Plan</option>
-                    <option value="3D Furnished Floor Plan">3D Furnished Floor Plan</option>
-                    <option value="Building Elevations / Site Plan">Building Elevations / Site Plan</option>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <div>
+                        <label>Plan Type:</label>
+                        <select id="planTypeSelect" name="plan_type" onchange="calculateOrderTotal()">
+                            <option value="2D Black & White / Schematic Plan" data-price="12">2D B&amp;W / Schematic ($12)</option>
+                            <option value="2D Colored & Textured Floor Plan" data-price="18">2D Colored &amp; Textured ($18)</option>
+                            <option value="3D Furnished Floor Plan" data-price="35">3D Furnished Plan ($35)</option>
+                            <option value="Site Plans & Master Layouts" data-price="50">Site Plans &amp; Layouts ($50)</option>
+                            <option value="Commercial & Technical CAD" data-price="80">Commercial &amp; CAD ($80+)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Property Size (Sq Ft):</label>
+                        <select id="areaSizeSelect" name="property_size" onchange="calculateOrderTotal()">
+                            <option value="Under 2,000 sq ft (Standard)" data-extra="0">Under 2,000 sq ft</option>
+                            <option value="2,000 - 5,000 sq ft (+US$10)" data-extra="10">2,000 – 5,000 sq ft (+$10)</option>
+                            <option value="5,000 - 6,000 sq ft (+US$35)" data-extra="35">5,000 – 6,000 sq ft (+$35)</option>
+                            <option value="6,000+ sq ft / Large Commercial (+US$60)" data-extra="60">6,000+ sq ft (+$60)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label style="margin-top:8px;">Order Frequency / Volume:</label>
+                <select name="order_frequency" style="margin-bottom:8px;">
+                    <option value="One-Time / Single Project">One-Time / Single Project</option>
+                    <option value="Daily Orders (Request Custom Volume Rate)">Daily Orders — Request Custom Partner Rate</option>
+                    <option value="Weekly Orders (Request Custom Volume Rate)">Weekly Orders — Request Custom Partner Rate</option>
+                    <option value="Monthly Orders (Request Custom Volume Rate)">Monthly Orders — Request Custom Partner Rate</option>
                 </select>
-                <label>Matterport / Google Drive Link &amp; Project Notes:</label>
-                <textarea name="message" rows="3" required placeholder="Paste Matterport, CubiCasa, or Google Drive link of your sketch/files..."></textarea>
+
+                <label style="margin-top:8px;">Optional Add-ons:</label>
+                <div style="display:flex; flex-direction:column; gap:7px; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:8px; padding:10px; margin-bottom:10px;">
+                    <label style="display:flex; align-items:center; justify-content:space-between; margin:0; font-size:13px; cursor:pointer;">
+                        <span style="display:flex; align-items:center; gap:7px; color:#0D2E2D; font-weight:700;">
+                            <input type="checkbox" id="addonUrgent" name="addon_urgent" value="Urgent 6-Hour Delivery (+US$10)" data-price="10" onchange="calculateOrderTotal()" style="width:auto; margin:0;">
+                            ⚡ Urgent 6-Hour Delivery
+                        </span>
+                        <span style="background:#FEE2E2; color:#DC2626; border:1px solid #FCA5A5; font-size:11px; font-weight:800; padding:2px 8px; border-radius:50px;">URGENT +$10</span>
+                    </label>
+
+                    <label style="display:flex; align-items:center; justify-content:space-between; margin:0; font-size:13px; cursor:pointer;">
+                        <span style="display:flex; align-items:center; gap:7px; color:#334155; font-weight:600;">
+                            <input type="checkbox" id="addonDwg" name="addon_dwg" value="Editable CAD / DWG File (+US$5)" data-price="5" onchange="calculateOrderTotal()" style="width:auto; margin:0;">
+                            Editable AutoCAD (.DWG) File
+                        </span>
+                        <span style="color:#0A5C5A; font-weight:700; font-size:12px;">+$5</span>
+                    </label>
+
+                    <label style="display:flex; align-items:center; justify-content:space-between; margin:0; font-size:13px; cursor:pointer;">
+                        <span style="display:flex; align-items:center; gap:7px; color:#334155; font-weight:600;">
+                            <input type="checkbox" name="addon_logo" value="Include Brand Logo (FREE)" checked style="width:auto; margin:0;">
+                            Add Your Agency Logo &amp; Disclaimer
+                        </span>
+                        <span style="background:#DCFCE7; color:#15803D; font-size:11px; font-weight:800; padding:2px 7px; border-radius:50px;">FREE</span>
+                    </label>
+                </div>
+
+                <label>Matterport / Google Drive / WeTransfer Link &amp; Notes:</label>
+                <textarea name="message" rows="3" required placeholder="Paste Matterport, CubiCasa, Google Drive, or WeTransfer link & project notes..."></textarea>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; background:#EEF4F3; border:1px solid #CBD5E1; padding:9px 14px; border-radius:8px; margin:8px 0 12px;">
+                    <span style="font-size:13px; font-weight:700; color:#0D2E2D;">Estimated Total:</span>
+                    <span id="liveOrderTotal" style="font-size:18px; font-weight:800; color:#0A5C5A;">US$12</span>
+                </div>
+
                 <button type="submit" class="btn-teal" style="width:100%; text-align:center;">Submit Order &amp; Send to Email →</button>
                 <p style="font-size:12px; color:#64748B; text-align:center; margin-top:10px;">🔒 Your files &amp; client data are 100% confidential.</p>
             </form>
@@ -251,12 +332,12 @@
             </div>
         </div>
     </footer>
+
     <a href="javascript:void(0)" onclick="openGmail()" title="Email Us via Gmail" style="position:fixed; bottom:90px; right:24px; width:54px; height:54px; background:#0D2E2D; color:#2DD4BF; border:1px solid rgba(45,212,191,0.45); border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(0,0,0,0.25); z-index:999; text-decoration:none;">
         <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
     </a>
 
     <a href="javascript:void(0)" onclick="openWA()" class="floating-wa" title="Chat on WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg></a>
-
     <div id="legalModal" class="modal">
         <div class="modal-box" style="max-width:500px; text-align:left;">
             <button type="button" onclick="document.getElementById('legalModal').style.display='none'" style="position:absolute; top:12px; right:16px; background:none; border:none; font-size:24px; cursor:pointer;">&times;</button>
@@ -349,13 +430,27 @@
             if (platform === 'fb') window.open(p + 'facebook' + d + 'com' + sl + 'profile' + d + 'php?id=61597508051747', '_blank');
             if (platform === 'pi') window.open(p + 'pinterest' + d + 'com' + sl + 'floormarkstudio' + sl, '_blank');
         }
+
         const orderForm = document.getElementById('fmOrderForm');
         if (orderForm) {
             const d = String.fromCharCode(46), sl = String.fromCharCode(47);
             orderForm.action = 'https:' + sl + sl + 'api' + d + 'web3forms' + d + 'com' + sl + 'submit';
         }
-    </script>
-    <script>
+        function calculateOrderTotal() {
+            const planSelect = document.getElementById('planTypeSelect');
+            const areaSelect = document.getElementById('areaSizeSelect');
+            const urgentCheck = document.getElementById('addonUrgent');
+            const dwgCheck = document.getElementById('addonDwg');
+            if (!planSelect) return;
+
+            let total = parseInt(planSelect.options[planSelect.selectedIndex].getAttribute('data-price')) || 12;
+            total += parseInt(areaSelect.options[areaSelect.selectedIndex].getAttribute('data-extra')) || 0;
+            if (urgentCheck && urgentCheck.checked) total += 10;
+            if (dwgCheck && dwgCheck.checked) total += 5;
+
+            document.getElementById('liveOrderTotal').textContent = 'US$' + total;
+            document.getElementById('hiddenEstTotal').value = 'US$' + total;
+        }
         let isSignUp = true;
         function openLoginModal(signUpMode) { isSignUp = (signUpMode !== false); updateAuthModalUI(); document.getElementById('loginModal').style.display = 'flex'; }
         function closeLoginModal() { document.getElementById('loginModal').style.display = 'none'; }
