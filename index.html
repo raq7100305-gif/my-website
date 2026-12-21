@@ -282,7 +282,7 @@
 
             </div>
 
-                                                <form id="fmOrderForm" class="modern-form" action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data">
+                                                <form id="fmOrderForm" class="modern-form" action="https://api.web3forms.com/submit" method="POST">
                 <input type="hidden" name="access_key" value="60e2760b-5d54-480c-a8c9-ca9af5b69a4c">
                 <input type="hidden" name="subject" value="New Floor Plan Order - Floor Mark">
                 <input type="hidden" name="estimated_total" id="hiddenEstTotal" value="US$12">
@@ -340,12 +340,8 @@
                         <span style="background:#DCFCE7; color:#15803D; font-size:11px; font-weight:800; padding:2px 7px; border-radius:50px;">FREE</span>
                     </label>
                 </div>
-
-                <label>Upload Sketch / Blueprint (JPG, PNG, PDF, ZIP):</label>
-                <input type="file" name="attachment" accept=".jpg,.jpeg,.png,.pdf,.zip" style="padding:7px; background:#F8FAFC; border:1px dashed #94A3B8; border-radius:6px; font-size:13px; margin-bottom:10px;">
-
-                <label>Matterport / Google Drive Link &amp; Notes:</label>
-                <textarea name="message" rows="2" placeholder="Paste Matterport link or instructions (optional if file uploaded)..."></textarea>
+                <label>Matterport / Google Drive / WeTransfer Link &amp; Notes:</label>
+<textarea name="message" rows="3" required placeholder="Paste Matterport, CubiCasa, Google Drive, or WeTransfer link & project notes..."></textarea>
 
                 <div style="display:flex; justify-content:space-between; align-items:center; background:#EEF4F3; border:1px solid #CBD5E1; padding:9px 14px; border-radius:8px; margin:8px 0 12px;">
                     <span style="font-size:13px; font-weight:700; color:#0D2E2D;">Estimated Total:</span>
