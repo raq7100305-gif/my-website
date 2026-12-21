@@ -178,9 +178,110 @@
                 <div class="gal-img-box"><img src="images/color-13.jpg" alt="1-Bed Apartment with Balcony & Car Space"></div>
                 <div class="gal-caption">1-Bed Apartment + Balcony &amp; Parking <span>Zoom ↗</span></div>
             </div>
+        <        </div>
+    </section>
+
+    <section class="order-cta-wrap" id="contact">
+        <div class="order-cta-container">
+            <div class="cta-info">
+                <span class="cta-badge">START YOUR 2D COLORED PROJECT</span>
+                <h2>Order Custom 2D Colored &amp; Textured Floor Plans</h2>
+                <p>Send your rough hand sketch, PDF blueprint, or Matterport/CubiCasa link for vibrant, marketing-ready colored plans.</p>
+                <div class="trust-list">
+                    <div class="trust-item">✓ <strong>From US$18 / Floor</strong> — No Subscriptions</div>
+                    <div class="trust-item">✓ <strong>12–24 Hour Turnaround</strong> &amp; Realistic Textures</div>
+                    <div class="trust-item">✓ <strong>Unlimited Free Revisions</strong> Included</div>
+                    <div class="trust-item" style="color:#0A5C5A;">🤝 <strong>Daily, Weekly or Monthly Volume?</strong> Custom Partner Rates Available</div>
+                </div>
+                <div class="direct-contacts">
+                    <a href="javascript:void(0)" onclick="openGmail()" class="contact-pill">✉ contact@floormarkstudio.com</a>
+                    <a href="javascript:void(0)" onclick="openWA()" class="contact-pill wa">☎ WhatsApp: +92-371-4709707</a>
+                </div>
+            </div>
+
+            <form id="fmOrderForm" class="modern-form" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="60e2760b-5d54-480c-a8c9-ca9af5b69a4c">
+                <input type="hidden" name="subject" value="New 2D Colored Floor Plan Order - Floor Mark">
+                <input type="hidden" name="estimated_total" id="hiddenEstTotal" value="US$18">
+
+                <label>Your Name / Agency:</label>
+                <input type="text" id="orderName" name="name" required placeholder="e.g. Sarah Jenkins / Apex Realty">
+
+                <label>Work Email:</label>
+                <input type="email" id="orderEmail" name="email" required placeholder="sarah@agency.com">
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <div>
+                        <label>Plan Type:</label>
+                        <select id="planTypeSelect" name="plan_type" onchange="calculateOrderTotal()">
+                            <option value="2D Black & White / Schematic Plan" data-price="12">2D B&amp;W / Schematic ($12)</option>
+                            <option value="2D Colored & Textured Floor Plan" data-price="18" selected>2D Colored &amp; Textured ($18)</option>
+                            <option value="3D Furnished Floor Plan" data-price="35">3D Furnished Plan ($35)</option>
+                            <option value="Site Plans & Master Layouts" data-price="50">Site Plans &amp; Layouts ($50)</option>
+                            <option value="Commercial & Technical CAD" data-price="80">Commercial &amp; CAD ($80+)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Property Size (Sq Ft):</label>
+                        <select id="areaSizeSelect" name="property_size" onchange="calculateOrderTotal()">
+                            <option value="Under 2,000 sq ft (Standard)" data-extra="0">Under 2,000 sq ft</option>
+                            <option value="2,000 - 5,000 sq ft (+US$10)" data-extra="10">2,000 – 5,000 sq ft (+$10)</option>
+                            <option value="5,000 - 6,000 sq ft (+US$35)" data-extra="35">5,000 – 6,000 sq ft (+$35)</option>
+                            <option value="6,000+ sq ft / Large Commercial (+US$60)" data-extra="60">6,000+ sq ft (+$60)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label style="margin-top:8px;">Order Frequency / Volume:</label>
+                <select name="order_frequency" style="margin-bottom:8px;">
+                    <option value="One-Time / Single Project">One-Time / Single Project</option>
+                    <option value="Daily Orders (Request Custom Volume Rate)">Daily Orders — Request Custom Partner Rate</option>
+                    <option value="Weekly Orders (Request Custom Volume Rate)">Weekly Orders — Request Custom Partner Rate</option>
+                    <option value="Monthly Orders (Request Custom Volume Rate)">Monthly Orders — Request Custom Partner Rate</option>
+                </select>
+
+                <label style="margin-top:8px;">Optional Add-ons:</label>
+                <div style="display:flex; flex-direction:column; gap:7px; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:8px; padding:10px; margin-bottom:10px;">
+                    <label style="display:flex; align-items:center; justify-content:space-between; margin:0; font-size:13px; cursor:pointer;">
+                        <span style="display:flex; align-items:center; gap:7px; color:#0D2E2D; font-weight:700;">
+                            <input type="checkbox" id="addonUrgent" name="addon_urgent" value="Urgent 6-Hour Delivery (+US$10)" data-price="10" onchange="calculateOrderTotal()" style="width:auto; margin:0;">
+                            ⚡ Urgent 6-Hour Delivery
+                        </span>
+                        <span style="background:#FEE2E2; color:#DC2626; border:1px solid #FCA5A5; font-size:11px; font-weight:800; padding:2px 8px; border-radius:50px;">URGENT +$10</span>
+                    </label>
+
+                    <label style="display:flex; align-items:center; justify-content:space-between; margin:0; font-size:13px; cursor:pointer;">
+                        <span style="display:flex; align-items:center; gap:7px; color:#334155; font-weight:600;">
+                            <input type="checkbox" id="addonDwg" name="addon_dwg" value="Editable CAD / DWG File (+US$5)" data-price="5" onchange="calculateOrderTotal()" style="width:auto; margin:0;">
+                            Editable AutoCAD (.DWG) File
+                        </span>
+                        <span style="color:#0A5C5A; font-weight:700; font-size:12px;">+$5</span>
+                    </label>
+
+                    <label style="display:flex; align-items:center; justify-content:space-between; margin:0; font-size:13px; cursor:pointer;">
+                        <span style="display:flex; align-items:center; gap:7px; color:#334155; font-weight:600;">
+                            <input type="checkbox" name="addon_logo" value="Include Brand Logo (FREE)" checked style="width:auto; margin:0;">
+                            Add Your Agency Logo &amp; Disclaimer
+                        </span>
+                        <span style="background:#DCFCE7; color:#15803D; font-size:11px; font-weight:800; padding:2px 7px; border-radius:50px;">FREE</span>
+                    </label>
+                </div>
+
+                <label>Matterport / Google Drive / WeTransfer Link &amp; Notes:</label>
+                <textarea name="message" rows="3" required placeholder="Paste Matterport, CubiCasa, Google Drive, or WeTransfer link & project notes..."></textarea>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; background:#EEF4F3; border:1px solid #CBD5E1; padding:9px 14px; border-radius:8px; margin:8px 0 12px;">
+                    <span style="font-size:13px; font-weight:700; color:#0D2E2D;">Estimated Total:</span>
+                    <span id="liveOrderTotal" style="font-size:18px; font-weight:800; color:#0A5C5A;">US$18</span>
+                </div>
+
+                <button type="submit" class="btn-teal" style="width:100%; text-align:center;">Submit 2D Colored Order &amp; Send to Email →</button>
+            </form>
         </div>
     </section>
+
     <footer class="bb-footer">
+
         <div class="bb-footer-cols">
             <div>
                 <span style="color:#FFFFFF; font-weight:800; font-size:22px;">Floor<span style="color:#2DD4BF;">Mark</span></span>
