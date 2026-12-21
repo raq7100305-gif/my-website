@@ -187,16 +187,17 @@
                 <span class="bb-cat-name">3D Furnished Plans</span>
                 <span class="bb-cat-price">From US$35</span>
             </a>
-            <a href="site-plans.html" class="bb-cat-card">
+                        <a href="site-plans.html" class="bb-cat-card">
                 <div class="bb-cat-thumb"><img src="images/site-1.jpg" alt="Site Plans & Layouts"></div>
                 <span class="bb-cat-name">Site Plans &amp; Layouts</span>
-                <span class="bb-cat-price">From US$30</span>
+                <span class="bb-cat-price">From US$50</span>
             </a>
             <a href="cad-plans.html" class="bb-cat-card">
                 <div class="bb-cat-thumb"><img src="images/cad-6.jpg" alt="Commercial & CAD"></div>
                 <span class="bb-cat-name">Commercial &amp; CAD</span>
-                <span class="bb-cat-price">From US$40</span>
+                <span class="bb-cat-price">From US$80+</span>
             </a>
+
         </div>
     </section>
     <section class="process-horizontal" id="process">
@@ -293,26 +294,28 @@
                 <label>Work Email:</label>
                 <input type="email" id="orderEmail" name="email" required placeholder="sarah@agency.com">
 
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
                     <div>
                         <label>Plan Type:</label>
                         <select id="planTypeSelect" name="plan_type" onchange="calculateOrderTotal()">
                             <option value="2D Black & White / Schematic Plan" data-price="12">2D B&amp;W / Schematic ($12)</option>
                             <option value="2D Colored & Textured Floor Plan" data-price="18">2D Colored &amp; Textured ($18)</option>
                             <option value="3D Furnished Floor Plan" data-price="35">3D Furnished Plan ($35)</option>
-                            <option value="Site Plans & Master Layouts" data-price="30">Site Plans &amp; Layouts ($30)</option>
-                            <option value="Commercial & Technical CAD" data-price="40">Commercial &amp; CAD ($40)</option>
+                            <option value="Site Plans & Master Layouts" data-price="50">Site Plans &amp; Layouts ($50)</option>
+                            <option value="Commercial & Technical CAD" data-price="80">Commercial &amp; CAD ($80+)</option>
                         </select>
                     </div>
                     <div>
                         <label>Property Size (Sq Ft):</label>
                         <select id="areaSizeSelect" name="property_size" onchange="calculateOrderTotal()">
                             <option value="Under 2,000 sq ft (Standard)" data-extra="0">Under 2,000 sq ft</option>
-                            <option value="2,000 - 5,000 sq ft (+US$8)" data-extra="8">2,000 – 5,000 sq ft (+$8)</option>
-                            <option value="5,000+ sq ft / Multi-Level (+US$15)" data-extra="15">5,000+ sq ft (+$15)</option>
+                            <option value="2,000 - 5,000 sq ft (+US$10)" data-extra="10">2,000 – 5,000 sq ft (+$10)</option>
+                            <option value="5,000 - 6,000 sq ft (+US$35)" data-extra="35">5,000 – 6,000 sq ft (+$35)</option>
+                            <option value="6,000+ sq ft / Large Commercial (+US$60)" data-extra="60">6,000+ sq ft (+$60)</option>
                         </select>
                     </div>
                 </div>
+
 
                 <label style="margin-top:8px;">Optional Add-ons:</label>
                 <div style="display:flex; flex-direction:column; gap:7px; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:8px; padding:10px; margin-bottom:10px;">
