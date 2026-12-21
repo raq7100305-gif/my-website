@@ -3,54 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Floor Plan Categories | Floor Mark Studio</title>
+    <title>Services &amp; Pricing Guide | Floor Mark Architectural Floor Plans</title>
+    <meta name="description" content="Explore 2D B&W schematic, 2D colored, 3D furnished floor plans, site plans from US$50, and commercial CAD drafting from US$80+ with 12-24 hour delivery.">
     <link rel="icon" type="image/png" sizes="48x48" href="images/favicon.png">
-<link rel="icon" type="image/png" sizes="96x96" href="images/favicon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="images/favicon.png">
-
-
+    <link rel="icon" type="image/png" sizes="96x96" href="images/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/favicon.png">
     <link rel="stylesheet" href="style.css?v=6">
     <style>
-        .fm-header-wrap { position: sticky; top: 0; z-index: 1000; background: #FFFFFF; box-shadow: 0 2px 12px rgba(13,46,45,0.05); display: block !important; width: 100% !important; }
-        .fm-top-nav { display: flex !important; justify-content: space-between; align-items: center; padding: 14px 5%; border-bottom: 1px solid #E2E8F0; width: 100%; }
-        .fm-top-nav nav ul li a, .loc-pill { white-space: nowrap; }
-        .fm-sub-nav { background: #0D2E2D; padding: 10px 5%; display: flex !important; justify-content: center; gap: 28px; flex-wrap: wrap; width: 100%; }
+        .fm-header-wrap { position: sticky; top: 0; z-index: 1000; background: #FFFFFF; box-shadow: 0 2px 12px rgba(13,46,45,0.05); width: 100%; }
+        .fm-top-nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 5%; border-bottom: 1px solid #E2E8F0; }
+        .fm-sub-nav { background: #0D2E2D; padding: 10px 5%; display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; }
         .fm-sub-nav a { color: #E2ECEB; font-size: 12px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; text-decoration: none; transition: 0.2s; }
-        .fm-sub-nav a:hover { color: #2DD4BF; }
+        .fm-sub-nav a:hover, .fm-sub-nav a.active { color: #2DD4BF; }
         .loc-pill { display: inline-flex; align-items: center; gap: 6px; background: #F1F5F4; border: 1px solid #CBD5E1; color: #0D2E2D; font-size: 11.5px; font-weight: 700; padding: 6px 12px; border-radius: 6px; }
+
+        .srv-hero { background: linear-gradient(135deg, #F8FAFC 0%, #EEF4F3 100%); padding: 48px 5%; border-bottom: 1px solid #E2E8F0; }
+        .srv-hero-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center; }
+        .srv-badge { display: inline-block; background: rgba(10,92,90,0.1); color: #0A5C5A; font-size: 11.5px; font-weight: 800; letter-spacing: 1.2px; padding: 5px 12px; border-radius: 50px; margin-bottom: 12px; text-transform: uppercase; }
+        .srv-hero h1 { font-size: 34px; color: #0D2E2D; font-weight: 800; line-height: 1.18; margin-bottom: 14px; }
+        .srv-hero p { color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 20px; }
+
+        .pkg-section { max-width: 1200px; margin: 50px auto; padding: 0 5%; }
+        .pkg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-top: 26px; }
+        .pkg-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(13,46,45,0.05); display: flex; flex-direction: column; transition: 0.25s; }
+        .pkg-card:hover { border-color: #0A5C5A; transform: translateY(-4px); box-shadow: 0 14px 30px rgba(10,92,90,0.12); }
+        .pkg-thumb { height: 210px; background: #F8FAFC; padding: 12px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #E2E8F0; }
+        .pkg-thumb img { width: 100%; height: 100%; object-fit: contain; }
+        .pkg-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+        .pkg-price { font-size: 22px; font-weight: 800; color: #0A5C5A; margin: 6px 0 10px; }
+        .pkg-list { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; color: #475569; }
+        .pkg-actions { margin-top: auto; display: flex; gap: 10px; align-items: center; }
+
         .bb-footer { background: #141717; color: #E2E8F0; padding: 48px 5% 26px; }
         .bb-footer-cols { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 36px; padding-bottom: 34px; border-bottom: 1px solid rgba(255,255,255,0.1); }
         .bb-f-col h4 { color: #FFFFFF; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
         .bb-f-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
         .bb-f-col ul li a { color: #94A3B8; font-size: 13.5px; text-decoration: none; transition: 0.2s; }
         .bb-f-col ul li a:hover { color: #2DD4BF; }
-        .fp-page-wrap { max-width: 1200px; margin: 45px auto 80px; padding: 0 5%; }
-        .fp-cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 44px; }
-        .fp-cat-item { display: flex; align-items: center; gap: 16px; padding: 24px 0; border-top: 1px solid #E2E8F0; }
-        .fp-cat-img { width: 185px; height: 140px; flex-shrink: 0; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 10px; transition: all 0.25s ease; }
-        .fp-cat-item:hover .fp-cat-img { border-color: #0A5C5A; box-shadow: 0 10px 24px rgba(10, 92, 90, 0.12); transform: translateY(-2px); }
-        .fp-cat-img img { width: 100%; height: 100%; object-fit: contain; }
-        .fp-cat-body h3 { font-size: 20px; font-weight: 800; color: #0D2E2D; margin: 0 0 8px 0; }
-        .fp-cat-body p { font-size: 14.5px; color: #475569; line-height: 1.55; margin: 0 0 14px 0; }
-        .fp-cat-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-        .fp-order-link { color: #0A5C5A; font-weight: 700; font-size: 14.5px; text-decoration: none; }
-        .fp-order-link:hover { text-decoration: underline; }
-        .fp-samples-link { color: #475569; font-weight: 600; font-size: 13.5px; text-decoration: none; }
-        .fp-samples-link:hover { color: #0D2E2D; text-decoration: underline; }
-        @media (max-width: 960px) {
+        .social-badge-btn { width: 34px; height: 34px; border-radius: 8px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); color: #E2E8F0; display: inline-flex; align-items: center; justify-content: center; transition: 0.25s; text-decoration: none; }
+        .social-badge-btn:hover { background: #0A5C5A; border-color: #2DD4BF; color: #FFFFFF; transform: translateY(-2px); }
+
+        @media (max-width: 900px) {
+            .srv-hero-grid { grid-template-columns: 1fr; }
             .bb-footer-cols { grid-template-columns: repeat(2, 1fr); }
-            .fp-cat-grid { grid-template-columns: 1fr; }
-            .fm-top-nav { flex-wrap: wrap; gap: 10px; padding: 12px 4%; }
-            .fm-top-nav > div:first-child { width: 100%; justify-content: space-between; gap: 12px !important; }
-            .fm-top-nav nav ul { display: flex; gap: 12px; padding: 0; margin: 0; list-style: none; overflow-x: auto; }
-            .fm-top-nav > div:last-child { width: 100%; justify-content: flex-end; }
-            .fm-sub-nav { display: flex !important; justify-content: flex-start; overflow-x: auto; white-space: nowrap; flex-wrap: nowrap; gap: 18px; padding: 10px 4%; -webkit-overflow-scrolling: touch; }
-            .fm-sub-nav::-webkit-scrollbar { display: none; }
+            .fm-sub-nav { display: none !important; }
         }
         @media (max-width: 560px) {
+            .srv-hero h1 { font-size: 26px; }
             .bb-footer-cols { grid-template-columns: 1fr; }
-            .fp-cat-item { flex-direction: column; align-items: flex-start; gap: 16px; }
-            .fp-cat-img { width: 100%; height: 180px; }
         }
     </style>
 </head>
@@ -70,10 +70,12 @@
                     </ul>
                 </nav>
             </div>
+
             <div style="display:flex; align-items:center; gap:12px; position:relative;">
                 <a href="javascript:void(0)" onclick="openLoginModal(false)" id="headerLoginLink" class="signup-link">Login</a>
                 <a href="javascript:void(0)" onclick="openLoginModal(true)" id="headerAuthBtn" class="btn-teal" style="padding:9px 18px !important; border-radius:6px !important; font-size:13.5px !important;">Sign Up</a>
                 <span class="loc-pill">🌍 GLOBAL • USD</span>
+
                 <div id="userProfileCard" style="display:none; position:absolute; top:48px; right:0; width:260px; background:#141717; color:#FFFFFF; border:1px solid rgba(255,255,255,0.15); border-radius:14px; padding:16px; box-shadow:0 16px 36px rgba(0,0,0,0.35); z-index:2000; text-align:left;">
                     <div style="display:flex; align-items:center; gap:10px; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.1);">
                         <div style="width:38px; height:38px; border-radius:50%; background:#0A5C5A; color:#2DD4BF; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:16px;" id="profAvatar">M</div>
@@ -90,6 +92,7 @@
                 </div>
             </div>
         </div>
+
         <div class="fm-sub-nav">
             <a href="bw-plans.html">2D B&amp;W / Schematic</a>
             <a href="colored-plans.html">2D Colored &amp; Textured</a>
@@ -99,113 +102,217 @@
         </div>
     </div>
 
-    <section class="fp-page-wrap">
-        <div class="fp-cat-grid">
-            <!-- Category 1 -> bw-plans.html -->
-            <div class="fp-cat-item">
-                <a href="bw-plans.html" class="fp-cat-img">
-                    <img src="images/bw-3.jpg" alt="2D Black & White Schematic Floor Plans">
-                </a>
-                <div class="fp-cat-body">
-                    <h3>2D Black &amp; White / Schematic</h3>
-                    <p>Clean, high-contrast architectural plans with exact room measurements, wall thicknesses, and clear labels.</p>
-                    <div class="fp-cat-actions">
-                        <a href="#contact" onclick="selectPlanAndScroll('2D Black & White / Schematic Plan')" class="fp-order-link">Order →</a>
-                        <a href="bw-plans.html" class="fp-samples-link">View All Samples →</a>
+    <section class="srv-hero">
+        <div class="srv-hero-grid">
+            <div>
+                <span class="srv-badge">TRANSPARENT PAY-PER-ORDER PRICING</span>
+                <h1>Architectural Floor Plans &amp; CAD Drafting Services</h1>
+                <p>No monthly subscriptions or hidden fees. Choose from 2D schematics, colored marketing plans, 3D furnished renders, site plans, and technical CAD drafting—delivered in 12–24 hours.</p>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <a href="#contact" class="btn-teal" style="padding:13px 26px !important; border-radius:8px !important; font-size:14px !important;">Start Your Order →</a>
+                    <a href="portfolio.html" style="padding:12px 20px; border-radius:8px; font-size:13.5px; font-weight:700; color:#0D2E2D; background:#FFFFFF; border:1px solid #CBD5E1; text-decoration:none;">View Portfolio</a>
+                </div>
+            </div>
+            <div style="position:relative; height:240px; display:flex; align-items:center; justify-content:center;">
+                <div style="position:absolute; top:8px; left:8px; width:180px; height:128px; background:#FFFFFF; border:1px solid #CBD5E1; border-radius:10px; padding:6px; box-shadow:0 8px 20px rgba(13,46,45,0.08);">
+                    <img src="images/bw-3.jpg" alt="2D B&W Schematic" style="width:100%; height:100%; object-fit:contain;">
+                </div>
+                <div style="position:absolute; top:36px; right:8px; width:190px; height:134px; background:#FFFFFF; border:1px solid #CBD5E1; border-radius:10px; padding:6px; box-shadow:0 10px 24px rgba(13,46,45,0.12);">
+                    <img src="images/color-2.jpg" alt="2D Colored Plan" style="width:100%; height:100%; object-fit:contain;">
+                </div>
+                <div style="position:absolute; bottom:4px; left:50%; transform:translateX(-50%); width:225px; height:154px; background:#FFFFFF; border:2px solid #0A5C5A; border-radius:12px; padding:6px; box-shadow:0 16px 32px rgba(10,92,90,0.2);">
+                    <img src="images/3d-1.jpg" alt="3D Furnished Plan" style="width:100%; height:100%; object-fit:contain;">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="pkg-section">
+        <span style="font-size:12px; font-weight:800; letter-spacing:1.3px; color:#0A5C5A; text-transform:uppercase;">SERVICES &amp; PRICING GUIDE</span>
+        <h2 style="font-size:28px; color:#0D2E2D; font-weight:800; margin:6px 0 8px;">Choose Your Floor Plan Package</h2>
+        <p style="color:#475569; font-size:14.5px;">Standard pricing covers properties under 2,000 sq ft with free logo branding and unlimited minor revisions.</p>
+
+        <div class="pkg-grid">
+            <div class="pkg-card">
+                <div class="pkg-thumb"><img src="images/bw-3.jpg" alt="2D Black and White Schematic"></div>
+                <div class="pkg-body">
+                    <h3 style="font-size:19px; color:#0D2E2D; font-weight:800; margin:0;">2D B&amp;W / Schematic</h3>
+                    <div class="pkg-price">From US$12 <span style="font-size:13px; color:#64748B; font-weight:600;">/ floor</span></div>
+                    <ul class="pkg-list">
+                        <li>✓ MLS &amp; RICS-compliant black &amp; white layout</li>
+                        <li>✓ Room labels, dimensions &amp; fixed fixtures</li>
+                        <li>✓ High-res JPG &amp; PDF in 12–24 hours</li>
+                    </ul>
+                    <div class="pkg-actions">
+                        <a href="#contact" class="btn-teal" style="padding:10px 16px !important; border-radius:7px !important; font-size:13px !important;">Order Now →</a>
+                        <a href="bw-plans.html" style="font-size:13px; font-weight:700; color:#0A5C5A; text-decoration:none;">View Samples</a>
                     </div>
                 </div>
             </div>
 
-            <!-- Category 2 -> colored-plans.html -->
-            <div class="fp-cat-item">
-                <a href="colored-plans.html" class="fp-cat-img">
-                    <img src="images/color-1.jpg" alt="2D Colored & Textured Floor Plans">
-                </a>
-                <div class="fp-cat-body">
-                    <h3>2D Colored &amp; Textured</h3>
-                    <p>Marketing-ready floor plans with color-coded rooms, realistic flooring textures, and furniture layouts.</p>
-                    <div class="fp-cat-actions">
-                        <a href="#contact" onclick="selectPlanAndScroll('2D Colored & Textured Floor Plan')" class="fp-order-link">Order →</a>
-                        <a href="colored-plans.html" class="fp-samples-link">View All Samples →</a>
+            <div class="pkg-card">
+                <div class="pkg-thumb"><img src="images/color-2.jpg" alt="2D Colored and Textured Plan"></div>
+                <div class="pkg-body">
+                    <h3 style="font-size:19px; color:#0D2E2D; font-weight:800; margin:0;">2D Colored &amp; Textured</h3>
+                    <div class="pkg-price">From US$18 <span style="font-size:13px; color:#64748B; font-weight:600;">/ floor</span></div>
+                    <ul class="pkg-list">
+                        <li>✓ Realistic wood, tile &amp; carpet textures</li>
+                        <li>✓ Furnished staging &amp; color-coded zones</li>
+                        <li>✓ Free agency logo &amp; disclaimer</li>
+                    </ul>
+                    <div class="pkg-actions">
+                        <a href="#contact" class="btn-teal" style="padding:10px 16px !important; border-radius:7px !important; font-size:13px !important;">Order Now →</a>
+                        <a href="colored-plans.html" style="font-size:13px; font-weight:700; color:#0A5C5A; text-decoration:none;">View Samples</a>
                     </div>
                 </div>
             </div>
 
-            <!-- Category 3 -> site-plans.html -->
-            <div class="fp-cat-item">
-                <a href="site-plans.html" class="fp-cat-img">
-                    <img src="images/site-1.jpg" alt="Site Plans & Master Layouts">
-                </a>
-                <div class="fp-cat-body">
-                    <h3>Site Plans &amp; Master Layouts</h3>
-                    <p>Full property boundary layouts including landscaping, pools, driveways, parking, and campus master plans.</p>
-                    <div class="fp-cat-actions">
-                        <a href="#contact" onclick="selectPlanAndScroll('Building Elevations / Site Plan')" class="fp-order-link">Order →</a>
-                        <a href="site-plans.html" class="fp-samples-link">View All Samples →</a>
+            <div class="pkg-card">
+                <div class="pkg-thumb"><img src="images/3d-1.jpg" alt="3D Furnished Floor Plan"></div>
+                <div class="pkg-body">
+                    <h3 style="font-size:19px; color:#0D2E2D; font-weight:800; margin:0;">3D Furnished Plans</h3>
+                    <div class="pkg-price">From US$35 <span style="font-size:13px; color:#64748B; font-weight:600;">/ floor</span></div>
+                    <ul class="pkg-list">
+                        <li>✓ Isometric 3D cutaway with realistic lighting</li>
+                        <li>✓ Full furniture, cabinetry &amp; room dimensions</li>
+                        <li>✓ Residential &amp; commercial 3D renders</li>
+                    </ul>
+                    <div class="pkg-actions">
+                        <a href="#contact" class="btn-teal" style="padding:10px 16px !important; border-radius:7px !important; font-size:13px !important;">Order Now →</a>
+                        <a href="3d-plans.html" style="font-size:13px; font-weight:700; color:#0A5C5A; text-decoration:none;">View Samples</a>
                     </div>
                 </div>
             </div>
 
-            <!-- Category 4 -> cad-plans.html -->
-            <div class="fp-cat-item">
-                <a href="cad-plans.html" class="fp-cat-img">
-                    <img src="images/cad-1.jpg" alt="Commercial & Technical CAD Drawings">
-                </a>
-                <div class="fp-cat-body">
-                    <h3>Commercial &amp; Technical CAD</h3>
-                    <p>Detailed office cubicle schedules, square-footage breakdowns, and precision architectural CAD blueprints.</p>
-                    <div class="fp-cat-actions">
-                        <a href="#contact" onclick="selectPlanAndScroll('Building Elevations / Site Plan')" class="fp-order-link">Order →</a>
-                        <a href="cad-plans.html" class="fp-samples-link">View All Samples →</a>
+            <div class="pkg-card">
+                <div class="pkg-thumb"><img src="images/site-1.jpg" alt="Site Plans and Master Layouts"></div>
+                <div class="pkg-body">
+                    <h3 style="font-size:19px; color:#0D2E2D; font-weight:800; margin:0;">Site Plans &amp; Master Layouts</h3>
+                    <div class="pkg-price">From US$50 <span style="font-size:13px; color:#64748B; font-weight:600;">/ plan</span></div>
+                    <ul class="pkg-list">
+                        <li>✓ Lot boundaries, driveways &amp; setbacks</li>
+                        <li>✓ Pools, decking, sheds &amp; landscaping</li>
+                        <li>✓ Combined floor + site layout options</li>
+                    </ul>
+                    <div class="pkg-actions">
+                        <a href="#contact" class="btn-teal" style="padding:10px 16px !important; border-radius:7px !important; font-size:13px !important;">Order Now →</a>
+                        <a href="site-plans.html" style="font-size:13px; font-weight:700; color:#0A5C5A; text-decoration:none;">View Samples</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pkg-card">
+                <div class="pkg-thumb"><img src="images/cad-6.jpg" alt="Commercial and Technical CAD"></div>
+                <div class="pkg-body">
+                    <h3 style="font-size:19px; color:#0D2E2D; font-weight:800; margin:0;">Commercial &amp; Technical CAD</h3>
+                    <div class="pkg-price">From US$80+ <span style="font-size:13px; color:#64748B; font-weight:600;">/ plan</span></div>
+                    <ul class="pkg-list">
+                        <li>✓ Layered AutoCAD drafting &amp; permit sheets</li>
+                        <li>✓ Building elevations &amp; PDF-to-DWG conversion</li>
+                        <li>✓ Custom quotes for daily/weekly agency volume</li>
+                    </ul>
+                    <div class="pkg-actions">
+                        <a href="#contact" class="btn-teal" style="padding:10px 16px !important; border-radius:7px !important; font-size:13px !important;">Order Now →</a>
+                        <a href="cad-plans.html" style="font-size:13px; font-weight:700; color:#0A5C5A; text-decoration:none;">View Samples</a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-
     <section class="order-cta-wrap" id="contact">
         <div class="order-cta-container">
             <div class="cta-info">
                 <span class="cta-badge">START YOUR PROJECT</span>
-                <h2>Order Your Custom 2D &amp; 3D Floor Plans</h2>
-                <p>Send us your rough hand sketch, PDF blueprint, or Matterport/CubiCasa link. Receive market-ready plans by tomorrow morning.</p>
-                
+                <h2>Order Custom 2D &amp; 3D Floor Plans</h2>
+                <p>Send your rough hand sketch, PDF blueprint, or Matterport/CubiCasa link and receive market-ready floor plans by tomorrow morning.</p>
                 <div class="trust-list">
-                    <div class="trust-item">✓ <strong>12–24 Hour Turnaround</strong> (Next-Morning Delivery)</div>
-                    <div class="trust-item">✓ <strong>99% Laser-Measured Precision</strong> &amp; Custom Branding</div>
-                    <div class="trust-item">✓ <strong>Unlimited Free Revisions</strong> Until 100% Satisfied</div>
+                    <div class="trust-item">✓ <strong>From US$12 / Floor</strong> — No Subscriptions</div>
+                    <div class="trust-item">✓ <strong>12–24 Hour Turnaround</strong> &amp; 99% Precision</div>
+                    <div class="trust-item">✓ <strong>Unlimited Free Revisions</strong> Included</div>
+                    <div class="trust-item" style="color:#0A5C5A;">🤝 <strong>Daily, Weekly or Monthly Volume?</strong> Custom Partner Rates Available</div>
                 </div>
-
                 <div class="direct-contacts">
                     <a href="javascript:void(0)" onclick="openGmail()" class="contact-pill">✉ contact@floormarkstudio.com</a>
                     <a href="javascript:void(0)" onclick="openWA()" class="contact-pill wa">☎ WhatsApp: +92-371-4709707</a>
                 </div>
             </div>
 
-           <form id="fmOrderForm" class="modern-form" action="https://api.web3forms.com/submit" method="POST">
-
+            <form id="fmOrderForm" class="modern-form" action="https://api.web3forms.com/submit" method="POST">
                 <input type="hidden" name="access_key" value="60e2760b-5d54-480c-a8c9-ca9af5b69a4c">
-                <input type="hidden" name="subject" value="New Floor Plan Order - Floor Mark">
-                
+                <input type="hidden" name="subject" value="New Services Page Floor Plan Order - Floor Mark">
+                <input type="hidden" name="estimated_total" id="hiddenEstTotal" value="US$12">
+
                 <label>Your Name / Agency:</label>
                 <input type="text" id="orderName" name="name" required placeholder="e.g. Sarah Jenkins / Apex Realty">
 
                 <label>Work Email:</label>
                 <input type="email" id="orderEmail" name="email" required placeholder="sarah@agency.com">
 
-                <label>Plan Type:</label>
-                <select id="planTypeSelect" name="plan_type">
-                    <option value="2D Colored & Textured Floor Plan">2D Colored &amp; Textured Floor Plan</option>
-                    <option value="2D Black & White / Schematic Plan">2D Black &amp; White / Schematic Plan</option>
-                    <option value="3D Furnished Floor Plan">3D Furnished Floor Plan</option>
-                    <option value="Building Elevations / Site Plan">Building Elevations / Site Plan</option>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <div>
+                        <label>Plan Type:</label>
+                        <select id="planTypeSelect" name="plan_type" onchange="calculateOrderTotal()">
+                            <option value="2D Black & White / Schematic Plan" data-price="12" selected>2D B&amp;W / Schematic ($12)</option>
+                            <option value="2D Colored & Textured Floor Plan" data-price="18">2D Colored &amp; Textured ($18)</option>
+                            <option value="3D Furnished Floor Plan" data-price="35">3D Furnished Plan ($35)</option>
+                            <option value="Site Plans & Master Layouts" data-price="50">Site Plans &amp; Layouts ($50)</option>
+                            <option value="Commercial & Technical CAD" data-price="80">Commercial &amp; CAD ($80+)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Property Size (Sq Ft):</label>
+                        <select id="areaSizeSelect" name="property_size" onchange="calculateOrderTotal()">
+                            <option value="Under 2,000 sq ft (Standard)" data-extra="0">Under 2,000 sq ft</option>
+                            <option value="2,000 - 5,000 sq ft (+US$10)" data-extra="10">2,000 – 5,000 sq ft (+$10)</option>
+                            <option value="5,000 - 6,000 sq ft (+US$35)" data-extra="35">5,000 – 6,000 sq ft (+$35)</option>
+                            <option value="6,000+ sq ft / Large Commercial (+US$60)" data-extra="60">6,000+ sq ft (+$60)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label style="margin-top:8px;">Order Frequency / Volume:</label>
+                <select name="order_frequency" style="margin-bottom:8px;">
+                    <option value="One-Time / Single Project">One-Time / Single Project</option>
+                    <option value="Daily Orders (Request Custom Volume Rate)">Daily Orders — Request Custom Partner Rate</option>
+                    <option value="Weekly Orders (Request Custom Volume Rate)">Weekly Orders — Request Custom Partner Rate</option>
+                    <option value="Monthly Orders (Request Custom Volume Rate)">Monthly Orders — Request Custom Partner Rate</option>
                 </select>
-                
-                <label>Matterport / Google Drive Link &amp; Project Notes:</label>
-                <textarea name="message" rows="3" required placeholder="Paste Matterport, CubiCasa, or Google Drive link of your sketch/files..."></textarea>
-                
+
+                <label style="margin-top:8px;">Optional Add-ons:</label>
+                <div style="display:flex; flex-direction:column; gap:7px; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:8px; padding:10px; margin-bottom:10px;">
+                    <label style="display:flex; align-items:center; justify-content:space-between; margin:0; font-size:13px; cursor:pointer;">
+                        <span style="display:flex; align-items:center; gap:7px; color:#0D2E2D; font-weight:700;">
+                            <input type="checkbox" id="addonUrgent" name="addon_urgent" value="Urgent 6-Hour Delivery (+US$10)" data-price="10" onchange="calculateOrderTotal()" style="width:auto; margin:0;">
+                            ⚡ Urgent 6-Hour Delivery
+                        </span>
+                        <span style="background:#FEE2E2; color:#DC2626; border:1px solid #FCA5A5; font-size:11px; font-weight:800; padding:2px 8px; border-radius:50px;">URGENT +$10</span>
+                    </label>
+
+                    <label style="display:flex; align-items:center; justify-content:space-between; margin:0; font-size:13px; cursor:pointer;">
+                        <span style="display:flex; align-items:center; gap:7px; color:#334155; font-weight:600;">
+                            <input type="checkbox" id="addonDwg" name="addon_dwg" value="Editable CAD / DWG File (+US$5)" data-price="5" onchange="calculateOrderTotal()" style="width:auto; margin:0;">
+                            Editable AutoCAD (.DWG) File
+                        </span>
+                        <span style="color:#0A5C5A; font-weight:700; font-size:12px;">+$5</span>
+                    </label>
+
+                    <label style="display:flex; align-items:center; justify-content:space-between; margin:0; font-size:13px; cursor:pointer;">
+                        <span style="display:flex; align-items:center; gap:7px; color:#334155; font-weight:600;">
+                            <input type="checkbox" name="addon_logo" value="Include Brand Logo (FREE)" checked style="width:auto; margin:0;">
+                            Add Your Agency Logo &amp; Disclaimer
+                        </span>
+                        <span style="background:#DCFCE7; color:#15803D; font-size:11px; font-weight:800; padding:2px 7px; border-radius:50px;">FREE</span>
+                    </label>
+                </div>
+
+                <label>Matterport / Google Drive / WeTransfer Link &amp; Notes:</label>
+                <textarea name="message" rows="3" required placeholder="Paste Matterport, CubiCasa, Google Drive, or WeTransfer link & project notes..."></textarea>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; background:#EEF4F3; border:1px solid #CBD5E1; padding:9px 14px; border-radius:8px; margin:8px 0 12px;">
+                    <span style="font-size:13px; font-weight:700; color:#0D2E2D;">Estimated Total:</span>
+                    <span id="liveOrderTotal" style="font-size:18px; font-weight:800; color:#0A5C5A;">US$12</span>
+                </div>
+
                 <button type="submit" class="btn-teal" style="width:100%; text-align:center;">Submit Order &amp; Send to Email →</button>
-                <p style="font-size:12px; color:#64748B; text-align:center; margin-top:10px;">🔒 Your files &amp; client data are 100% confidential.</p>
             </form>
         </div>
     </section>
@@ -301,14 +408,6 @@
         </div>
     </div>
     <script>
-        function selectPlanAndScroll(planValue) {
-            const select = document.getElementById('planTypeSelect');
-            if (select) {
-                select.value = planValue;
-            }
-            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-        }
-
         function openGmail() {
             const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
             if (isMobile) {
@@ -330,14 +429,28 @@
             if (platform === 'fb') window.open(p + 'facebook' + d + 'com' + sl + 'profile' + d + 'php?id=61597508051747', '_blank');
             if (platform === 'pi') window.open(p + 'pinterest' + d + 'com' + sl + 'floormarkstudio' + sl, '_blank');
         }
+
         const orderForm = document.getElementById('fmOrderForm');
         if (orderForm) {
             const d = String.fromCharCode(46), sl = String.fromCharCode(47);
             orderForm.action = 'https:' + sl + sl + 'api' + d + 'web3forms' + d + 'com' + sl + 'submit';
         }
-    </script>
+        function calculateOrderTotal() {
+            const planSelect = document.getElementById('planTypeSelect');
+            const areaSelect = document.getElementById('areaSizeSelect');
+            const urgentCheck = document.getElementById('addonUrgent');
+            const dwgCheck = document.getElementById('addonDwg');
+            if (!planSelect) return;
 
-    <script>
+            let total = parseInt(planSelect.options[planSelect.selectedIndex].getAttribute('data-price')) || 12;
+            total += parseInt(areaSelect.options[areaSelect.selectedIndex].getAttribute('data-extra')) || 0;
+            if (urgentCheck && urgentCheck.checked) total += 10;
+            if (dwgCheck && dwgCheck.checked) total += 5;
+
+            document.getElementById('liveOrderTotal').textContent = 'US$' + total;
+            document.getElementById('hiddenEstTotal').value = 'US$' + total;
+        }
+
         let isSignUp = true;
         function openLoginModal(signUpMode) { isSignUp = (signUpMode !== false); updateAuthModalUI(); document.getElementById('loginModal').style.display = 'flex'; }
         function closeLoginModal() { document.getElementById('loginModal').style.display = 'none'; }
@@ -365,7 +478,7 @@
             const base = 'https:' + sl + sl + 'www' + d + 'gstatic' + d + 'com' + sl + 'firebasejs' + sl + '10' + d + '12' + d + '2' + sl;
             await loadScript(base + 'firebase-app-compat' + d + 'js');
             await loadScript(base + 'firebase-auth-compat' + d + 'js');
-            await loadScript('https:' + sl + sl + 'accounts' + d + 'google' + d + 'com' + sl + 'gsi' + sl + 'client');
+            await loadScript('https:' + sl + sl + 'accounts' + d + 'google' + d + 'com' + sl + 'gsi' + d + 'client');
             firebase.initializeApp({
                 apiKey: "AIzaSyBe6ggdwBYZmanBT1WAi-0qWdytLSaLUKg",
                 authDomain: "floormark-login" + d + "firebaseapp" + d + "com",
