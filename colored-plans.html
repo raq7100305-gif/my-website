@@ -3,53 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2D Colored & Textured Floor Plans | Floor Mark Studio</title>
-   <link rel="icon" type="image/png" sizes="48x48" href="images/favicon.png">
-<link rel="icon" type="image/png" sizes="96x96" href="images/favicon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="images/favicon.png">
-
-
+    <title>2D Colored &amp; Textured Floor Plans | Floor Mark</title>
+    <meta name="description" content="Eye-catching 2D colored and textured marketing floor plans with room dimensions and custom branding starting from US$18 with 12-24 hour delivery.">
+    <link rel="icon" type="image/png" sizes="48x48" href="images/favicon.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="images/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/favicon.png">
     <link rel="stylesheet" href="style.css?v=6">
     <style>
-        .fm-header-wrap { position: sticky; top: 0; z-index: 1000; background: #FFFFFF; box-shadow: 0 2px 12px rgba(13,46,45,0.05); display: block !important; width: 100% !important; }
-        .fm-top-nav { display: flex !important; justify-content: space-between; align-items: center; padding: 14px 5%; border-bottom: 1px solid #E2E8F0; width: 100%; }
-        .fm-top-nav nav ul li a, .loc-pill { white-space: nowrap; }
-        .fm-sub-nav { background: #0D2E2D; padding: 10px 5%; display: flex !important; justify-content: center; gap: 28px; flex-wrap: wrap; width: 100%; }
+        .fm-header-wrap { position: sticky; top: 0; z-index: 1000; background: #FFFFFF; box-shadow: 0 2px 12px rgba(13,46,45,0.05); width: 100%; }
+        .fm-top-nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 5%; border-bottom: 1px solid #E2E8F0; }
+        .fm-sub-nav { background: #0D2E2D; padding: 10px 5%; display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; }
         .fm-sub-nav a { color: #E2ECEB; font-size: 12px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; text-decoration: none; transition: 0.2s; }
         .fm-sub-nav a:hover, .fm-sub-nav a.active { color: #2DD4BF; }
         .loc-pill { display: inline-flex; align-items: center; gap: 6px; background: #F1F5F4; border: 1px solid #CBD5E1; color: #0D2E2D; font-size: 11.5px; font-weight: 700; padding: 6px 12px; border-radius: 6px; }
+
+        .srv-hero { background: linear-gradient(135deg, #F8FAFC 0%, #EEF4F3 100%); padding: 48px 5%; border-bottom: 1px solid #E2E8F0; }
+        .srv-hero-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center; }
+        .srv-badge { display: inline-block; background: rgba(10,92,90,0.1); color: #0A5C5A; font-size: 11.5px; font-weight: 800; letter-spacing: 1.2px; padding: 5px 12px; border-radius: 50px; margin-bottom: 12px; text-transform: uppercase; }
+        .srv-hero h1 { font-size: 34px; color: #0D2E2D; font-weight: 800; line-height: 1.18; margin-bottom: 14px; }
+        .srv-hero p { color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 20px; }
+        .srv-price-pill { display: inline-flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #CBD5E1; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; color: #0D2E2D; margin-bottom: 22px; }
+        .srv-hero-img { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 12px; box-shadow: 0 14px 32px rgba(13,46,45,0.08); }
+        .srv-hero-img img { width: 100%; height: 270px; object-fit: contain; border-radius: 10px; }
+
+        .gal-section { max-width: 1200px; margin: 50px auto; padding: 0 5%; }
+        .gal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-top: 24px; }
+        .gal-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 18px rgba(13,46,45,0.05); cursor: pointer; transition: 0.25s; }
+        .gal-card:hover { border-color: #0A5C5A; transform: translateY(-4px); box-shadow: 0 14px 28px rgba(10,92,90,0.12); }
+        .gal-img-box { height: 220px; background: #F8FAFC; padding: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .gal-img-box img { width: 100%; height: 100%; object-fit: contain; transition: 0.3s; }
+        .gal-card:hover .gal-img-box img { transform: scale(1.03); }
+        .gal-caption { padding: 13px 16px; border-top: 1px solid #F1F5F9; display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 700; color: #0D2E2D; }
+        .gal-caption span { color: #0A5C5A; font-size: 12px; font-weight: 800; background: #EEF4F3; padding: 4px 10px; border-radius: 50px; }
+
         .bb-footer { background: #141717; color: #E2E8F0; padding: 48px 5% 26px; }
         .bb-footer-cols { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 36px; padding-bottom: 34px; border-bottom: 1px solid rgba(255,255,255,0.1); }
         .bb-f-col h4 { color: #FFFFFF; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
         .bb-f-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
         .bb-f-col ul li a { color: #94A3B8; font-size: 13.5px; text-decoration: none; transition: 0.2s; }
         .bb-f-col ul li a:hover { color: #2DD4BF; }
-        .gal-wrap { max-width: 1200px; margin: 35px auto 60px; padding: 0 5%; }
-        .gal-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 24px; }
-        .gal-back { color: #0A5C5A; font-weight: 700; font-size: 14px; text-decoration: none; }
-        .gal-back:hover { text-decoration: underline; }
-        .gal-title { font-size: 28px; color: #0D2E2D; font-weight: 800; margin: 4px 0; }
-        .gal-sub { color: #475569; font-size: 15px; }
-        .gal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-        .gal-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; overflow: hidden; cursor: pointer; transition: all 0.25s ease; display: flex; flex-direction: column; }
-        .gal-card:hover { border-color: #0A5C5A; box-shadow: 0 12px 26px rgba(13, 46, 45, 0.1); transform: translateY(-3px); }
-        .gal-img-box { height: 230px; background: #F8FAFC; padding: 14px; display: flex; align-items: center; justify-content: center; }
-        .gal-img-box img { width: 100%; height: 100%; object-fit: contain; }
-        .gal-caption { padding: 12px 16px; border-top: 1px solid #F1F5F4; display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 700; color: #0D2E2D; }
-        .gal-caption span { color: #0A5C5A; font-size: 12.5px; font-weight: 600; }
-        .lightbox { display: none; position: fixed; inset: 0; background: rgba(13, 46, 45, 0.92); z-index: 9999; justify-content: center; align-items: center; padding: 24px; }
-        .lightbox img { max-width: 92%; max-height: 88vh; background: #FFFFFF; padding: 12px; border-radius: 12px; }
-        @media (max-width: 960px) {
+        .social-badge-btn { width: 34px; height: 34px; border-radius: 8px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); color: #E2E8F0; display: inline-flex; align-items: center; justify-content: center; transition: 0.25s; text-decoration: none; }
+        .social-badge-btn:hover { background: #0A5C5A; border-color: #2DD4BF; color: #FFFFFF; transform: translateY(-2px); }
+
+        @media (max-width: 900px) {
+            .srv-hero-grid { grid-template-columns: 1fr; }
             .bb-footer-cols { grid-template-columns: repeat(2, 1fr); }
-            .gal-grid { grid-template-columns: repeat(2, 1fr); }
-            .fm-top-nav { flex-wrap: wrap; gap: 10px; padding: 12px 4%; }
-            .fm-top-nav > div:first-child { width: 100%; justify-content: space-between; gap: 12px !important; }
-            .fm-top-nav nav ul { display: flex; gap: 12px; padding: 0; margin: 0; list-style: none; overflow-x: auto; }
-            .fm-top-nav > div:last-child { width: 100%; justify-content: flex-end; }
-            .fm-sub-nav { display: flex !important; justify-content: flex-start; overflow-x: auto; white-space: nowrap; flex-wrap: nowrap; gap: 18px; padding: 10px 4%; -webkit-overflow-scrolling: touch; }
-            .fm-sub-nav::-webkit-scrollbar { display: none; }
+            .fm-sub-nav { display: none !important; }
         }
-        @media (max-width: 560px) { .bb-footer-cols, .gal-grid { grid-template-columns: 1fr; } .gal-title { font-size: 23px; } }
+        @media (max-width: 560px) {
+            .srv-hero h1 { font-size: 26px; }
+            .bb-footer-cols { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -68,10 +72,12 @@
                     </ul>
                 </nav>
             </div>
+
             <div style="display:flex; align-items:center; gap:12px; position:relative;">
                 <a href="javascript:void(0)" onclick="openLoginModal(false)" id="headerLoginLink" class="signup-link">Login</a>
                 <a href="javascript:void(0)" onclick="openLoginModal(true)" id="headerAuthBtn" class="btn-teal" style="padding:9px 18px !important; border-radius:6px !important; font-size:13.5px !important;">Sign Up</a>
                 <span class="loc-pill">🌍 GLOBAL • USD</span>
+
                 <div id="userProfileCard" style="display:none; position:absolute; top:48px; right:0; width:260px; background:#141717; color:#FFFFFF; border:1px solid rgba(255,255,255,0.15); border-radius:14px; padding:16px; box-shadow:0 16px 36px rgba(0,0,0,0.35); z-index:2000; text-align:left;">
                     <div style="display:flex; align-items:center; gap:10px; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.1);">
                         <div style="width:38px; height:38px; border-radius:50%; background:#0A5C5A; color:#2DD4BF; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:16px;" id="profAvatar">M</div>
@@ -88,6 +94,7 @@
                 </div>
             </div>
         </div>
+
         <div class="fm-sub-nav">
             <a href="bw-plans.html">2D B&amp;W / Schematic</a>
             <a href="colored-plans.html" class="active">2D Colored &amp; Textured</a>
@@ -96,77 +103,81 @@
             <a href="cad-plans.html">Commercial &amp; Technical CAD</a>
         </div>
     </div>
-    <section class="gal-wrap">
-        <div class="gal-top">
-            <div>
-                <a href="floor-plans.html" class="gal-back">← Back to Categories</a>
-                <h1 class="gal-title">2D Colored &amp; Textured Floor Plans</h1>
-                <p class="gal-sub">Click any floor plan to zoom in and inspect color-coded zones &amp; furniture layouts.</p>
-            </div>
-            <a href="#contact" class="btn-teal">Order This Style →</a>
-        </div>
 
-        <div class="gal-grid">
-            
-            <div class="gal-card" onclick="openLightbox('images/color-2.jpg')">
-                <div class="gal-img-box"><img src="images/color-2.jpg" alt="Two-Story Color Coded Plan"></div>
-                <div class="gal-caption">Two-Story Color-Coded Residence <span>Zoom ↗</span></div>
+    <section class="srv-hero">
+        <div class="srv-hero-grid">
+            <div>
+                <span class="srv-badge">HIGH-CONVERTING MARKETING PLANS</span>
+                <h1>2D Colored &amp; Textured Floor Plans</h1>
+                <p>Vibrant, easy-to-read 2D colored floor plans with realistic wood, tile, and carpet textures, room dimensions, and custom agency branding—delivered next morning.</p>
+                <div class="srv-price-pill">
+                    <span>💰 Starting from <strong>US$18 / Floor</strong></span>
+                    <span>•</span>
+                    <span>⚡ 12–24h Turnaround</span>
+                </div>
+                <div>
+                    <a href="#contact" class="btn-teal" style="padding:13px 26px !important; border-radius:8px !important; font-size:14px !important;">Order 2D Colored Plan →</a>
+                </div>
             </div>
-            <div class="gal-card" onclick="openLightbox('images/color-3.jpg')">
-                <div class="gal-img-box"><img src="images/color-3.jpg" alt="Matterport Scan to 2D Colored Plan"></div>
-                <div class="gal-caption">Matterport 3D to 2D Colored Suite <span>Zoom ↗</span></div>
-            </div>
-            <div class="gal-card" onclick="openLightbox('images/color-4.jpg')">
-                <div class="gal-img-box"><img src="images/color-4.jpg" alt="Commercial Colored Floor Layout"></div>
-                <div class="gal-caption">Commercial Facility (4,994 sq. ft.) <span>Zoom ↗</span></div>
-            </div>
-            <div class="gal-card" onclick="openLightbox('images/color-5.jpg')">
-                <div class="gal-img-box"><img src="images/color-5.jpg" alt="Matterport House to 2D Colored Plan"></div>
-                <div class="gal-caption">Matterport Home to 2D Colored Plan <span>Zoom ↗</span></div>
-            </div>
-            <div class="gal-card" onclick="openLightbox('images/color-6.jpg')">
-                <div class="gal-img-box"><img src="images/color-6.jpg" alt="Furnished Color Floor Plan 2043 sq ft"></div>
-                <div class="gal-caption">Furnished Residence (2,043 sq. ft.) <span>Zoom ↗</span></div>
+            <div class="srv-hero-img">
+                <img src="images/color-2.jpg" alt="2D Colored and Textured Floor Plan">
             </div>
         </div>
     </section>
+    <section class="gal-section">
+        <span style="font-size:12px; font-weight:800; letter-spacing:1.3px; color:#0A5C5A; text-transform:uppercase;">2D COLORED SAMPLES</span>
+        <h2 style="font-size:28px; color:#0D2E2D; font-weight:800; margin:6px 0 8px;">Residential &amp; Commercial Colored Floor Plans</h2>
+        <p style="color:#475569; font-size:14.5px;">Click any floor plan below to inspect textures, color coding, and room dimensions in full-screen zoom.</p>
 
-    <section class="order-cta-wrap" id="contact">
-        <div class="order-cta-container">
-            <div class="cta-info">
-                <span class="cta-badge">START YOUR PROJECT</span>
-                <h2>Order Your Custom 2D &amp; 3D Floor Plans</h2>
-                <p>Send us your rough hand sketch, PDF blueprint, or Matterport/CubiCasa link. Receive market-ready plans by tomorrow morning.</p>
-                <div class="trust-list">
-                    <div class="trust-item">✓ <strong>12–24 Hour Turnaround</strong> (Next-Morning Delivery)</div>
-                    <div class="trust-item">✓ <strong>99% Laser-Measured Precision</strong> &amp; Custom Branding</div>
-                    <div class="trust-item">✓ <strong>Unlimited Free Revisions</strong> Until 100% Satisfied</div>
-                </div>
-                <div class="direct-contacts">
-                    <a href="javascript:void(0)" onclick="openGmail()" class="contact-pill">✉ contact@floormarkstudio.com</a>
-                    <a href="javascript:void(0)" onclick="openWA()" class="contact-pill wa">☎ WhatsApp: +92-371-4709707</a>
-                </div>
+        <div class="gal-grid">
+            <div class="gal-card" onclick="openLightbox('images/color-2.jpg')">
+                <div class="gal-img-box"><img src="images/color-2.jpg" alt="Two-Story Color-Coded Residential Home"></div>
+                <div class="gal-caption">Two-Story Color-Coded Home <span>Zoom ↗</span></div>
             </div>
-
-            <form id="fmOrderForm" class="modern-form" action="https://api.web3forms.com/submit" method="POST">
-
-                <input type="hidden" name="access_key" value="60e2760b-5d54-480c-a8c9-ca9af5b69a4c">
-                <input type="hidden" name="subject" value="New 2D Colored Floor Plan Order - Floor Mark">
-                <label>Your Name / Agency:</label>
-                <input type="text" id="orderName" name="name" required placeholder="e.g. Sarah Jenkins / Apex Realty">
-                <label>Work Email:</label>
-                <input type="email" id="orderEmail" name="email" required placeholder="sarah@agency.com">
-                <label>Plan Type:</label>
-                <select name="plan_type">
-                    <option value="2D Colored & Textured Floor Plan" selected>2D Colored &amp; Textured Floor Plan</option>
-                    <option value="2D Black & White / Schematic Plan">2D Black &amp; White / Schematic Plan</option>
-                    <option value="3D Furnished Floor Plan">3D Furnished Floor Plan</option>
-                    <option value="Building Elevations / Site Plan">Building Elevations / Site Plan</option>
-                </select>
-                <label>Matterport / Google Drive Link &amp; Project Notes:</label>
-                <textarea name="message" rows="3" required placeholder="Paste Matterport, CubiCasa, or Google Drive link of your sketch/files..."></textarea>
-                <button type="submit" class="btn-teal" style="width:100%; text-align:center;">Submit Order &amp; Send to Email →</button>
-            </form>
+            <div class="gal-card" onclick="openLightbox('images/color-3.jpg')">
+                <div class="gal-img-box"><img src="images/color-3.jpg" alt="Matterport 3D Scan to 2D Colored Plan"></div>
+                <div class="gal-caption">Matterport 3D to 2D Colored Plan <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/color-4.jpg')">
+                <div class="gal-img-box"><img src="images/color-4.jpg" alt="Open-Space Commercial Layout"></div>
+                <div class="gal-caption">Open-Space Commercial Layout <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/color-5.jpg')">
+                <div class="gal-img-box"><img src="images/color-5.jpg" alt="3D Dollhouse Scan to 2D Textured Plan"></div>
+                <div class="gal-caption">3D Dollhouse to 2D Textured Plan <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/color-6.jpg')">
+                <div class="gal-img-box"><img src="images/color-6.jpg" alt="Furnished 3-Bedroom Residence (2,043 sq. ft.)"></div>
+                <div class="gal-caption">Furnished Residence (2,043 sq. ft.) <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/color-7.jpg')">
+                <div class="gal-img-box"><img src="images/color-7.jpg" alt="1-Bed + Study Apartment with Curved Balcony"></div>
+                <div class="gal-caption">1-Bed + Study + Curved Balcony <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/color-8.jpg')">
+                <div class="gal-img-box"><img src="images/color-8.jpg" alt="1-Bed Apartment with Large Balcony & Storage"></div>
+                <div class="gal-caption">1-Bed + Large Balcony &amp; Storage <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/color-9.jpg')">
+                <div class="gal-img-box"><img src="images/color-9.jpg" alt="2-Bedroom Modern Apartment with Car Space"></div>
+                <div class="gal-caption">2-Bed Modern Apartment + Car Space <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/color-10.jpg')">
+                <div class="gal-img-box"><img src="images/color-10.jpg" alt="1-Bed Residence with Terracotta Tile & Winter Garden"></div>
+                <div class="gal-caption">Terracotta Tile + Winter Garden <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/color-11.jpg')">
+                <div class="gal-img-box"><img src="images/color-11.jpg" alt="3-Bedroom + Study Corner Apartment"></div>
+                <div class="gal-caption">3-Bed + Study Corner Apartment <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/color-12.jpg')">
+                <div class="gal-img-box"><img src="images/color-12.jpg" alt="Two-Story Townhouse Ground & First Floor"></div>
+                <div class="gal-caption">Two-Story Townhouse (G + 1st Floor) <span>Zoom ↗</span></div>
+            </div>
+            <div class="gal-card" onclick="openLightbox('images/color-13.jpg')">
+                <div class="gal-img-box"><img src="images/color-13.jpg" alt="1-Bed Apartment with Balcony & Car Space"></div>
+                <div class="gal-caption">1-Bed Apartment + Balcony &amp; Parking <span>Zoom ↗</span></div>
+            </div>
         </div>
     </section>
     <footer class="bb-footer">
@@ -184,11 +195,11 @@
                 <h4>Services</h4>
                 <ul>
                     <li><a href="bw-plans.html">2D B&amp;W / Schematic</a></li>
-                    <li><a href="colored-plans.html">2D Colored &amp; Textured</a></li>
+                    <li><a href="colored-plans.html" style="color:#2DD4BF; font-weight:700;">2D Colored &amp; Textured</a></li>
                     <li><a href="3d-plans.html">3D Furnished Plans</a></li>
                     <li><a href="site-plans.html">Site Plans &amp; Master Layouts</a></li>
                     <li><a href="cad-plans.html">Commercial &amp; Technical CAD</a></li>
-                    <li><a href="floor-plans.html" style="color:#2DD4BF; font-weight:700;">View All Services →</a></li>
+                    <li><a href="floor-plans.html">View All Services →</a></li>
                 </ul>
             </div>
             <div class="bb-f-col">
@@ -225,6 +236,17 @@
     </a>
 
     <a href="javascript:void(0)" onclick="openWA()" class="floating-wa" title="Chat on WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg></a>
+    <!-- Zoom Lightbox Modal -->
+    <div id="lightboxModal" style="display:none; position:fixed; inset:0; background:rgba(13,23,23,0.92); z-index:3000; align-items:center; justify-content:center; flex-direction:column; padding:20px;">
+        <div style="position:fixed; top:18px; right:22px; display:flex; gap:10px; z-index:3010;">
+            <button type="button" onclick="zoomLightbox(0.25)" style="background:#1E293B; color:#FFFFFF; border:1px solid rgba(255,255,255,0.2); padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer;">Zoom +</button>
+            <button type="button" onclick="zoomLightbox(-0.25)" style="background:#1E293B; color:#FFFFFF; border:1px solid rgba(255,255,255,0.2); padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer;">Zoom −</button>
+            <button type="button" onclick="closeLightbox()" style="background:#DC2626; color:#FFFFFF; border:none; padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer;">Close ✕</button>
+        </div>
+        <div style="max-width:92vw; max-height:84vh; overflow:auto; display:flex; align-items:center; justify-content:center;">
+            <img id="lightboxImg" src="" alt="Zoomed 2D Colored Plan" style="max-width:100%; max-height:82vh; border-radius:10px; background:#FFFFFF; transition:transform 0.2s ease;">
+        </div>
+    </div>
 
     <div id="legalModal" class="modal">
         <div class="modal-box" style="max-width:500px; text-align:left;">
@@ -259,15 +281,6 @@
             </div>
         </div>
     </div>
-
-    <div id="imgLightbox" class="lightbox" style="overflow:auto; flex-direction:column;">
-        <div style="position:fixed; top:16px; right:24px; display:flex; gap:10px; z-index:10001;">
-            <button type="button" onclick="zoomImg(0.4)" style="background:#0A5C5A; color:#fff; border:none; padding:8px 16px; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer;">Zoom +</button>
-            <button type="button" onclick="zoomImg(-0.4)" style="background:#334155; color:#fff; border:none; padding:8px 16px; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer;">Zoom −</button>
-            <button type="button" onclick="closeLightbox()" style="background:#DC2626; color:#fff; border:none; padding:8px 16px; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer;">Close ×</button>
-        </div>
-        <img id="lightboxImg" src="" alt="Full Size Floor Plan" onclick="toggleZoom()" style="cursor:zoom-in; transition:transform 0.2s ease; transform-origin:top center; margin-top:40px;">
-    </div>
     <script>
         let currentZoom = 1;
         function openLightbox(src) {
@@ -275,17 +288,15 @@
             const img = document.getElementById('lightboxImg');
             img.src = src;
             img.style.transform = 'scale(1)';
-            img.style.cursor = 'zoom-in';
-            document.getElementById('imgLightbox').style.display = 'flex';
+            document.getElementById('lightboxModal').style.display = 'flex';
         }
-        function closeLightbox() { document.getElementById('imgLightbox').style.display = 'none'; }
-        function zoomImg(step) {
-            currentZoom = Math.min(2.6, Math.max(0.8, currentZoom + step));
-            const img = document.getElementById('lightboxImg');
-            img.style.transform = 'scale(' + currentZoom + ')';
-            img.style.cursor = currentZoom > 1 ? 'zoom-out' : 'zoom-in';
+        function zoomLightbox(delta) {
+            currentZoom = Math.min(2.5, Math.max(0.75, currentZoom + delta));
+            document.getElementById('lightboxImg').style.transform = 'scale(' + currentZoom + ')';
         }
-        function toggleZoom() { zoomImg(currentZoom === 1 ? 0.8 : -(currentZoom - 1)); }
+        function closeLightbox() {
+            document.getElementById('lightboxModal').style.display = 'none';
+        }
 
         function openGmail() {
             const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -308,14 +319,27 @@
             if (platform === 'fb') window.open(p + 'facebook' + d + 'com' + sl + 'profile' + d + 'php?id=61597508051747', '_blank');
             if (platform === 'pi') window.open(p + 'pinterest' + d + 'com' + sl + 'floormarkstudio' + sl, '_blank');
         }
+
         const orderForm = document.getElementById('fmOrderForm');
         if (orderForm) {
             const d = String.fromCharCode(46), sl = String.fromCharCode(47);
             orderForm.action = 'https:' + sl + sl + 'api' + d + 'web3forms' + d + 'com' + sl + 'submit';
         }
-    </script>
+        function calculateOrderTotal() {
+            const planSelect = document.getElementById('planTypeSelect');
+            const areaSelect = document.getElementById('areaSizeSelect');
+            const urgentCheck = document.getElementById('addonUrgent');
+            const dwgCheck = document.getElementById('addonDwg');
+            if (!planSelect) return;
 
-    <script>
+            let total = parseInt(planSelect.options[planSelect.selectedIndex].getAttribute('data-price')) || 18;
+            total += parseInt(areaSelect.options[areaSelect.selectedIndex].getAttribute('data-extra')) || 0;
+            if (urgentCheck && urgentCheck.checked) total += 10;
+            if (dwgCheck && dwgCheck.checked) total += 5;
+
+            document.getElementById('liveOrderTotal').textContent = 'US$' + total;
+            document.getElementById('hiddenEstTotal').value = 'US$' + total;
+        }
         let isSignUp = true;
         function openLoginModal(signUpMode) { isSignUp = (signUpMode !== false); updateAuthModalUI(); document.getElementById('loginModal').style.display = 'flex'; }
         function closeLoginModal() { document.getElementById('loginModal').style.display = 'none'; }
@@ -343,7 +367,7 @@
             const base = 'https:' + sl + sl + 'www' + d + 'gstatic' + d + 'com' + sl + 'firebasejs' + sl + '10' + d + '12' + d + '2' + sl;
             await loadScript(base + 'firebase-app-compat' + d + 'js');
             await loadScript(base + 'firebase-auth-compat' + d + 'js');
-            await loadScript('https:' + sl + sl + 'accounts' + d + 'google' + d + 'com' + sl + 'gsi' + sl + 'client');
+            await loadScript('https:' + sl + sl + 'accounts' + d + 'google' + d + 'com' + sl + 'gsi' + d + 'client');
             firebase.initializeApp({
                 apiKey: "AIzaSyBe6ggdwBYZmanBT1WAi-0qWdytLSaLUKg",
                 authDomain: "floormark-login" + d + "firebaseapp" + d + "com",
