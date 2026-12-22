@@ -542,32 +542,29 @@
     </section>
 
 
-           <section id="portfolio" style="max-width:1200px; margin:64px auto 52px; padding:0 5%; text-align:center; background:none; border:none;">
-        <div style="max-width:680px; margin:0 auto 28px;">
-            <span style="display:inline-block; font-size:11px; font-weight:800; letter-spacing:1.5px; color:#0A5C5A; background:#E4F3F0; padding:5px 12px; border-radius:999px; text-transform:uppercase; margin-bottom:12px;">TRANSFORMATION</span>
-            <h2 style="font-size:32px; color:#0B2524; font-weight:800; letter-spacing:-0.6px; text-transform:uppercase; margin:0 0 10px;">Our Work: <span style="color:#0A5C5A;">Before &amp; After</span></h2>
-            <p style="color:#64748B; font-size:14.5px; line-height:1.6; margin:0;">See how we turn Matterport 3D scans and rough field sketches into clean, market-ready architectural plans.</p>
+               <section id="portfolio" style="max-width:920px; margin:56px auto 48px; padding:0 5%; text-align:center; background:none; border:none;">
+        <div style="max-width:640px; margin:0 auto 22px;">
+            <span style="display:inline-block; font-size:11px; font-weight:800; letter-spacing:1.5px; color:#0A5C5A; background:#E4F3F0; padding:5px 12px; border-radius:999px; text-transform:uppercase; margin-bottom:10px;">TRANSFORMATION</span>
+            <h2 style="font-size:30px; color:#0B2524; font-weight:800; letter-spacing:-0.6px; text-transform:uppercase; margin:0 0 8px;">Our Work: <span style="color:#0A5C5A;">Before &amp; After</span></h2>
+            <p style="color:#64748B; font-size:14px; line-height:1.55; margin:0;">See how we turn rough field sketches into clean, market-ready architectural plans.</p>
         </div>
 
-        <div style="position:relative; background:radial-gradient(circle at 85% 12%, rgba(45,212,191,0.20), transparent 46%), linear-gradient(180deg, #132A29 0%, #0D1618 100%); border:1px solid rgba(45,212,191,0.25); border-radius:20px; padding:18px; box-shadow:0 24px 48px rgba(11,37,36,0.22); display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:18px; text-align:left;">
-            <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.14); border-radius:14px; overflow:hidden; display:flex; flex-direction:column;">
-                <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid rgba(255,255,255,0.10);">
-                    <span style="font-size:10.5px; font-weight:800; letter-spacing:0.8px; padding:4px 10px; border-radius:6px; background:rgba(255,255,255,0.14); color:#E2ECEB;">BEFORE</span>
-                    <span style="color:#94A3B8; font-size:12px; font-weight:600;">Matterport 3D Dollhouse Scan</span>
-                </div>
-                <div style="height:310px; background:#141919; overflow:hidden;">
-                    <img src="images/before.jpg" alt="Matterport 3D Scan" style="width:100%; height:100%; object-fit:cover; display:block;">
-                </div>
-            </div>
+        <div style="background:linear-gradient(180deg, #1B4745 0%, #123332 100%); border:1px solid rgba(45,212,191,0.28); border-radius:18px; padding:12px; box-shadow:0 20px 40px rgba(11,37,36,0.18);">
+            <div style="position:relative; height:360px; border-radius:12px; overflow:hidden; background:#FFFFFF; user-select:none;">
+                <img src="images/sketch-after.jpg" alt="Clean 2D Architectural Floor Plan" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; padding:10px; background:#FFFFFF; display:block;">
 
-            <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.14); border-radius:14px; overflow:hidden; display:flex; flex-direction:column;">
-                <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid rgba(255,255,255,0.10);">
-                    <span style="font-size:10.5px; font-weight:800; letter-spacing:0.8px; padding:4px 10px; border-radius:6px; background:#2DD4BF; color:#0B2524;">AFTER</span>
-                    <span style="color:#94A3B8; font-size:12px; font-weight:600;">Clean Architectural Plan</span>
+                <div id="pfBeforeClip" style="position:absolute; inset:0; clip-path:inset(0 50% 0 0); background:#FFFFFF;">
+                    <img src="images/sketch-before.jpg" alt="Rough Hand-Drawn Floor Plan Sketch" style="width:100%; height:100%; object-fit:contain; padding:10px; background:#FFFFFF; display:block;">
                 </div>
-                <div style="height:310px; background:#FFFFFF; padding:14px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
-                    <img src="images/after.jpg" alt="After Clean Floor Plan" style="width:100%; height:100%; object-fit:contain; transform:scale(1.06); filter:contrast(1.04) drop-shadow(0 8px 18px rgba(13,46,45,0.12)); display:block;">
-                </div>
+
+                <div id="pfSliderLine" style="position:absolute; top:0; bottom:0; left:50%; width:2px; background:#0A5C5A; box-shadow:0 0 10px rgba(0,0,0,0.28); transform:translateX(-50%); pointer-events:none; z-index:3;"></div>
+                <div id="pfSliderKnob" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:42px; height:42px; border-radius:50%; background:#FFFFFF; color:#0B2524; font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 18px rgba(0,0,0,0.28); pointer-events:none; z-index:4;">&lsaquo;&nbsp;&rsaquo;</div>
+
+                <span style="position:absolute; top:12px; left:12px; z-index:4; background:rgba(15,23,42,0.75); color:#FFFFFF; font-size:10.5px; font-weight:800; letter-spacing:0.8px; padding:5px 11px; border-radius:999px; pointer-events:none;">BEFORE</span>
+                <span style="position:absolute; top:12px; right:12px; z-index:4; background:rgba(10,92,90,0.92); color:#FFFFFF; font-size:10.5px; font-weight:800; letter-spacing:0.8px; padding:5px 11px; border-radius:999px; pointer-events:none;">AFTER</span>
+                <span style="position:absolute; bottom:12px; left:50%; transform:translateX(-50%); z-index:4; background:rgba(15,23,42,0.75); color:#FFFFFF; font-size:11.5px; font-weight:700; padding:6px 14px; border-radius:999px; white-space:nowrap; pointer-events:none;">&larr; Drag to compare &rarr;</span>
+
+                <input type="range" min="0" max="100" value="50" aria-label="Drag to compare sketch and finished floor plan" oninput="document.getElementById('pfBeforeClip').style.clipPath='inset(0 '+(100-this.value)+'% 0 0)'; document.getElementById('pfSliderLine').style.left=this.value+'%'; document.getElementById('pfSliderKnob').style.left=this.value+'%';" style="position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:ew-resize; z-index:5; margin:0;">
             </div>
         </div>
     </section>
