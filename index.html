@@ -1004,8 +1004,16 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
                 }
             });
                         const googleWrap = document.getElementById('googleBtnWrap');
-            const googleBtnWidth = Math.min(400, Math.floor((googleWrap && googleWrap.parentElement ? googleWrap.parentElement.clientWidth - 40 : 340) || 340));
-            google.accounts.id.renderButton(googleWrap, { theme: 'outline', size: 'large', width: googleBtnWidth, text: 'continue_with' });
+googleWrap.innerHTML = '';
+google.accounts.id.renderButton(googleWrap, {
+    theme: 'outline',
+    size: 'large',
+    width: 320,
+    text: 'continue_with',
+    shape: 'rectangular',
+    logo_alignment: 'left'
+});
+
 
             window.handleMicrosoftAuth = function() {
                 const errBox = document.getElementById('authError');
