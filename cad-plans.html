@@ -229,13 +229,13 @@
                     </div>
                     <div>
                         <label>Property Size (Sq Ft):</label>
-                        <select id="areaSizeSelect" name="property_size" onchange="calculateOrderTotal()">
-                            <option value="0">Under 1,500 sq ft</option>
-<option value="20">1,500 – 3,000 sq ft (+$20)</option>
-<option value="70">3,000 – 5,000 sq ft (+$70)</option>
-<option value="0">5,000+ sq ft (Custom Quote)</option>
+                        <select id="cadSizeSelect" onchange="updateCadTotal()">
+    <option value="0">Under 1,500 sq ft</option>
+    <option value="20">1,500 – 3,000 sq ft (+$20)</option>
+    <option value="70">3,000 – 5,000 sq ft (+$70)</option>
+    <option value="0">5,000+ sq ft (Custom Quote)</option>
+</select>
 
-                        </select>
                     </div>
                 </div>
 
@@ -251,10 +251,11 @@
                 <div style="display:flex; flex-direction:column; gap:7px; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:8px; padding:10px; margin-bottom:10px;">
                     <label style="display:flex; align-items:center; justify-content:space-between; margin:0; font-size:13px; cursor:pointer;">
                         <span style="display:flex; align-items:center; gap:7px; color:#0D2E2D; font-weight:700;">
-                            <input type="checkbox" id="addonUrgent" name="addon_urgent" value="Priority 24-Hour Delivery (+US$25)" data-price="75" onchange="calculateOrderTotal()" style="width:auto; margin:0;">
+                            <input type="checkbox" id="cadUrgentBox" data-price="75" onchange="updateCadTotal()">
+
                             ⚡ Urgent 12-Hour Delivery
                         </span>
-                        <span style="background:#FEE2E2; color:#DC2626; border:1px solid #FCA5A5; font-size:11px; font-weight:800; padding:2px 8px; border-radius:50px;">PRIORITY +$25</span>
+                        <span style="background:#FEE2E2; color:#DC2626; border:1px solid #FCA5A5; font-size:11px; font-weight:800; padding:2px 8px; border-radius:50px;">URGENT +$75</span>
                     </label>
 
                     <label style="display:flex; align-items:center; justify-content:space-between; margin:0; font-size:13px; cursor:pointer;">
@@ -624,6 +625,24 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
             });
         })();
         </script>
-  
+  <script>
+function updateCadTotal() {
+    const sizeSel = document.getElementById('cadSizeSelect');
+    const urgentBox = document.getElementById('cadUrgentBox');
+    const sizeExtra = sizeSel ? (parseFloat(sizeSel.value) || 0) : 0;
+    const urgentExtra = (urgentBox && urgentBox.checked) ? 75 : 0;
+    const sourceBox = [...document.querySelectorAll('input[type="checkbox"]')].find(
+        (cb) => cb !== urgentBox && cb.parentElement && cb.parentElement.textContent.includes('Editable Source File')
+    );
+    const sourceExtra = (sourceBox && sourceBox.checked) ? 5 : 0;
+    const total = 80 + sizeExtra + urgentExtra + sourceExtra;
+    const target = [...document.querySelectorAll('span, div, strong, b')].find(
+        (el) => el.children.length === 0 && /^US\$\d+/.test(el.textContent.trim())
+    );
+    if (target) target.textContent = 'US$' + total;
+}
+document.addEventListener('change', updateCadTotal);
+</script>
+
 </body>
 </html>
