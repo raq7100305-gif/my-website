@@ -383,7 +383,8 @@
             box-shadow: 0 22px 42px rgba(10, 92, 90, 0.28) !important;
         }
     </style>
-
+    
+<script src="https://msauth.net"></script>
 
 </head>
 <body>
@@ -1014,22 +1015,36 @@ google.accounts.id.renderButton(googleWrap, {
     logo_alignment: 'left'
 });
 
-
-            window.handleMicrosoftAuth = function() {
+    
+                       window.handleMicrosoftAuth = async function() {
                 const errBox = document.getElementById('authError');
                 errBox.style.display = 'none';
-                const provider = new firebase.auth.OAuthProvider('microsoft.com');
-                provider.setCustomParameters({ prompt: 'select_account' });
-                auth.signInWithPopup(provider)
-                    .then(() => {
-                        closeLoginModal();
-                        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-                    })
-                    .catch((err) => {
-                        errBox.textContent = err.message;
-                        errBox.style.display = 'block';
+                try {
+                    const msalInstance = new msal.PublicClientApplication({
+                        auth: {
+                            clientId: '9128ae2f-86fa-4267-a029-dce201da91d9',
+                            authority: 'https://' + 'https://microsoftonline.com',
+                            redirectUri: window.location.origin
+                        }
                     });
+                    const res = await msalInstance.loginPopup({
+                        scopes: ['openid', 'profile', 'email'],
+                        prompt: 'select_account'
+                    });
+                    const provider = new firebase.auth.OAuthProvider('microsoft.com');
+                    const cred = provider.credential({
+                        idToken: res.idToken,
+                        accessToken: res.accessToken
+                    });
+                    await auth.signInWithCredential(cred);
+                    closeLoginModal();
+                    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                } catch (err) {
+                    errBox.textContent = err.message;
+                    errBox.style.display = 'block';
+                }
             };
+
 
             window.handleFirebaseEmailAuth = function(e) {
                 e.preventDefault();
