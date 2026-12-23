@@ -111,11 +111,11 @@
             <div>
                 <span class="srv-badge">ARCHITECTURAL &amp; PERMIT DRAFTING</span>
                 <h1>Commercial &amp; Technical CAD Drafting</h1>
-                <p>Precision AutoCAD drafting for commercial buildings, planning sheets, elevations, PDF-to-DWG conversions, and institutional master plans—delivered in 12–24 hours.</p>
+                <p>Precision AutoCAD drafting for commercial buildings, planning sheets, elevations, PDF-to-DWG conversions, and institutional master plans—delivered in 24–48 hours (48–72 hours for large multi-sheet sets)..</p>
                 <div class="srv-price-pill">
                     <span>💰 Starting from <strong>US$80+ / Plan</strong></span>
                     <span>•</span>
-                    <span>⚡ 12–24h Turnaround</span>
+                    <span>⚡ 24–48h Turnaround</span>
                 </div>
                 <div>
                     <a href="#contact" class="btn-teal" style="padding:13px 26px !important; border-radius:8px !important; font-size:14px !important;">Order CAD Drafting →</a>
@@ -194,7 +194,7 @@
                 <p>Send your PDF blueprint, redline markup, scan, or Matterport link for accurate AutoCAD drafting, elevations, and permit sheets.</p>
                 <div class="trust-list">
                     <div class="trust-item">✓ <strong>From US$80+ / Plan</strong> — No Subscriptions</div>
-                                       <div class="trust-item">✓ <strong>12–24 Hour Turnaround</strong>, Up to 99% Scan Accuracy &amp; Custom Branding</div>
+                                       <div class="trust-item">✓ <strong>24–48 Hour Turnaround</strong>, (48–72h for Large Sets), Up to 99% Scan Accuracy & Custom Branding</div>
                     <div class="trust-item">✓ <strong>Unlimited Minor Revisions</strong> Included</div>
 
                     <div class="trust-item" style="color:#0A5C5A;">🤝 <strong>Daily, Weekly or Monthly Volume?</strong> Custom Partner Rates Available</div>
@@ -250,10 +250,10 @@
                 <div style="display:flex; flex-direction:column; gap:7px; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:8px; padding:10px; margin-bottom:10px;">
                     <label style="display:flex; align-items:center; justify-content:space-between; margin:0; font-size:13px; cursor:pointer;">
                         <span style="display:flex; align-items:center; gap:7px; color:#0D2E2D; font-weight:700;">
-                            <input type="checkbox" id="addonUrgent" name="addon_urgent" value="Urgent 6-Hour Delivery (+US$10)" data-price="10" onchange="calculateOrderTotal()" style="width:auto; margin:0;">
+                            <input type="checkbox" id="addonUrgent" name="addon_urgent" value="Priority 24-Hour Delivery (+US$25)" data-price="25" onchange="calculateOrderTotal()" style="width:auto; margin:0;">
                             ⚡ Urgent 6-Hour Delivery
                         </span>
-                        <span style="background:#FEE2E2; color:#DC2626; border:1px solid #FCA5A5; font-size:11px; font-weight:800; padding:2px 8px; border-radius:50px;">URGENT +$10</span>
+                        <span style="background:#FEE2E2; color:#DC2626; border:1px solid #FCA5A5; font-size:11px; font-weight:800; padding:2px 8px; border-radius:50px;">PRIORITY +$25</span>
                     </label>
 
                     <label style="display:flex; align-items:center; justify-content:space-between; margin:0; font-size:13px; cursor:pointer;">
@@ -452,7 +452,7 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
 
             let total = parseInt(planSelect.options[planSelect.selectedIndex].getAttribute('data-price')) || 80;
             total += parseInt(areaSelect.options[areaSelect.selectedIndex].getAttribute('data-extra')) || 0;
-            if (urgentCheck && urgentCheck.checked) total += 10;
+            if (urgentCheck && urgentCheck.checked) total += 25;
             if (dwgCheck && dwgCheck.checked) total += 5;
 
             document.getElementById('liveOrderTotal').textContent = 'US$' + total;
