@@ -230,10 +230,11 @@
                     <div>
                         <label>Property Size (Sq Ft):</label>
                         <select id="areaSizeSelect" name="property_size" onchange="calculateOrderTotal()">
-                            <option value="Under 2,000 sq ft (Standard)" data-extra="0">Under 2,000 sq ft</option>
-                            <option value="2,000 - 5,000 sq ft (+US$10)" data-extra="10">2,000 – 5,000 sq ft (+$10)</option>
-                            <option value="5,000 - 6,000 sq ft (+US$35)" data-extra="35">5,000 – 6,000 sq ft (+$35)</option>
-                            <option value="6,000+ sq ft / Large Commercial (+US$60)" data-extra="60">6,000+ sq ft (+$60)</option>
+                            <option value="0">Under 1,500 sq ft</option>
+<option value="20">1,500 – 3,000 sq ft (+$20)</option>
+<option value="70">3,000 – 5,000 sq ft (+$70)</option>
+<option value="0">5,000+ sq ft (Custom Quote)</option>
+
                         </select>
                     </div>
                 </div>
@@ -250,8 +251,8 @@
                 <div style="display:flex; flex-direction:column; gap:7px; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:8px; padding:10px; margin-bottom:10px;">
                     <label style="display:flex; align-items:center; justify-content:space-between; margin:0; font-size:13px; cursor:pointer;">
                         <span style="display:flex; align-items:center; gap:7px; color:#0D2E2D; font-weight:700;">
-                            <input type="checkbox" id="addonUrgent" name="addon_urgent" value="Priority 24-Hour Delivery (+US$25)" data-price="25" onchange="calculateOrderTotal()" style="width:auto; margin:0;">
-                            ⚡ Urgent 6-Hour Delivery
+                            <input type="checkbox" id="addonUrgent" name="addon_urgent" value="Priority 24-Hour Delivery (+US$25)" data-price="75" onchange="calculateOrderTotal()" style="width:auto; margin:0;">
+                            ⚡ Urgent 12-Hour Delivery
                         </span>
                         <span style="background:#FEE2E2; color:#DC2626; border:1px solid #FCA5A5; font-size:11px; font-weight:800; padding:2px 8px; border-radius:50px;">PRIORITY +$25</span>
                     </label>
