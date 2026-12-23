@@ -219,13 +219,10 @@
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
                     <div>
                         <label>Plan Type:</label>
-                        <select id="planTypeSelect" name="plan_type" onchange="calculateOrderTotal()">
-                            <option value="2D Black & White / Schematic Plan" data-price="12">2D B&amp;W / Schematic ($12)</option>
-                            <option value="2D Colored & Textured Floor Plan" data-price="18">2D Colored &amp; Textured ($18)</option>
-                            <option value="3D Furnished Floor Plan" data-price="35">3D Furnished Plan ($35)</option>
-                            <option value="Site Plans & Master Layouts" data-price="50">Site Plans &amp; Layouts ($50)</option>
-                            <option value="Commercial & Technical CAD" data-price="80" selected>Commercial &amp; CAD ($80+)</option>
-                        </select>
+                        <select id="cadPlanSelect" onchange="updateCadTotal()">
+    <option value="80">Commercial &amp; CAD ($80+)</option>
+</select>
+
                     </div>
                     <div>
                         <label>Property Size (Sq Ft):</label>
@@ -247,43 +244,39 @@
                     <option value="Monthly Orders (Request Custom Volume Rate)">Monthly Orders — Request Custom Partner Rate</option>
                 </select>
 
-                <label style="margin-top:8px;">Optional Add-ons:</label>
-                <div style="display:flex; flex-direction:column; gap:7px; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:8px; padding:10px; margin-bottom:10px;">
-                    <label style="display:flex; align-items:center; justify-content:space-between; margin:0; font-size:13px; cursor:pointer;">
-                        <span style="display:flex; align-items:center; gap:7px; color:#0D2E2D; font-weight:700;">
-                            <input type="checkbox" id="cadUrgentBox" data-price="75" onchange="updateCadTotal()">
+                <div style="border:1px solid #CBD5E1; border-radius:10px; padding:10px 14px; background:#FFFFFF; display:flex; flex-direction:column; gap:10px;">
+    <label style="display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; margin:0; font-size:13.5px; color:#0F172A;">
+        <span style="display:flex; align-items:center; gap:8px;">
+            <input type="checkbox" id="cadUrgentBox" data-price="75" onchange="updateCadTotal()" style="width:15px; height:15px; margin:0; flex-shrink:0;">
+            <span><strong>Urgent 12-Hour Delivery</strong></span>
+        </span>
+        <span style="background:#FEE2E2; color:#B91C1C; font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; white-space:nowrap;">URGENT +$75</span>
+    </label>
 
-                            ⚡ Urgent 12-Hour Delivery
-                        </span>
-                        <span style="background:#FEE2E2; color:#DC2626; border:1px solid #FCA5A5; font-size:11px; font-weight:800; padding:2px 8px; border-radius:50px;">URGENT +$75</span>
-                    </label>
+    <label style="display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; margin:0; font-size:13.5px; color:#0F172A;">
+        <span style="display:flex; align-items:center; gap:8px;">
+            <input type="checkbox" id="cadSourceBox" data-price="5" onchange="updateCadTotal()" style="width:15px; height:15px; margin:0; flex-shrink:0;">
+            <span>Editable Source File (DWG / AI / PSD / FML / SKP / RVT)</span>
+        </span>
+        <span style="font-size:12px; font-weight:700; color:#334155; white-space:nowrap;">+$5</span>
+    </label>
 
-                    <label style="display:flex; align-items:center; justify-content:space-between; margin:0; font-size:13px; cursor:pointer;">
-                        <span style="display:flex; align-items:center; gap:7px; color:#334155; font-weight:600;">
-                            <input type="checkbox" id="addonDwg" name="addon_dwg" value="Editable Source File - DWG / AI / PSD / FML / SKP / RVT (+US$5)" data-price="5" onchange="calculateOrderTotal()" style="width:auto; margin:0;">
-Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
-
-
-
-                        </span>
-                        <span style="color:#0A5C5A; font-weight:700; font-size:12px;">+$5</span>
-                    </label>
-
-                    <label style="display:flex; align-items:center; justify-content:space-between; margin:0; font-size:13px; cursor:pointer;">
-                        <span style="display:flex; align-items:center; gap:7px; color:#334155; font-weight:600;">
-                            <input type="checkbox" name="addon_logo" value="Include Brand Logo (FREE)" checked style="width:auto; margin:0;">
-                            Add Your Agency Logo &amp; Disclaimer
-                        </span>
-                        <span style="background:#DCFCE7; color:#15803D; font-size:11px; font-weight:800; padding:2px 7px; border-radius:50px;">FREE</span>
-                    </label>
-                </div>
+    <label style="display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; margin:0; font-size:13.5px; color:#0F172A;">
+        <span style="display:flex; align-items:center; gap:8px;">
+            <input type="checkbox" checked style="width:15px; height:15px; margin:0; flex-shrink:0;">
+            <span>Add Your Agency Logo &amp; Disclaimer</span>
+        </span>
+        <span style="background:#DCFCE7; color:#15803D; font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; white-space:nowrap;">FREE</span>
+    </label>
+</div>
 
                 <label>Matterport / Google Drive / WeTransfer Link &amp; Notes:</label>
                 <textarea name="message" rows="3" required placeholder="Paste blueprint PDF, Google Drive, or WeTransfer link & project notes..."></textarea>
 
                 <div style="display:flex; justify-content:space-between; align-items:center; background:#EEF4F3; border:1px solid #CBD5E1; padding:9px 14px; border-radius:8px; margin:8px 0 12px;">
-                    <span style="font-size:13px; font-weight:700; color:#0D2E2D;">Estimated Total:</span>
-                    <span id="liveOrderTotal" style="font-size:18px; font-weight:800; color:#0A5C5A;">US$80</span>
+                    <span>Estimated Total:</span>
+<span id="cadTotalAmount">US$80</span>
+
                 </div>
 
                 <button type="submit" class="btn-teal" style="width:100%; text-align:center;">Submit CAD Order &amp; Send to Email →</button>
@@ -625,24 +618,22 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
             });
         })();
         </script>
-  <script>
+<script>
 function updateCadTotal() {
+    const base = 80;
     const sizeSel = document.getElementById('cadSizeSelect');
     const urgentBox = document.getElementById('cadUrgentBox');
+    const sourceBox = document.getElementById('cadSourceBox');
+    const out = document.getElementById('cadTotalAmount');
     const sizeExtra = sizeSel ? (parseFloat(sizeSel.value) || 0) : 0;
     const urgentExtra = (urgentBox && urgentBox.checked) ? 75 : 0;
-    const sourceBox = [...document.querySelectorAll('input[type="checkbox"]')].find(
-        (cb) => cb !== urgentBox && cb.parentElement && cb.parentElement.textContent.includes('Editable Source File')
-    );
     const sourceExtra = (sourceBox && sourceBox.checked) ? 5 : 0;
-    const total = 80 + sizeExtra + urgentExtra + sourceExtra;
-    const target = [...document.querySelectorAll('span, div, strong, b')].find(
-        (el) => el.children.length === 0 && /^US\$\d+/.test(el.textContent.trim())
-    );
-    if (target) target.textContent = 'US$' + total;
+    if (out) out.textContent = 'US$' + (base + sizeExtra + urgentExtra + sourceExtra);
 }
+window.addEventListener('DOMContentLoaded', updateCadTotal);
 document.addEventListener('change', updateCadTotal);
 </script>
+
 
 </body>
 </html>
