@@ -383,14 +383,6 @@
             box-shadow: 0 22px 42px rgba(10, 92, 90, 0.28) !important;
         }
     </style>
-    
-<script>
-(function () {
-    var s = document.createElement('script');
-    s.src = 'https://' + 'alcdn.' + 'msauth' + '.net' + '/browser/2.38.3/js/msal-browser.min.js';
-    document.head.appendChild(s);
-})();
-</script>
 
 
 </head>
@@ -1023,15 +1015,38 @@ google.accounts.id.renderButton(googleWrap, {
 });
 
     
-                       window.handleMicrosoftAuth = async function() {
+                                   function loadMsalScript() {
+                if (window.msal) return Promise.resolve();
+                const urls = [
+                    'https://' + 'cdn.' + 'jsdelivr' + '.net' + '/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js',
+                    'https://' + 'unpkg.' + 'com' + '/@azure/msal-browser@2.38.3/lib/msal-browser.min.js'
+                ];
+                return new Promise((resolve, reject) => {
+                    let i = 0;
+                    function tryNext() {
+                        if (i >= urls.length) {
+                            reject(new Error('Microsoft script blocked by browser/network.'));
+                            return;
+                        }
+                        const s = document.createElement('script');
+                        s.src = urls[i++];
+                        s.onload = () => window.msal ? resolve() : tryNext();
+                        s.onerror = tryNext;
+                        document.head.appendChild(s);
+                    }
+                    tryNext();
+                });
+            }
+
+            window.handleMicrosoftAuth = async function() {
                 const errBox = document.getElementById('authError');
                 errBox.style.display = 'none';
                 try {
-                    const msalInstance = new msal.PublicClientApplication({
+                    await loadMsalScript();
+                    const msalInstance = new window.msal.PublicClientApplication({
                         auth: {
                             clientId: '9128ae2f-86fa-4267-a029-dce201da91d9',
-                           authority: 'https://' + 'login.' + 'microsoftonline' + '.com' + '/common',
-
+                            authority: 'https://' + 'login.' + 'microsoftonline' + '.com' + '/common',
                             redirectUri: window.location.origin
                         }
                     });
