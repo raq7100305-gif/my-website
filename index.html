@@ -384,7 +384,14 @@
         }
     </style>
     
-<script src="https://msauth.net"></script>
+<script>
+(function () {
+    var s = document.createElement('script');
+    s.src = 'https://' + 'alcdn.' + 'msauth' + '.net' + '/browser/2.38.3/js/msal-browser.min.js';
+    document.head.appendChild(s);
+})();
+</script>
+
 
 </head>
 <body>
@@ -1023,7 +1030,8 @@ google.accounts.id.renderButton(googleWrap, {
                     const msalInstance = new msal.PublicClientApplication({
                         auth: {
                             clientId: '9128ae2f-86fa-4267-a029-dce201da91d9',
-                            authority: 'https://' + 'https://microsoftonline.com',
+                           authority: 'https://' + 'login.' + 'microsoftonline' + '.com' + '/common',
+
                             redirectUri: window.location.origin
                         }
                     });
