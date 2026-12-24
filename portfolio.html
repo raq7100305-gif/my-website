@@ -216,7 +216,7 @@
                     <div class="trust-item" style="color:#0A5C5A;">🤝 <strong>Daily, Weekly or Monthly Volume?</strong> Custom Partner Rates Available</div>
                 </div>
                 <div class="direct-contacts">
-                    <a href="javascript:void(0)" onclick="openGmail()" class="contact-pill">✉ contact@floormarkstudio.com</a>
+                    <a href="mailto:contact@floormarkstudio.com" target="_blank" rel="noopener noreferrer" class="contact-pill">&#9993; contact@floormarkstudio.com</a>
                     <a href="javascript:void(0)" onclick="openWA()" class="contact-pill wa">☎ WhatsApp: +92-371-4709707</a>
                 </div>
             </div>
@@ -341,7 +341,7 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
                 <h4>Company</h4>
                 <ul>
                     <li><a href="#contact">Contact Us</a></li>
-                    <li><a href="javascript:void(0)" onclick="openGmail()">contact@floormarkstudio.com</a></li>
+                    <li><a href="mailto:contact@floormarkstudio.com" target="_blank" rel="noopener noreferrer">contact@floormarkstudio.com</a></li>
                     <li><a href="javascript:void(0)" onclick="openWA()">WhatsApp Support</a></li>
                     <li><a href="javascript:void(0)" onclick="openLoginModal(false)">Client Login</a></li>
                 </ul>
@@ -357,7 +357,7 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
         </div>
     </footer>
 
-    <a href="javascript:void(0)" onclick="openGmail()" title="Email Us via Gmail" style="position:fixed; bottom:90px; right:24px; width:54px; height:54px; background:#0D2E2D; color:#2DD4BF; border:1px solid rgba(45,212,191,0.45); border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(0,0,0,0.25); z-index:999; text-decoration:none;">
+    <a href="mailto:contact@floormarkstudio.com" target="_blank" rel="noopener noreferrer" title="Email Us" style="position:fixed; bottom:90px; right:24px; width:54px; height:54px; background:#0D2E2D; color:#2DD4BF; border:1px solid rgba(45,212,191,0.45); border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(0,0,0,0.25); z-index:999; text-decoration:none;">
         <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
     </a>
 
@@ -443,16 +443,7 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
         }
         function toggleZoom() { zoomImg(currentZoom === 1 ? 0.8 : -(currentZoom - 1)); }
 
-        function openGmail() {
-            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-            if (isMobile) {
-                window.location.href = 'mailto:contact@floormarkstudio.com';
-            } else {
-                const d = String.fromCharCode(46), sl = String.fromCharCode(47);
-                const u = 'https:' + sl + sl + 'mail' + d + 'google' + d + 'com' + sl + 'mail' + sl + '?view=cm&fs=1&to=contact@floormarkstudio.com';
-                window.open(u, '_blank');
-            }
-        }
+        
         function openWA() {
             const w = ['https:', '', 'wa.me', '923714709707'].join('/');
             window.open(w, '_blank');
