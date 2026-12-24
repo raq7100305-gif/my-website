@@ -860,3 +860,45 @@ img, svg, iframe {
     }
 }
 
+/* Saare buttons, links, pills, social icons aur floating buttons */
+a,
+button,
+[role="button"],
+[onclick] {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s ease,
+    border-color 0.2s ease !important;
+}
+
+/* Inline <a> tags par transform chalane ke liye */
+a:not(footer ul a):not(footer li a) {
+  display: inline-block;
+}
+
+/* Hero, dark section, contact pills, social icons aur floating icons */
+a:hover,
+button:hover,
+[role="button"]:hover,
+[onclick]:hover {
+  transform: translateY(-4px) scale(1.04) !important;
+  box-shadow: 0 12px 26px rgba(10, 46, 40, 0.28) !important;
+}
+
+/* Footer text links ke liye clean lift (bina box shadow ke) */
+footer ul a:hover,
+footer li a:hover {
+  display: inline-block;
+  transform: translateY(-2px) translateX(4px) !important;
+  box-shadow: none !important;
+  color: #22c58b !important;
+}
+
+/* Click karne par halka press feel */
+a:active,
+button:active,
+[role="button"]:active,
+[onclick]:active {
+  transform: translateY(0) scale(0.97) !important;
+}
