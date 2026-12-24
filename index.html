@@ -1125,14 +1125,16 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
             });
                         const googleWrap = document.getElementById('googleBtnWrap');
 googleWrap.innerHTML = '';
+const gWidth = Math.min(320, Math.max(220, Math.floor(googleWrap.parentElement.clientWidth - 8)));
 google.accounts.id.renderButton(googleWrap, {
     theme: 'outline',
     size: 'large',
-    width: 320,
+    width: gWidth,
     text: 'continue_with',
     shape: 'rectangular',
-    logo_alignment: 'left'
+    logo_alignment: 'center'
 });
+
 
     
                                    function loadMsalScript() {
