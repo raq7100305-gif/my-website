@@ -369,7 +369,7 @@
       }
     }
     </script>
-        <style>
+<style>
         .fm-rev-card,
         section:first-of-type > div:last-child > a,
         #process > div:last-child > div {
@@ -382,7 +382,33 @@
             border-color: rgba(45, 212, 191, 0.55) !important;
             box-shadow: 0 22px 42px rgba(10, 92, 90, 0.28) !important;
         }
+        @media (max-width: 768px) {
+            html, body {
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+            header,
+            nav {
+                flex-wrap: wrap !important;
+                justify-content: center !important;
+                gap: 8px 12px !important;
+                height: auto !important;
+            }
+            header > a:first-child {
+                flex: 0 0 100% !important;
+                justify-content: center !important;
+            }
+            .g_id_signin,
+            .g_id_signin iframe,
+            iframe[src*="https://google.com"] {
+                display: block !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+                max-width: 100% !important;
+            }
+        }
     </style>
+
 
 
 
