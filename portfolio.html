@@ -55,6 +55,7 @@
             .srv-hero h1 { font-size: 26px; }
             .bb-footer-cols { grid-template-columns: 1fr; }
         }
+         @media (max-width: 768px) { .port-hero { margin: 15px 4%; padding: 24px 20px; } .port-hero h1 { font-size: 26px; } .gallery-wrap { grid-template-columns: 1fr; } }
         @media (max-width: 768px) {
             html, body {
                 max-width: 100%;
@@ -100,7 +101,7 @@
                 font-size: 13px !important;
                 white-space: nowrap !important;
             }
-            .fm-top-nav > div:nth-child(2) {
+                        .fm-top-nav > div:nth-child(2) {
                 display: flex !important;
                 flex-wrap: wrap !important;
                 justify-content: center !important;
@@ -108,8 +109,25 @@
                 gap: 8px 10px !important;
                 width: 100% !important;
             }
+            .fm-sub-nav {
+                display: flex !important;
+                flex-wrap: wrap !important;
+                justify-content: center !important;
+                align-items: center !important;
+                gap: 8px 14px !important;
+                padding: 10px 12px !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+            .fm-sub-nav a {
+                font-size: 10.5px !important;
+                line-height: 1.3 !important;
+                white-space: nowrap !important;
+                text-align: center !important;
+            }
         }
     </style>
+
 
 </head>
 <body>
