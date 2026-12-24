@@ -50,11 +50,66 @@
             .bb-footer-cols { grid-template-columns: repeat(2, 1fr); }
             .fm-sub-nav { display: none !important; }
         }
-        @media (max-width: 560px) {
+                @media (max-width: 560px) {
             .srv-hero h1 { font-size: 26px; }
             .bb-footer-cols { grid-template-columns: 1fr; }
         }
+        @media (max-width: 768px) {
+            html, body {
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+            .fm-header-wrap,
+            .fm-top-nav {
+                width: 100% !important;
+                max-width: 100% !important;
+                box-sizing: border-box !important;
+                padding-left: 12px !important;
+                padding-right: 12px !important;
+                overflow: visible !important;
+            }
+            .fm-top-nav {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                gap: 10px !important;
+                height: auto !important;
+            }
+            .fm-top-nav > div:first-child {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                gap: 8px !important;
+                width: 100% !important;
+            }
+            .fm-top-nav nav {
+                width: 100% !important;
+            }
+            .fm-top-nav nav ul {
+                display: flex !important;
+                flex-wrap: wrap !important;
+                justify-content: center !important;
+                align-items: center !important;
+                gap: 8px 14px !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                list-style: none !important;
+            }
+            .fm-top-nav nav ul li a {
+                font-size: 13px !important;
+                white-space: nowrap !important;
+            }
+            .fm-top-nav > div:nth-child(2) {
+                display: flex !important;
+                flex-wrap: wrap !important;
+                justify-content: center !important;
+                align-items: center !important;
+                gap: 8px 10px !important;
+                width: 100% !important;
+            }
+        }
     </style>
+
 </head>
 <body>
 
@@ -496,7 +551,7 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
                     });
                 }
             });
-            google.accounts.id.renderButton(document.getElementById('googleBtnWrap'), { theme: 'outline', size: 'large', width: 320, text: 'continue_with' });
+            const googleWrap = document.getElementById('googleBtnWrap'); googleWrap.innerHTML = ''; const gWidth = Math.min(320, Math.max(220, Math.floor(googleWrap.parentElement.clientWidth - 8))); google.accounts.id.renderButton(googleWrap, { theme: 'outline', size: 'large', width: gWidth, text: 'continue_with', shape: 'rectangular', logo_alignment: 'center' });
                         function loadMsalScript() {
                 if (window.msal) return Promise.resolve();
                 const urls = [
