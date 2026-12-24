@@ -584,7 +584,7 @@
         </div>
 <div style="max-width:1040px;width:calc(100% - 24px);box-sizing:border-box;margin:28px auto 44px;padding:clamp(16px,4vw,28px);border-radius:18px;background:linear-gradient(135deg,#0B2524 0%,#0E3836 100%);border:1px solid rgba(255,255,255,0.12);box-shadow:0 20px 44px rgba(11,37,36,0.22);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(18px,4vw,32px);align-items:center;">
   <div style="position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.16);box-shadow:0 12px 28px rgba(0,0,0,0.32);background:#061716;aspect-ratio:16/9;">
-    <video autoplay muted loop playsinline preload="metadata" poster="/images/before.jpg?v=5" style="width:100%;height:100%;object-fit:cover;display:block;">
+    <video autoplay muted loop playsinline preload="metadata" controlsList="nodownload noplaybackrate" disablePictureInPicture poster="/images/before.jpg?v=5" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;">
       <source src="/videos/interior-loop-12s.mp4" type="video/mp4">
     </video>
     <span style="position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:999px;background:rgba(11,37,36,0.86);border:1px solid rgba(255,255,255,0.2);color:#A7F3D0;font-size:10px;font-weight:700;letter-spacing:0.06em;">
@@ -603,12 +603,12 @@
       Share your 3D walkthrough or Matterport link and get clean 2D schematic, 2D colored, or 3D furnished plans drafted within 12–24 hours.
     </p>
     <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-      <a href="#order" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#10B981;color:#06211F;text-decoration:none;font-weight:800;font-size:13px;">
+      <button type="button" onclick="fmGoToOrder()" style="cursor:pointer;border:none;padding:12px 20px;border-radius:8px;background:#10B981;color:#06211F;font-weight:800;font-size:13px;">
         Order From US$12 &rarr;
-      </a>
-      <a href="/images/color-1.jpg" target="_blank" rel="noopener" style="display:inline-block;padding:11px 16px;border-radius:8px;border:1px solid rgba(255,255,255,0.28);color:#FFFFFF;text-decoration:none;font-weight:600;font-size:13px;background:rgba(255,255,255,0.06);">
+      </button>
+      <button type="button" onclick="fmOpenPreview('/images/color-1.jpg')" style="cursor:pointer;padding:11px 16px;border-radius:8px;border:1px solid rgba(255,255,255,0.28);color:#FFFFFF;font-weight:600;font-size:13px;background:rgba(255,255,255,0.06);">
         Preview Sample Output
-      </a>
+      </button>
     </div>
   </div>
 </div>
@@ -1182,6 +1182,71 @@ google.accounts.id.renderButton(googleWrap, {
             });
         })();
         </script>
+    <style>
+  img, video {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+  }
+</style>
+
+<div id="fmPreviewModal" onclick="if(event.target===this)fmClosePreview()" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(6,23,22,0.88);padding:20px;align-items:center;justify-content:center;">
+  <div style="position:relative;max-width:860px;width:100%;background:#fff;border-radius:14px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,0.45);overflow:hidden;">
+    <button type="button" onclick="fmClosePreview()" aria-label="Close preview" style="position:absolute;top:10px;right:10px;z-index:3;width:34px;height:34px;border-radius:999px;border:none;background:#0B2524;color:#fff;font-size:18px;font-weight:700;cursor:pointer;">&times;</button>
+    <div style="position:relative;overflow:hidden;border-radius:8px;">
+      <img id="fmPreviewImg" src="" alt="Sample floor plan preview" draggable="false" style="width:100%;max-height:78vh;object-fit:contain;display:block;pointer-events:none;">
+      <div style="position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;pointer-events:none;">
+        <span style="transform:rotate(-24deg);font-size:clamp(20px,4vw,38px);font-weight:800;color:rgba(11,37,36,0.16);letter-spacing:0.08em;text-transform:uppercase;">floormarkstudio.com</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function fmGoToOrder() {
+    var target = document.getElementById('order') ||
+      Array.from(document.querySelectorAll('h1,h2,h3,section,form')).find(function (el) {
+        return /Order Your Custom/i.test(el.textContent || '');
+      });
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function fmOpenPreview(src) {
+    var modal = document.getElementById('fmPreviewModal');
+    var img = document.getElementById('fmPreviewImg');
+    img.src = src;
+    modal.style.display = 'flex';
+  }
+
+  function fmClosePreview() {
+    document.getElementById('fmPreviewModal').style.display = 'none';
+  }
+
+  document.addEventListener('contextmenu', function (e) {
+    if (e.target.closest('img, video, #fmPreviewModal')) {
+      e.preventDefault();
+    }
+  });
+
+  document.addEventListener('dragstart', function (e) {
+    if (e.target.closest('img, video')) {
+      e.preventDefault();
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+      e.preventDefault();
+    }
+    if (e.key === 'Escape') {
+      fmClosePreview();
+    }
+  });
+</script>
+
 
 </body>
 </html>
