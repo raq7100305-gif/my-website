@@ -387,24 +387,53 @@
                 max-width: 100%;
                 overflow-x: hidden;
             }
-            header,
-            nav {
-                flex-wrap: wrap !important;
-                justify-content: center !important;
-                gap: 8px 12px !important;
+            .fm-header-wrap,
+            .fm-top-nav {
+                width: 100% !important;
+                max-width: 100% !important;
+                box-sizing: border-box !important;
+                padding-left: 12px !important;
+                padding-right: 12px !important;
+                overflow: visible !important;
+            }
+            .fm-top-nav {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                gap: 10px !important;
                 height: auto !important;
             }
-            header > a:first-child {
-                flex: 0 0 100% !important;
-                justify-content: center !important;
+            .fm-top-nav > div:first-child {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                gap: 8px !important;
+                width: 100% !important;
             }
-            .g_id_signin,
-            .g_id_signin iframe,
-            iframe[src*="https://google.com"] {
-                display: block !important;
-                margin-left: auto !important;
-                margin-right: auto !important;
-                max-width: 100% !important;
+            .fm-top-nav nav {
+                width: 100% !important;
+            }
+            .fm-top-nav nav ul {
+                display: flex !important;
+                flex-wrap: wrap !important;
+                justify-content: center !important;
+                align-items: center !important;
+                gap: 8px 14px !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                list-style: none !important;
+            }
+            .fm-top-nav nav ul li a {
+                font-size: 13px !important;
+                white-space: nowrap !important;
+            }
+            .fm-top-nav > div:nth-child(2) {
+                display: flex !important;
+                flex-wrap: wrap !important;
+                justify-content: center !important;
+                align-items: center !important;
+                gap: 8px 10px !important;
+                width: 100% !important;
             }
         }
     </style>
