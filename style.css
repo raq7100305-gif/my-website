@@ -859,3 +859,51 @@ img, svg, iframe {
         display: none;
     }
 }
+/* CTA buttons, email/WhatsApp pills, social icons aur floating buttons */
+a[href],
+button,
+[role="button"] {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Inline buttons & pills (GET STARTED, View Portfolio, Order From US$12, Email, WhatsApp) */
+button:hover,
+[role="button"]:hover,
+a[href^="mailto:"]:hover,
+a[href*="wa.me"]:hover,
+a[href*="whatsapp"]:hover,
+a[class*="btn"]:hover,
+a[class*="cta"]:hover,
+footer a[href]:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 10px 24px rgba(10, 46, 40, 0.22);
+}
+
+/* Footer text links ke liye clean lift (bina box shadow ke) */
+footer ul a[href]:hover,
+footer li a[href]:hover {
+  display: inline-block;
+  transform: translateY(-2px) translateX(3px);
+  box-shadow: none;
+  color: #22c58b;
+}
+
+/* Click karne par halka press feel */
+button:active,
+[role="button"]:active,
+a[href]:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Accessibility: jo users animations band rakhte hain */
+@media (prefers-reduced-motion: reduce) {
+  a[href],
+  button,
+  [role="button"] {
+    transition: none;
+  }
+}
