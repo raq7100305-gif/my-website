@@ -902,18 +902,3 @@ button:active,
 [onclick]:active {
   transform: translateY(0) scale(0.97) !important;
 }
-/* Top Zoom + / Zoom - / Close buttons image ke upar rahein */
-[class*="lightbox"] button,
-[id*="lightbox"] button {
-  position: relative;
-  z-index: 9999 !important;
-}
-
-/* Image center se zoom ho aur screen ke andar rahe */
-[class*="lightbox"] img,
-[id*="lightbox"] img {
-  max-width: 90vw;
-  max-height: 82vh;
-  object-fit: contain;
-  transform-origin: center center;
-}
