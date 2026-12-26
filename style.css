@@ -902,3 +902,30 @@ button:active,
 [onclick]:active {
   transform: translateY(0) scale(0.97) !important;
 }
+/* Portfolio lightbox top controls hamesha image ke upar rahein */
+[class*="lightbox"] button,
+[class*="modal"] button,
+[id*="lightbox"] button,
+[id*="modal"] button {
+  position: relative;
+  z-index: 9999 !important;
+}
+
+/* Zoomed image upar se kate nahi aur buttons ke neeche safe gap rahe */
+[class*="lightbox"] img,
+[class*="modal"] img,
+[id*="lightbox"] img,
+[id*="modal"] img {
+  transform-origin: top center !important;
+  max-height: 82vh;
+  margin-top: 56px;
+  transition: transform 0.2s ease !important;
+}
+
+/* Lightbox ke andar smooth scrolling taake zoomed image poori dekhi ja sake */
+[class*="lightbox"],
+[id*="lightbox"] {
+  overflow: auto !important;
+  align-items: flex-start !important;
+  padding-top: 16px !important;
+}
