@@ -902,30 +902,33 @@ button:active,
 [onclick]:active {
   transform: translateY(0) scale(0.97) !important;
 }
-/* Portfolio lightbox top controls hamesha image ke upar rahein */
+/* Outer lightbox overlay: bilkul center mein, koi extra scrollbar nahi */
+[class*="lightbox"],
+[id*="lightbox"] {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  padding: 64px 20px 24px !important;
+  box-sizing: border-box !important;
+}
+
+/* Top Zoom + / Zoom - / Close buttons hamesha upar rahein */
 [class*="lightbox"] button,
-[class*="modal"] button,
-[id*="lightbox"] button,
-[id*="modal"] button {
+[id*="lightbox"] button {
   position: relative;
   z-index: 9999 !important;
 }
 
-/* Zoomed image upar se kate nahi aur buttons ke neeche safe gap rahe */
+/* Image bilkul center mein rahe aur center se hi zoom ho */
 [class*="lightbox"] img,
-[class*="modal"] img,
-[id*="lightbox"] img,
-[id*="modal"] img {
-  transform-origin: top center !important;
-  max-height: 82vh;
-  margin-top: 56px;
+[id*="lightbox"] img {
+  display: block !important;
+  margin: 0 auto !important;
+  max-width: 90vw !important;
+  max-height: 82vh !important;
+  object-fit: contain !important;
+  transform-origin: center center !important;
   transition: transform 0.2s ease !important;
-}
-
-/* Lightbox ke andar smooth scrolling taake zoomed image poori dekhi ja sake */
-[class*="lightbox"],
-[id*="lightbox"] {
-  overflow: auto !important;
-  align-items: flex-start !important;
-  padding-top: 16px !important;
 }
