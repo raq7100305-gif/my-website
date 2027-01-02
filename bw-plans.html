@@ -3,7 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2D Black &amp; White / Schematic Floor Plans | Floor Mark</title>
+        <title>2D Black &amp; White / Schematic Floor Plans | Floor Mark Studio</title>
+    <meta name="description" content="Crisp, high-contrast 2D black-and-white schematic floor plans with accurate room dimensions for MLS, Rightmove, and brochures. Starting at US$12 with 12–24 hour delivery.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://floormarkstudio.com">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Floor Mark Studio">
+    <meta property="og:url" content="https://floormarkstudio.com/bw-plans.html">
+    <meta property="og:title" content="2D Black &amp; White / Schematic Floor Plans | Floor Mark Studio">
+    <meta property="og:description" content="Crisp, high-contrast 2D black-and-white schematic floor plans with accurate room dimensions for MLS, Rightmove, and brochures. Starting at US$12.">
+    <meta property="og:image" content="https://floormarkstudio.com/images/bw-3.jpg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="2D Black &amp; White / Schematic Floor Plans | Floor Mark Studio">
+    <meta name="twitter:description" content="MLS &amp; RICS compliant 2D black-and-white floor plans drafted in 12–24 hours starting at US$12.">
+    <meta name="twitter:image" content="https://floormarkstudio.com/images/bw-3.jpg">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "2D Black & White / Schematic Floor Plans | Floor Mark Studio",
+      "url": "https://floormarkstudio.com/bw-plans.html",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://floormarkstudio.com/images/bw-3.jpg",
+        "width": 1200,
+        "height": 675
+      }
+    }
+    </script>
+
     <meta name="description" content="Clean, high-contrast 2D Black & White and MLS/RICS-ready schematic floor plans starting from US$12 with 12-24 hour next-morning delivery.">
     <link rel="icon" type="image/png" sizes="512x512" href="/images/favicon.png">
 <link rel="apple-touch-icon" sizes="512x512" href="/images/favicon.png">
@@ -135,7 +166,7 @@
                 <a href="javascript:void(0)" onclick="openLoginModal(true)" id="headerAuthBtn" class="btn-teal" style="padding:9px 18px !important; border-radius:6px !important; font-size:13.5px !important;">Sign Up</a>
                 <span class="loc-pill">🌍 GLOBAL • USD</span>
 
-                <div id="userProfileCard" style="display:none; position:absolute; top:48px; right:0; width:260px; background:#141717; color:#FFFFFF; border:1px solid rgba(255,255,255,0.15); border-radius:14px; padding:16px; box-shadow:0 16px 36px rgba(0,0,0,0.35); z-index:2000; text-align:left;">
+                <div id="userProfileCard" hidden aria-hidden="true" style="display:none; position:absolute; top:48px; right:0; width:260px; background:#141717; color:#FFFFFF; border:1px solid rgba(255,255,255,0.15); border-radius:14px; padding:16px; box-shadow:0 16px 36px rgba(0,0,0,0.35); z-index:2000; text-align:left;">
                     <div style="display:flex; align-items:center; gap:10px; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.1);">
                         <div style="width:38px; height:38px; border-radius:50%; background:#0A5C5A; color:#2DD4BF; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:16px;" id="profAvatar">M</div>
                         <div style="overflow:hidden;">
@@ -402,7 +433,7 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
             </div>
         </div>
         <div style="max-width:1200px; margin:20px auto 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; font-size:12.5px; color:#94A3B8;">
-            <div>© 2026 Floor Mark Studio. All rights reserved.</div>
+            <div>© 2027 Floor Mark Studio. All rights reserved.</div>
             <div style="display:flex; gap:18px; flex-wrap:wrap;">
                                 <a href="privacy.html" style="color:#94A3B8; text-decoration:none;">Privacy Policy</a>
                 <a href="terms.html" style="color:#94A3B8; text-decoration:none;">Terms &amp; Conditions</a>
@@ -643,7 +674,17 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
                 if (user) {
                     const name = user.displayName || user.email.split('@')[0];
                     if (loginLink) loginLink.style.display = 'none';
-                    if (signUpBtn) { signUpBtn.textContent = 'Hi, ' + name + ' ▾'; signUpBtn.onclick = () => { if (profCard) profCard.style.display = (profCard.style.display === 'block') ? 'none' : 'block'; }; }
+                    if (signUpBtn) {
+    signUpBtn.textContent = 'Hi, ' + name + ' ▾';
+    signUpBtn.onclick = () => {
+        if (!profCard) return;
+        const show = profCard.style.display !== 'block';
+        profCard.hidden = !show;
+        profCard.setAttribute('aria-hidden', show ? 'false' : 'true');
+        profCard.style.display = show ? 'block' : 'none';
+    };
+}
+
                     if (document.getElementById('profName')) document.getElementById('profName').textContent = name;
                     if (document.getElementById('profEmail')) document.getElementById('profEmail').textContent = user.email;
                     if (document.getElementById('profAvatar')) document.getElementById('profAvatar').textContent = name.charAt(0).toUpperCase();
@@ -651,7 +692,12 @@ Editable Source File (DWG / AI / PSD / FML / SKP / RVT)
                     if (document.getElementById('orderEmail')) document.getElementById('orderEmail').value = user.email;
                     if (user.displayName && document.getElementById('orderName')) document.getElementById('orderName').value = user.displayName;
                 } else {
-                    if (profCard) profCard.style.display = 'none';
+    if (profCard) {
+        profCard.hidden = true;
+        profCard.setAttribute('aria-hidden', 'true');
+        profCard.style.display = 'none';
+    }
+
                     if (loginLink) loginLink.style.display = 'inline-block';
                     if (signUpBtn) { signUpBtn.textContent = 'Sign Up'; signUpBtn.onclick = () => openLoginModal(true); }
                     if (footerLogin) { footerLogin.textContent = 'Client Login'; footerLogin.onclick = () => openLoginModal(false); }
